@@ -1,6 +1,49 @@
 {
   "repository": "Juvenile-A3/funshiki-anime-index",
   "title": "诶嘿漫谈部",
+  "hidden_recording_kinds": ["life_talk", "watch_party"],
+  "time_machine": {
+    "completed": [
+      1015, 2664, 3805, 3960, 51944, 62680, 81297, 168395,
+      499, 2289, 6540, 8491, 19441, 22697, 24536, 24562, 24710, 26845, 26944, 27084, 30582, 43092, 47331, 61963, 84721, 90597, 101797, 105206, 107969, 123176, 123217, 132823, 135218, 212189, 223229,
+      272, 834, 859, 955, 1088, 1118, 1126, 1127, 1141, 1143, 1735, 3906, 4066, 4723, 11222, 13218, 19002, 22290, 44123, 56949, 58584, 63266, 65223, 71125, 88440, 88765, 88868, 89140, 111552, 135829, 137442, 215470, 266150
+    ],
+    "ongoing": [975, 2867, 3510, 40978, 109378, 172168, 229644],
+    "context_only": {
+      "105206": [{
+        "anime": 395378,
+        "segments": [
+          "library-asr_supplement:c232969b8a5ad67221de870d",
+          "library-note-entry:a99db21cc253b3720dd103eb",
+          "library-note-entry:ad4de4b9741354eecf4611db"
+        ]
+      }],
+      "229644": [{
+        "anime": 333664,
+        "segments": [
+          "library-comment-mcp-entry:d12111559bfc72a92bffdec2",
+          "library-comment-mcp-entry:09660fbc6029804b508c5e62",
+          "library-asr_supplement:ba234e155cb58fd86ac6e17d"
+        ]
+      }]
+    }
+  },
+  "release_facts": {
+    "123176": {"date": "1959-05-20", "source": "https://hklit.lib.cuhk.edu.hk/fwdb2/"},
+    "123217": {"date": "1522", "source": "https://kansai-u.repo.nii.ac.jp/record/21746/files/KU-0010-20210331-02.pdf#page=7", "note": "现存早期刊本年份"},
+    "193470": {"date": "2015-06", "source": "https://www.csrc.gov.cn/csrc/c101803/c1007028/1007028/files/%E4%B8%8A%E6%B5%B7%E7%B1%B3%E5%93%88%E6%B8%B8%E7%BD%91%E7%BB%9C%E7%A7%91%E6%8A%80%E8%82%A1%E4%BB%BD%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%E9%A6%96%E6%AC%A1%E5%85%AC%E5%BC%80%E5%8F%91%E8%A1%8C%E8%82%A1%E7%A5%A8%E6%8B%9B%E8%82%A1%E8%AF%B4%E6%98%8E%E4%B9%A6%EF%BC%88%E7%94%B3%E6%8A%A5%E7%A8%BF2017%E5%B9%B42%E6%9C%8817%E6%97%A5%E6%8A%A5%E9%80%81%EF%BC%89.pdf#page=139"},
+    "316815": {"date": "2021-03-27", "source": "https://aiming-inc.com/ja/news/game-news/?tag=mushokutensei"},
+    "352381": {"upcoming": true, "source": "https://camp-fire.jp/projects/653933/view"},
+    "470667": {"date": "2027-02-04", "source": "https://one-piece.com/news/83709/index.html"},
+    "537409": {"upcoming": true, "source": "https://bocchi.rocks/omnibus/news/?article_id=67179"},
+    "616668": {"upcoming": true, "source": "https://jujutsukaisen.jp/news/20260829_01.php"},
+    "616930": {"upcoming": true, "source": "https://chainsawman.dog/news/251221_01/"},
+    "621181": {"upcoming": true, "source": "https://bushiroad.com/media/43331c9d8b6eadb7#page=1"},
+    "635767": {"date": "2022-05", "source": "https://bloodontheclocktower.com/pages/about-us"},
+    "697173": {"upcoming": true, "source": "https://one-piece.com/news/81811/index.html"},
+    "718086": {"upcoming": true, "source": "https://cloverworks.co.jp/works/btr_m_hoshi/"},
+    "728630": {"upcoming": true, "source": "https://bang-dream.com/news/2472/"}
+  },
   "analytics": {
     "provider": "umami",
     "script_url": "https://cloud.umami.is/script.js",

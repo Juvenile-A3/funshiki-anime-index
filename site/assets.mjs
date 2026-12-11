@@ -1,6 +1,6 @@
 export const isLocalCover = (path) => /^assets\/covers\/\d+-[a-f0-9]{16}\.webp$/.test(path || "");
 
-export function applyLocalAssets(catalog, manifest) {
+export function applyLocalAssets(catalog, manifest, releaseFacts = {}) {
   for (const subject of catalog.subjects) {
     const saved = manifest.subjects?.[subject.id];
     if (!saved || (saved.catalog_image_source ?? saved.image_source) !== (subject.image || "") ||
@@ -13,6 +13,9 @@ export function applyLocalAssets(catalog, manifest) {
         if (Object.hasOwn(saved.metadata, key)) subject[key] = saved.metadata[key];
       }
     }
+    const release = releaseFacts[subject.id];
+    if (!subject.air_date && release?.date) subject.air_date = release.date;
+    if (!subject.air_date && release?.upcoming) subject.upcoming = true;
     subject.image = saved.image || "";
     subject.image_variants = saved.image_variants || [];
     subject.rating = saved.rating;

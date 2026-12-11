@@ -38,7 +38,7 @@ export function createAnalytics(config, win = window, doc = document) {
     clip(segment, target) {
       send({ url: routePath(), title: doc.title, name: 'clip_click', data: {
         segment_id: segment.id, subject_ids: segment.subject_ids.join(','),
-        bvid: segment.bvid, part: target.p, seconds: target.seconds,
+        bvid: segment.playback_bvid || segment.bvid, part: target.p, seconds: target.seconds,
       } });
     },
   };

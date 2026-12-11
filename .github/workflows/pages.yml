@@ -33,11 +33,14 @@ jobs:
           path: |
             site/assets/covers
             site/assets/subjects.json
-          key: site-assets-v2-${{ hashFiles('data/catalog.json', 'site/assets/subjects.json', 'config/subject-overrides.json', 'scripts/sync_site_assets.py', 'scripts/requirements-assets.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
+            site/assets/relations.json
+          key: site-assets-v3-${{ hashFiles('data/catalog.json', 'site/assets/subjects.json', 'site/assets/relations.json', 'config/subject-overrides.json', 'config/season-policy.json', 'scripts/sync_site_assets.py', 'scripts/sync_site_relations.py', 'scripts/sync_site_seasons.py', 'scripts/requirements-assets.txt') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            site-assets-v2-${{ hashFiles('data/catalog.json', 'site/assets/subjects.json', 'config/subject-overrides.json', 'scripts/sync_site_assets.py', 'scripts/requirements-assets.txt') }}-
+            site-assets-v3-${{ hashFiles('data/catalog.json', 'site/assets/subjects.json', 'site/assets/relations.json', 'config/subject-overrides.json', 'config/season-policy.json', 'scripts/sync_site_assets.py', 'scripts/sync_site_relations.py', 'scripts/sync_site_seasons.py', 'scripts/requirements-assets.txt') }}-
       - name: Check Bangumi changes and update local snapshots
         run: npm run sync:assets -- --refresh --allow-stale
+      - name: Sync direct relations and Bangumi series graphs
+        run: npm run sync:relations -- --allow-stale
       - run: npm run check
       - name: Cache the validated snapshot
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -46,6 +49,7 @@ jobs:
           path: |
             site/assets/covers
             site/assets/subjects.json
+            site/assets/relations.json
           key: ${{ steps.assets-cache.outputs.cache-primary-key }}
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

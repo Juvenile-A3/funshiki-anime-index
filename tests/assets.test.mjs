@@ -57,3 +57,16 @@ test("updated remote metadata overlays the catalog without changing clip associa
   saved.subjects[12].image_variants[0].image = '//external.example/image.webp';
   assert.throws(() => applyLocalAssets(catalog(), saved), /sync:assets/);
 });
+
+test("reviewed release facts fill missing dates or mark announced work, with dated metadata taking precedence", () => {
+  const saved = manifest();
+  saved.subjects[12].metadata = {air_date: null};
+  const upcoming = applyLocalAssets(catalog(), saved, {12: {upcoming: true}}).subjects[0];
+  assert.equal(upcoming.upcoming, true);
+  assert.equal(upcoming.air_date, null);
+  assert.equal(applyLocalAssets(catalog(), saved, {12: {date: '2015-06'}}).subjects[0].air_date, '2015-06');
+  saved.subjects[12].metadata.air_date = '2027-01-01';
+  const dated = applyLocalAssets(catalog(), saved, {12: {upcoming: true}}).subjects[0];
+  assert.equal(dated.air_date, '2027-01-01');
+  assert.equal(dated.upcoming, undefined);
+});

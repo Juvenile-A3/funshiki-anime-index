@@ -2,12 +2,45 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  findSubjects, videoUrl, formatTime, normalize, escapeHtml,
-  parseRoute, validateCatalog, findHomeSubjects, indexSubjects, paginate, CATALOG_PAGE_SIZE, discussionSeasons, subjectCategory, recentBroadcastQuarters, timelineContributors,
-  findSegments, totalDuration, episodeProgress, recordingDate, screeningSubjectIds, catalogFilters, recentCardDateLabel,
+  sortRecordings, compareSegmentStart, findSubjects, videoUrl, formatTime, normalize, escapeHtml,
+  parseRoute, validateCatalog, findHomeSubjects, indexSubjects, paginate, CATALOG_PAGE_SIZE, subjectCategory, timelineContributors,
+  findSegments, segmentTimeRange, totalDuration, episodeProgress, recordingDate, screeningSubjectIds, catalogFilters,
+  indexWorkRelations, clipSeriesRepresentative,
 } from '../site/domain.mjs';
 
 const data = JSON.parse(await readFile(new URL('../data/catalog.json', import.meta.url), 'utf8'));
+
+test('segment cards label estimated ranges without counting them toward total duration', () => {
+  const clip = { bvid: 'a', targets: [{ p: 1, seconds: 50 }], estimated_end: { p: 1, seconds: 67 } };
+  assert.deepEqual(segmentTimeRange(clip), { start: '00:00:50', end: '00:01:07（暂估）' });
+  assert.deepEqual(segmentTimeRange({ ...clip, estimated_end: { p: 2, seconds: 0 } }), {
+    start: 'P1 00:00:50', end: 'P2 00:00:00（暂估）',
+  });
+  assert.deepEqual(segmentTimeRange({ ...clip, targets: [{ p: 1, seconds: 50, end_seconds: 60 }] }), {
+    start: '00:00:50', end: '00:01:00',
+  });
+  assert.equal(segmentTimeRange({ ...clip, estimated_end: undefined }).end, '');
+  assert.deepEqual(totalDuration([clip]), { seconds: 0, incomplete: true, label: '至少 0 秒' });
+});
+
+test('clip series maximizes coverage within the clip, then catalog coverage, then binding order', () => {
+  const catalog = new Map([1, 2, 3, 4, 5, 6].map(id => [id, {id}]));
+  const relations = indexWorkRelations({
+    1: { direct: [[2, '续集'], [2, '改编']], series: [1, 3, 99] },
+    2: { direct: [[3, '前传']], series: [1, 4] },
+    3: { series: [1, 2] },
+  }, catalog);
+  assert.deepEqual([...relations.get(1)], [2, 3]);
+  assert.equal(clipSeriesRepresentative([1, 2, 3], relations), 2);
+  assert.equal(clipSeriesRepresentative([3, 1], relations), 3);
+  assert.equal(clipSeriesRepresentative([4, 2], relations), 2);
+  assert.equal(clipSeriesRepresentative([1, 3, 4], relations), 1);
+  assert.equal(clipSeriesRepresentative([1, 2, 5], relations), 2);
+  assert.equal(clipSeriesRepresentative([4, 5], relations), null);
+  const partial = indexWorkRelations({ 1: {series: [2, 5, 6]}, 2: {series: [1, 3]} }, catalog);
+  assert.equal(clipSeriesRepresentative([1, 2, 3, 4], partial), 2);
+  assert.equal(clipSeriesRepresentative([1, 1], relations), null);
+});
 
 test('screening headings require one substantial clip and exclude brief mentions', () => {
   const clip = (id, seconds, text = '放映会') => ({
@@ -46,8 +79,23 @@ test('episode progress uses the previous broadcast day, actual episodes and conf
   assert.equal(episodeProgress(s,{live_date:'2026-07-09'}),'#3');
   assert.equal(episodeProgress(s,{live_date:'2026-07-10'}),'完结');
   assert.equal(episodeProgress({...s,airing:{episode_count:12,episodes:s.airing.episodes}},{live_date:'2026-07-17'}),'#4');
-  assert.equal(episodeProgress(s,{published_date:'2026-07-10'}),'');
+  assert.equal(episodeProgress(s,{published_date:'2026-07-10'}),'#3');
+  assert.equal(episodeProgress(s,{published_date:'2026-07-11'}),'完结');
+  assert.equal(episodeProgress(s,{live_date:'2026-07-09',published_date:'2026-07-10'}),'#3');
   assert.equal(recordingDate({live_date:'2026-07-02',published_date:'2026-07-03'}),'2026-07-02');
+});
+
+test('undated anime without broadcast evidence show a preview badge', () => {
+  const recording = {live_date:'2026-11-07'};
+  const film = {type:2,platform:'剧场版',air_date:null};
+  const series = {type:2,platform:'TV',air_date:null};
+  assert.equal(episodeProgress(film, recording), '预告');
+  assert.equal(episodeProgress({...film,air_date:'2026-11-06'}, recording), '完结');
+  assert.equal(episodeProgress(series, recording), '预告');
+  assert.equal(episodeProgress({...series,airing:{episodes:[
+    {number:1,broadcast_date:'2026-11-06'},
+  ]}}, recording), '#1');
+  assert.equal(episodeProgress({...series,air_date:'2026-10-01'}, recording), '');
 });
 
 test('pagination covers every result once and clamps empty or invalid pages', () => {
@@ -113,20 +161,42 @@ test('mention ranking deduplicates recordings then uses non-screening union dura
   assert.equal(indexed[0].mentionCount,1);
   assert.equal(indexed[2].discussionSeconds,50);
   assert.equal(indexed[3].discussionSeconds,150);
-  // Special quarter priority stays ahead of the mention comparator.
-  c.subjects.forEach((s,i)=>s.quarter=i===0?'202610':'202607');
-  const fresh = structuredClone(c);
-  fresh.segments.forEach(e=>e.text='时光机');
-  assert.equal(findHomeSubjects(fresh,{quickFilter:'time-machine'})[0].id,1);
 });
 
-test('time machine includes all archived seasons with explicit time-machine discussions, newest quarter first', () => {
-  const catalog = homeData([[1,'201610',1],[2,'201610',3],[3,'201607',9],[4,'201610',10,4],[5,'201604',8],[6,'201601',7],[7,'201604',20]]);
-  for (const entry of catalog.segments) if (!entry.subject_ids.includes(7)) entry.text='时光机回顾';
-  const options={quickFilter:'time-machine',now:new Date(2026,9,19)};
-  assert.deepEqual(findHomeSubjects(catalog,options).map(s=>s.id),[2,1,3,5,6]);
-  assert.deepEqual(findHomeSubjects(catalog,{...options,quarter:'201604'}).map(s=>s.id),[5]);
-  assert.deepEqual(findHomeSubjects(catalog,{...options,now:new Date(2028,0,1)}).map(s=>s.id),[2,1,3,5,6]);
+test('time machine uses the tenth anniversary of completed editions, newest release first', () => {
+  const catalog = homeData([[1,'201610',1],[2,'201610',3,4],[3,'201607',9,1],[4,'999999',10],[5,'201610',8]]);
+  const dates = ['2016-10-20', '2016-10-19', '2016-07', null, '2016-10'];
+  catalog.subjects.forEach((s, i) => { s.air_date = dates[i]; });
+  catalog.subjects[0].airing = {confirmed_end: '2017-03-23'};
+  catalog.segments[0].text = 'old editorial heading';
+  const options = {quickFilter: 'time-machine', now: new Date('2026-10-19T12:00:00+08:00'),
+    timeMachine: {completed: [2, 3, 5]}};
+  assert.deepEqual(findHomeSubjects(catalog, options).map(s => s.id), [2, 3]);
+  assert.deepEqual(findHomeSubjects(catalog, {...options, category: 'game', quarter: '201610'}).map(s => s.id), [2]);
+  assert.deepEqual(findHomeSubjects(catalog, {...options, now: new Date('2026-10-31T12:00:00+08:00')}).map(s => s.id), [1, 2, 5, 3]);
+});
+
+test('time machine checks completion and only ignores the reviewed anime tie-in clips', () => {
+  const catalog = homeData([[1,'201601',1,1],[2,'201601',1,1],[3,'201601',1,4],[4,'201601',1,4],
+    [5,'201601',1],[6,'202401',0],[7,'201601',1],[8,'201601',1],[9,'201601',1]]);
+  catalog.subjects.forEach(s => { s.air_date = s.id === 6 ? '2024-01-01' : '2016-01-01'; });
+  catalog.subjects[4].airing = {confirmed_end: '2016-04-01'};
+  catalog.subjects[6].airing = {episode_count: 1, episodes: [{number: 1, broadcast_date: '2016-01-01'}]};
+  catalog.subjects[7].airing = {episode_count: 2, episodes: [
+    {number: 1, broadcast_date: '2016-01-01'}, {number: 1, broadcast_date: '2016-01-01'},
+  ]};
+  catalog.subjects[8].airing = {end: '2016-02-01'};
+  const [tied, independent] = catalog.segments;
+  Object.assign(tied, {id: 'tie-in', subject_ids: [1, 2, 6]});
+  independent.id = 'actual-retrospective';
+  const options = {quickFilter: 'time-machine', now: new Date('2026-12-11T12:00:00+08:00'), timeMachine: {
+    completed: [1, 2, 3, 4], ongoing: [3, 5], context_only: {
+      1: [{anime: 6, segments: ['tie-in']}], 2: [{anime: 6, segments: ['tie-in']}],
+    },
+  }};
+  assert.deepEqual(new Set(findHomeSubjects(catalog, options).map(s => s.id)), new Set([2, 4, 7]));
+  assert.deepEqual(new Set(findHomeSubjects(catalog, {...options, now: new Date('2034-01-01T12:00:00+08:00')}).map(s => s.id)), new Set([1, 2, 4, 7]));
+  assert.ok(findHomeSubjects(catalog, {quickFilter: 'all'}).some(s => s.id === 1));
 });
 
 test('equal mention counts and durations put the latest discussion first before name order', () => {
@@ -135,49 +205,71 @@ test('equal mention counts and durations put the latest discussion first before 
   assert.deepEqual(findHomeSubjects(catalog,{quickFilter:'all'}).map(s=>s.id),[2,1,3]);
 });
 
-test('undated quarter and satellite include unscheduled anime alongside future releases', () => {
+test('satellite uses release dates across media and verified announcements without dates', () => {
   const catalog = homeData([
-    [1, '999999', 4], [2, '202701', 3], [3, '202610', 6],
-    [4, '202607', 5], [5, '999999', 8, 4], [6, null, 2],
+    [1, '999999', 4], [2, '202701', 3], [3, '202610', 6, 4],
+    [4, '202610', 5, 1], [5, '999999', 8, 4], [6, null, 2],
   ]);
-  const options = { quickFilter: 'all', now: new Date(2026, 9, 19) };
-  assert.deepEqual(findHomeSubjects(catalog, { ...options, quarter: '999999' }).map(s => s.id), [1, 6]);
-  assert.deepEqual(findHomeSubjects(catalog, { ...options, quickFilter: 'satellite' }).map(s => s.id), [1, 2, 6]);
+  const dates = [null, '2027-01-01', '2026-10-20', '2026-10-19', null, null];
+  catalog.subjects.forEach((s, i) => { s.air_date = dates[i]; });
+  catalog.subjects[4].upcoming = true;
+  catalog.videos.forEach(v => { v.published_date = '2024-01-01'; });
+  const options = { quickFilter: 'all', now: new Date('2026-10-19T12:00:00+08:00') };
+  assert.deepEqual(findHomeSubjects(catalog, { ...options, quarter: '999999' }).map(s => s.id), [5, 1, 6]);
+  assert.deepEqual(findHomeSubjects(catalog, { ...options, quickFilter: 'satellite' }).map(s => s.id), [3, 2, 5]);
   assert.deepEqual(findHomeSubjects(catalog, {
-    ...options, quickFilter: 'satellite', quarter: '999999',
-  }).map(s => s.id), [1, 6]);
-  assert.deepEqual(findHomeSubjects(catalog, { ...options, quickFilter: 'recent' }).map(s => s.id), [3, 4]);
+    ...options, quickFilter: 'satellite', quarter: '999999', category: 'game',
+  }).map(s => s.id), [5]);
 });
 
-test('recent is default, includes continuing broadcasts, excludes long series, and sorts current before previous', () => {
-  const catalog = homeData([[1, '202604', 1], [2, '202607', 5], [3, '202610', 2], [4, '202601', 9], [5, '202607', 8]]);
-  catalog.subjects[0].airing = { quarters: ['202604', '202607'], long_running: false };
-  catalog.subjects[3].airing = { quarters: ['202601', '202604', '202607', '202610'], long_running: true };
-  catalog.subjects[4].airing = { quarters: ['202607', '202610'], long_running: false };
-  assert.deepEqual(findHomeSubjects(catalog, {now:new Date(2026, 9, 19)}).map(s => s.id), [5, 3, 2, 1]);
-});
-
-test('season changes only at a majority regular talk, never at a tea party or preview', () => {
-  const catalog = homeData([[1, '202607', 1], [2, '202607', 1], [3, '202607', 1], [4, '202610', 1], [5, '202610', 1], [6, '202610', 1]]);
+test('recent ranks the last 90 days by recording count, latest discussion, then deduplicated duration', () => {
+  const catalog = homeData([[1,'201001',1,4],[2,'202701',1,1],[3,'202610',1],[4,'202610',1],[5,'202610',1]]);
+  catalog.subjects[1].air_date = '2027-01-01';
+  catalog.subjects[2].airing = {long_running: true};
   catalog.videos = [
-    {bvid:'summer',kind:'talk',live_date:'2026-07-11'},
-    {bvid:'tea',kind:'tea',live_date:'2026-09-26'},
-    {bvid:'early',kind:'talk',live_date:'2026-10-03'},
-    {bvid:'autumn',kind:'talk',live_date:'2026-10-10'},
+    {bvid:'too-old',live_date:'2026-09-12',published_date:'2026-09-13'},
+    {bvid:'first',published_date:'2026-09-13'},
+    {bvid:'middle',live_date:'2026-11-15'},
+    {bvid:'today',live_date:'2026-12-11'},
+    {bvid:'tomorrow',live_date:'2026-12-12'},
+    {bvid:'screening',kind:'screening',live_date:'2026-12-11'},
   ];
+  const clip = (id, bvid, start, end, source) => ({subject_ids: [id], bvid, source,
+    kind: 'indexed', targets: [{p: 1, seconds: start, end_seconds: end}]});
   catalog.segments = [
-    ...[1,2,3].map(id=>({bvid:'summer',kind:'indexed',subject_ids:[id]})),
-    ...[4,5,6].map(id=>({bvid:'tea',kind:'indexed',subject_ids:[id]})),
-    ...[1,2,3,4].map(id=>({bvid:'early',kind:'indexed',subject_ids:[id]})),
-    ...[5,6].map(id=>({bvid:'early',kind:'indexed',text:'PV 鉴赏',subject_ids:[id]})),
-    ...[1,4,5,6].map(id=>({bvid:'autumn',kind:'indexed',subject_ids:[id]})),
+    clip(1,'first',0,10), clip(1,'middle',0,20),
+    clip(2,'today',0,100), clip(2,'today',50,150),
+    clip(3,'middle',0,200), clip(3,'today',0,500,{type:'screening-guide'}),
+    clip(4,'today',0,100), clip(4,'too-old',0,500), clip(4,'tomorrow',0,500),
+    clip(5,'screening',0,1000),
   ];
-  assert.equal(discussionSeasons(catalog,new Date(2026,9,9)).current,'202607');
-  const result=discussionSeasons(catalog,new Date(2026,9,10));
-  assert.equal(result.current,'202610');
-  assert.equal(result.previous,'202607');
-  assert.equal(result.transitions.at(-1).bvid,'autumn');
-  assert.equal(discussionSeasons(catalog,new Date(2027,0,1)).current,'202610');
+  const now = new Date('2026-12-10T16:30:00Z');
+  const results = findHomeSubjects(catalog, {now});
+  assert.deepEqual(results.map(s => s.id), [1, 2, 4, 3]);
+  assert.deepEqual(results[1].recent, {mentionCount: 1, latest: '2026-12-11', discussionSeconds: 150});
+  assert.deepEqual(findHomeSubjects(catalog, {now, quickFilter: 'current', category: 'game'}).map(s => s.id), [1]);
+  assert.equal(findHomeSubjects(catalog, {now, quickFilter: 'all'}).find(s => s.id === 4).mentionCount, 3);
+});
+
+test('recent puts the last 30 days first and skips pure OP/ED recordings', () => {
+  const catalog = homeData([[1,'202610',1],[2,'202610',1],[3,'202610',1],[4,'202610',1],[5,'202610',1]]);
+  catalog.videos = [
+    {bvid:'october',kind:'talk',live_date:'2026-10-10'},
+    {bvid:'previous',kind:'talk',live_date:'2026-11-11'},
+    {bvid:'cutoff',kind:'talk',live_date:'2026-11-12'},
+    {bvid:'songs',kind:'op_ed',live_date:'2026-12-04'},
+    {bvid:'mixed',kind:'op_ed',also:['talk'],live_date:'2026-12-05'},
+  ];
+  const clip = (id, bvid) => ({subject_ids: [id], bvid, kind: 'indexed',
+    targets: [{p: 1, seconds: 0, end_seconds: 100}]});
+  catalog.segments = [
+    clip(1,'october'), clip(1,'previous'), clip(2,'cutoff'), clip(3,'songs'),
+    clip(4,'mixed'), clip(5,'previous'), clip(5,'songs'),
+  ];
+  const now = new Date('2026-12-11T12:00:00+08:00');
+  const results = findHomeSubjects(catalog, {now});
+  assert.deepEqual(results.map(s => s.id), [4, 2, 1, 5]);
+  assert.deepEqual(results[3].recent, {mentionCount: 1, latest: '2026-11-11', discussionSeconds: 100});
 });
 
 test('book filter combines manga and novels', () => {
@@ -194,41 +286,82 @@ test('optional child filters count distinct works, order populated subtypes and 
     {id: 5, type: 1, platform: '漫画', air_date: '2023-01-01'},
   ];
   const filter = choices => catalogFilters(subjects, {category: 'game', ...choices});
-  assert.deepEqual(filter({}).subtypes, [['Galgame', 2], ['音游', 1]]);
+  assert.deepEqual(Object.fromEntries(filter({}).subtypes), {'Galgame': 2, '其他': 2, '音游': 1});
   assert.deepEqual(filter({}).years, ['2025', 'undated']);
   assert.equal(filter({}).subjects.length, 4);
   assert.deepEqual(filter({year: '2025'}).subjects.map(s => s.id), [1, 2, 4]);
   assert.deepEqual(filter({year: '2025'}).seasonsByYear.get('2025'), ['07']);
   assert.deepEqual(filter({subtype: 'Galgame', year: '2025', season: '07'}).subjects.map(s => s.id), [1, 2]);
+  assert.equal(filter({subtype: 'Galgame／视觉小说'}).subtype, 'Galgame');
   assert.deepEqual(filter({year: 'undated', season: '07'}).subjects.map(s => s.id), [3]);
   assert.equal(filter({category: 'book', subtype: 'Galgame'}).subtype, 'all');
 });
 
-test('recent seasons follow eligible broadcasts across years and skip broadcast gaps', () => {
-  const show = {type: 2, platform: 'TV', quarter: '202510', air_date: '2025-11-03',
-    airing: {quarters: ['202510', '202601'], episode_dates: ['2025-12-29', '2026-02-12']}};
-  const filter = (quickFilter, year) => catalogFilters([show], {quickFilter, year}, {transitions: []});
-  assert.deepEqual(filter('all', '2025').seasonsByYear.get('2025'), ['10']);
-  assert.deepEqual(filter('recent', '2025').seasonsByYear.get('2025'), ['10']);
-  assert.deepEqual(filter('recent', '2026').seasonsByYear.get('2026'), ['01']);
+test('catalog filters keep a known subtype and date when the current section has no matching works', () => {
+  const recent = [{id: 1, type: 1, platform: '漫画', air_date: '2026-01-01'}];
+  const novel = {id: 2, type: 1, platform: '小说', air_date: '2025-10-01'};
+  const all = [...recent, novel];
+  const requested = {category: 'book', subtype: '小说', year: '2025', season: '10'};
+  const filters = catalogFilters(recent, requested, all);
+  assert.equal(filters.subtype, '小说');
+  assert.equal(filters.year, '2025');
+  assert.equal(filters.season, '10');
+  assert.deepEqual(filters.subjects, []);
+  assert.deepEqual(catalogFilters(all, filters).subjects, [novel]);
 });
 
-test('recent cards display the broadcast quarter matching the selected date', () => {
-  const show = {type: 2, platform: 'TV', quarter: '202607', air_date: '2026-07-03',
-    airing: {quarters: ['202607', '202610', '202701']}};
-  const discussion = {current: '202610', previous: '202607', transitions: []};
-  assert.equal(recentCardDateLabel(show, discussion, 'all'), '2026 年夏季首播 · 2026 年秋季续播');
-  assert.equal(recentCardDateLabel(show, discussion, '2027'), '2026 年夏季首播 · 2027 年冬季续播');
-  assert.equal(recentCardDateLabel(show, discussion, '202607'), '2026 年夏季首播');
+test('game facets group detailed tags and reserve Other for games with no other facet', () => {
+  const taggedGames = [
+    ['Galgame', 'ADV', 'MUG'], ['FTG', 'AAVG'], ['AVG'], ['RPG', 'ARPG', '手游'],
+    ['RTS', 'SIM'], ['CCG'], ['手游'], ['Android'], ['ADV', 'MUG'],
+    ['ACT', '休闲'], ['RPG', 'Roguelike'], ['MUG', 'EDU', '手游'], ['ADV', '手游'],
+  ].map((game_genres, id) => ({id: id + 1, type: 4, game_genres}));
+  const filter = subtype => catalogFilters(taggedGames, {category: 'game', subtype});
+  const ids = subtype => filter(subtype).subjects.map(s => s.id);
+  assert.deepEqual(ids('动作/冒险'), [2, 3, 10, 13]);
+  assert.equal(filter('FTG').subtype, '动作/冒险');
+  assert.equal(filter('动作与冒险').subtype, '动作/冒险');
+  assert.equal(filter('动作冒险').subtype, '动作/冒险');
+  assert.equal(filter('角色扮演').subtype, 'RPG');
+  assert.equal(filter('策略与模拟').subtype, '策略/模拟');
+  assert.equal(filter('策略模拟').subtype, '策略/模拟');
+  assert.equal(filter('其他游戏').subtype, '其他');
+  assert.deepEqual(ids('RPG'), [4, 11]);
+  assert.deepEqual(ids('策略/模拟'), [5]);
+  assert.deepEqual(ids('音游'), [1, 9, 12]);
+  assert.deepEqual(ids('其他'), [6, 8]);
+  assert.deepEqual(ids('手游'), [4, 7, 12, 13]);
 });
 
-test('a split cour keeps its premiere label and skips the intervening season', () => {
-  const show = {type: 2, platform: 'TV', quarter: '202610', air_date: '2026-10-05',
-    airing: {quarters: ['202610', '202704']}};
-  const discussion = {current: '202610', previous: '202607', transitions: []};
-  assert.equal(recentCardDateLabel(show, discussion, '2027'), '2026 年秋季首播 · 2027 年春季续播');
-  assert.deepEqual(catalogFilters([show], {quickFilter: 'recent', year: '2027'}, discussion)
-    .seasonsByYear.get('2027'), ['04']);
+test('game search recognizes exact Bangumi genre tags and the Chinese category', () => {
+  const catalog = homeData([[1, '202607', 1], [2, '202607', 1]]);
+  Object.assign(catalog.subjects[0], {type: 4, game_genres: ['FTG']});
+  Object.assign(catalog.subjects[1], {type: 4, game_genres: ['AAVG']});
+  assert.deepEqual(findSubjects(catalog, 'FTG').map(s => s.id), [1]);
+  for (const query of ['动作/冒险', '动作冒险', '动作与冒险']) {
+    assert.deepEqual(new Set(findSubjects(catalog, query).map(s => s.id)), new Set([1, 2]));
+  }
+});
+
+test('recent date filters use each work’s release quarter, including legacy links', () => {
+  const catalog = homeData([[1, '202607', 1], [2, '202610', 1]]);
+  const [continuing, autumn] = catalog.subjects;
+  continuing.air_date = '2026-08-03';
+  continuing.airing = {quarters: ['202607', '202610', '202704']};
+  const now = new Date(2026, 9, 19);
+  const options = {quickFilter: 'recent', now};
+  const recent = findHomeSubjects(catalog, options);
+  assert.deepEqual(recent.map(s => s.id).sort(), [1, 2]);
+  const autumnFilter = catalogFilters(recent, {year: '2026', season: '10'});
+  assert.deepEqual(autumnFilter.years, ['2026']);
+  assert.deepEqual(autumnFilter.seasonsByYear.get('2026'), ['07', '10']);
+  assert.deepEqual(autumnFilter.subjects.map(s => s.id), [autumn.id]);
+  const unavailable = catalogFilters(recent, {year: '2027', season: '04'});
+  assert.equal(unavailable.year, '2027');
+  assert.equal(unavailable.season, '04');
+  assert.deepEqual(unavailable.subjects, []);
+  assert.deepEqual(findHomeSubjects(catalog, {...options, quarter: '202610'}).map(s => s.id), [2]);
+  assert.deepEqual(findHomeSubjects(catalog, {...options, quarter: '202704'}), []);
 });
 
 test('each calendar season covers exactly three release months', () => {
@@ -239,27 +372,6 @@ test('each calendar season covers exactly three release months', () => {
     const filtered = catalogFilters(subjects, {year: '2026', season});
     assert.deepEqual(filtered.subjects.map(s => s.id), ids);
   }
-});
-
-test('late finales stay in the previous season until the discussion-season boundary', () => {
-  const seasons={transitions:[{quarter:'202610',date:'2026-10-10'}]};
-  const subject={type:2,platform:'TV',quarter:'202607',airing:{quarters:['202607','202610'],episode_dates:['2026-09-27','2026-10-04'],end:'2026-10-04'}};
-  assert.deepEqual(recentBroadcastQuarters(subject,seasons),['202607']);
-  subject.airing.episode_dates.push('2026-10-11');
-  assert.deepEqual(recentBroadcastQuarters(subject,seasons),['202607','202610']);
-  const october={...subject,quarter:'202610',airing:{quarters:['202610'],episode_dates:['2026-10-01']}};
-  assert.deepEqual(recentBroadcastQuarters(october,seasons),['202610']);
-});
-
-test('films, OVA and one-shot WEB releases use release quarter, not discussion or invented continuations', () => {
-  const seasons={transitions:[{quarter:'202610',date:'2026-10-10'}]};
-  for (const platform of ['剧场版','OVA','WEB']) {
-    const s={type:2,platform,quarter:'202607',airing:{episode_count:1,quarters:['202607','202610']}};
-    assert.deepEqual(recentBroadcastQuarters(s,seasons),['202607']);
-  }
-  const catalog=homeData([[1,'202610',1],[2,'202607',1],[3,'202604',1]]);
-  catalog.subjects.forEach(s=>s.platform='剧场版');
-  assert.deepEqual(findHomeSubjects(catalog,{now:new Date(2026,10,5)}).map(s=>s.id),[1,2]);
 });
 
 test('contributor credits rank distinct adopted recordings, not number of segments', () => {
@@ -304,4 +416,24 @@ test('hash routing supports Pages subdirectories and queries', () => {
   assert.equal(parseRoute('#/anime/535669?from=home').params.get('from'), 'home');
   assert.equal(parseRoute('').page, 'home');
   assert.equal(formatTime(1405), '00:23:25');
+});
+test('recordings use live date first, newest first, with stable ties and undated entries last', () => {
+  const rows = [
+    { id: 'aug22', live_date: '2026-08-22', published_date: '2026-08-23' },
+    { id: 'undated' },
+    { id: 'aug25-live', live_date: '2026-08-25', published_date: '2026-08-20' },
+    { id: 'aug25-upload', published_date: '2026-08-25' },
+  ];
+  assert.deepEqual(sortRecordings(rows).map(v => v.id), ['aug25-live', 'aug25-upload', 'aug22', 'undated']);
+  assert.equal(rows[0].id, 'aug22');
+});
+
+test('recording clips follow the original starting part and timestamp, not alternate playback', () => {
+  const rows = [
+    { id: 'p2-later', targets: [{ p: 2, seconds: 70 }] },
+    { id: 'p3-first', targets: [{ p: 3, seconds: 1 }] },
+    { id: 'p1-cross', cross_p: true, targets: [{ p: 1, seconds: 1700 }, { p: 2, seconds: 0, end_seconds: 120 }] },
+    { id: 'p2-earlier', targets: [{ p: 2, seconds: 5 }], playback_targets: [{ p: 3, seconds: 1200 }] },
+  ];
+  assert.deepEqual(rows.sort(compareSegmentStart).map(e => e.id), ['p1-cross', 'p2-earlier', 'p2-later', 'p3-first']);
 });

@@ -9,30 +9,60 @@
       content="从一部作品出发，找到泛式聊到它的录播切片。基于泛式档案整理的数据，按作品、季度和录播检索。"
     />
     <title>诶嘿漫谈部 · 聊过的作品，有迹可循</title>
-    <link rel="icon" href="./assets/favicon-eihei.ico" />
+    <link rel="icon" href="./assets/favicon-head.ico?v=closeup-2" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+    <link rel="icon" href="./assets/favicon-head-16.png?v=closeup-2" sizes="16x16" type="image/png" />
+    <link rel="icon" href="./assets/favicon-head-32.png?v=closeup-2" sizes="32x32" type="image/png" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./theme-lounge.css" />
   </head>
   <body>
+    <div class="site-background" aria-hidden="true">
+      <div class="site-background-layer"></div>
+      <div class="site-background-layer"></div>
+    </div>
     <a class="skip" href="#main">跳到主要内容</a>
     <header class="header">
       <div class="header-inner">
         <a class="brand" href="#/" aria-label="诶嘿漫谈部 首页">
+          <img class="brand-logo" src="./assets/logo.png?v=original-compact-2" alt="" width="88" height="72">
           <span class="brand-wordmark"><span class="brand-seal">诶嘿</span><span>漫谈部</span></span>
         </a>
         <nav aria-label="主导航">
+          <button class="header-search" id="header-search" type="button" aria-label="搜索作品或切片" aria-haspopup="dialog" aria-controls="quick-search" hidden>
+            <i class="search-glass" aria-hidden="true"></i><span>搜索</span><kbd aria-hidden="true">/</kbd>
+          </button>
           <a href="#/" data-nav="anime">聊动画</a>
           <a href="#/videos" data-nav="videos">补录播</a>
           <a href="#/about" data-nav="about">关于本站</a>
         </nav>
       </div>
     </header>
+    <dialog id="quick-search" class="quick-search" aria-label="搜索作品或切片">
+      <form class="quick-search-form" role="search">
+        <i class="search-glass" aria-hidden="true"></i>
+        <input type="search" aria-label="搜索作品或切片" placeholder="搜索作品或切片" enterkeyhint="search" autocomplete="off" autofocus>
+        <button type="button" aria-label="关闭搜索">×</button>
+      </form>
+      <div class="quick-results"></div>
+      <p class="quick-status" role="status"></p>
+      <a class="quick-all" hidden>查看全部结果 <span aria-hidden="true">→</span></a>
+    </dialog>
     <main id="main" tabindex="-1">
       <div class="loading">正在打开杂谈档案…</div>
     </main>
     <footer>
       <span><strong>诶嘿漫谈部</strong> · 粉丝项目，非官方</span>
     </footer>
+    <button class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部" hidden>↑</button>
+    <aside class="site-mascot" aria-label="看板角色" hidden>
+      <button class="mascot-portrait" type="button" aria-label="切换看板角色" aria-controls="mascot-actions"><img alt="" draggable="false"></button>
+      <div class="mascot-actions" id="mascot-actions">
+        <button class="mascot-next" type="button">换一个</button>
+        <button class="mascot-pin" type="button" aria-pressed="false">固定</button>
+        <button class="mascot-hide" type="button">隐藏</button>
+      </div>
+    </aside>
+    <button class="mascot-restore" type="button" hidden>恢复看板</button>
     <noscript
       >请启用 JavaScript 查看索引。原始录播可前往 B
       站下播型泛式录播组的公开收藏夹查看。</noscript

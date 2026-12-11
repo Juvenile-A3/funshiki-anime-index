@@ -1,4 +1,4 @@
-"""Sync public Bangumi metadata and responsive covers. Python 3.10+ / Pillow."""
+"""Sync public Bangumi metadata, responsive covers and episode dates. Python 3.10+ / Pillow."""
 import argparse
 import copy
 import hashlib
@@ -14,13 +14,23 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from PIL import Image, ImageOps
+from sync_site_seasons import sync_broadcasts, write_broadcast_report
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'site/assets'
 MANIFEST = ASSETS / 'subjects.json'
 COVER_PATTERN = re.compile(r'assets/covers/\d+-[a-f0-9]{16}\.webp')
 FIELDS = ('name', 'original_name', 'aliases', 'type', 'platform', 'air_date', 'quarter', 'summary', 'image')
+OVERRIDE_FIELDS = {*FIELDS, 'mobile_first'}
 PIPELINE_VERSION = 2
+# Keep Bangumi's browser genres as search terms. The site groups them for display.
+GAME_BROWSER_GENRES = (
+    'AAVG', 'ACT', 'ADV', 'ARPG', 'AVG', 'CCG', 'CRPG', 'DBG', 'DRPG', 'EDU',
+    'FPS', 'FTG', 'Fly', 'Horror', 'JRPG', 'MMORPG', 'MOBA', 'MUG', 'PUZ',
+    'Platform', 'RAC', 'RPG', 'RTS', 'RTT', 'Rhythm', 'Roguelike', 'SIM',
+    'SLG', 'SPG', 'SRPG', 'STG', 'Sandbox', 'Strategy', 'Survival', 'TAB',
+    'TBS', 'TBT', 'TCG', 'TPS', 'VN', '休闲', 'Galgame',
+)
 
 
 def download(url):
@@ -38,34 +48,9 @@ def download(url):
             time.sleep(attempt + 1)
 
 
-def infobox_values(detail, key):
-    values = []
-    for field in detail.get('infobox', []):
-        if field.get('key') == key:
-            value = field.get('value')
-            for item in value if isinstance(value, list) else [value]:
-                name = item.get('v') if isinstance(item, dict) else item
-                if isinstance(name, str) and name.strip():
-                    values.append(name.strip())
-    return values
-
-
 def game_genres(detail):
-    declared = infobox_values(detail, '游戏类型')
-    tags = [tag for tag in detail.get('meta_tags', []) if isinstance(tag, str)]
-    labels = ' / '.join([*declared, *tags])
-    genres = []
-    if re.search(r'(?<![a-z])(?:vn|adv|avg|galgame)(?![a-z])|visual novel|视觉小说|視覺小說|アドベンチャー', labels, re.I):
-        genres.append('Galgame')
-    if re.search(r'rpg|角色扮演|ロールプレイング', labels, re.I):
-        genres.append('RPG')
-    if re.search(r'(?<![a-z])mug(?![a-z])|音游|音遊|音乐游戏|節奏遊戲|rhythm', labels, re.I):
-        genres.append('音游')
-    if not genres:
-        genres.extend(declared)
-    if any(p.casefold() in {'ios', 'android', 'iphone', 'ipad'} for p in infobox_values(detail, '平台')):
-        genres.append('手游')
-    return list(dict.fromkeys(genres))
+    tags = {tag.strip().casefold() for tag in (detail.get('meta_tags') or []) if isinstance(tag, str)}
+    return [name for name in GAME_BROWSER_GENRES if name.casefold() in tags]
 
 
 def normalize_metadata(detail):
@@ -148,9 +133,16 @@ def sync_subject(subject, previous, refresh, overrides):
                      rating={key: rating.get(key, 0) for key in ('score', 'total', 'rank')},
                      rating_fetched_at=datetime.now(timezone.utc).isoformat())
     metadata = dict(entry['upstream'])
-    if set(overrides) - set(FIELDS):
+    if set(overrides) - OVERRIDE_FIELDS:
         raise ValueError('Unknown override field')
     metadata.update(overrides)
+    mobile_first = metadata.pop('mobile_first', False)
+    if not isinstance(mobile_first, bool) or (mobile_first and metadata['type'] != 4):
+        raise ValueError('Invalid mobile_first override')
+    if metadata['type'] == 4:
+        metadata['game_genres'] = [name for name in metadata.get('game_genres', []) if name != '手游']
+        if mobile_first:
+            metadata['game_genres'].append('手游')
     if (any(not isinstance(metadata.get(k), str) for k in ('name', 'original_name', 'platform', 'summary', 'image'))
             or not metadata['name'].strip() or metadata.get('type') not in (1, 2, 3, 4, 6)
             or not isinstance(metadata.get('aliases'), list)
@@ -239,7 +231,7 @@ def write_report(report, directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--refresh', action='store_true', help='Check all metadata and image contents')
+    parser.add_argument('--refresh', action='store_true', help='Check all metadata, images and incomplete broadcast schedules')
     parser.add_argument('--allow-stale', action='store_true', help='Keep valid old snapshots on network failure')
     args = parser.parse_args()
     catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
@@ -280,12 +272,16 @@ def main():
                 print(f'Checked {index}/{len(futures)}; failures: {len(report["failures"])}', flush=True)
     ids = {str(s['id']) for s in catalog['subjects']}
     manifest['subjects'] = {sid: entry for sid, entry in manifest['subjects'].items() if sid in ids}
+    broadcast_failures = sync_broadcasts(manifest, ROOT, download, refresh=args.refresh, incremental=True)
     save_manifest(manifest)
+    write_broadcast_report(ROOT, manifest, broadcast_failures)
     report['removed'] = prune_covers(manifest)
     report['changes'].sort(key=lambda change: change['id'])
     write_report(report, ROOT / 'output/site-sync')
     if report['failures'] and (not args.allow_stale or any(not f['fallback'] for f in report['failures'])):
         raise SystemExit('Some subjects could not be synchronized; see output/site-sync/changes.json')
+    if broadcast_failures and (not args.allow_stale or any(not f['fallback'] for f in broadcast_failures)):
+        raise SystemExit('播出资料未全部同步，请查看 output/site-seasons/report.json')
 
 
 if __name__ == '__main__':
