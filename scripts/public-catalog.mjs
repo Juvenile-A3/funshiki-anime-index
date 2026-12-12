@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { isIndexedSegment, recordingKinds } from '../site/domain.mjs';
+import settings from '../config/site.json' with { type: 'json' };
 
 const pick = (value, keys) => Object.fromEntries(keys.filter(k => Object.hasOwn(value, k)).map(k => [k, value[k]]));
 const target = value => pick(value, ['p','cid','seconds','end_seconds','variant']);
@@ -8,6 +10,17 @@ const target = value => pick(value, ['p','cid','seconds','end_seconds','variant'
 const page = value => pick(value, ['p','cid','duration','title','variant','verification']);
 
 export function publicCatalog(input) {
+  const hidden = new Set(settings.hidden_recording_kinds);
+  const works = new Set(), recordings = new Set();
+  for (const e of input.segments) {
+    if (e.hidden || !isIndexedSegment(e) || !e.subject_ids.length) throw new Error('存在未公开切片，请重新导出');
+    recordings.add(e.bvid);
+    for (const id of e.subject_ids) works.add(id);
+  }
+  if (input.subjects.some(s => s.hidden || !works.has(s.id)) ||
+      input.videos.some(v => v.hidden || !recordings.has(v.bvid) || recordingKinds(v).some(k => hidden.has(k)))) {
+    throw new Error('存在未公开作品或录播，请重新导出');
+  }
   const result = {
     schema_version: input.schema_version,
     subjects: input.subjects.map(s => pick(s, ['id','name','original_name','aliases','search_aliases','type','platform','air_date','quarter','image','summary','collection_bvids'])),

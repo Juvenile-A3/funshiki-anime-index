@@ -16,7 +16,7 @@
     "sync:seasons": "python scripts/sync_site_seasons.py",
     "test:seasons": "python -m unittest discover -s tests -p test_site_seasons.py",
     "test:sync": "python -m unittest discover -s tests -p test_site_assets.py && python -m unittest discover -s tests -p test_site_relations.py",
-    "test": "node --test tests/archive.test.mjs tests/domain.test.mjs tests/assets.test.mjs tests/analytics.test.mjs tests/public-catalog.test.mjs",
+    "test": "node --test tests/archive.test.mjs tests/domain.test.mjs tests/assets.test.mjs tests/analytics.test.mjs tests/public-catalog.test.mjs tests/static-pages.test.mjs",
     "check": "npm test && npm run build"
   }
 }

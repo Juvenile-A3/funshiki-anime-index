@@ -1,16 +1,13 @@
 import {
-  escapeHtml as esc,
-  segmentTimeRange, preferredPlaybackTarget, totalDuration, episodeProgress, findSegments,
-  findSubjects, findHomeSubjects, catalogFilters, subtypeCounts, seasonNames, quarterStartMonth, timelineContributors, recordingCoverage,
-  parseRoute,
-  validateCatalog,
-  videoUrl, recordingDate, sortRecordings, compareSegmentStart, programNames, recordingKinds, recordingView, recordingEntries,
-  categories, subjectCategory, isIndexedSegment, paginate, screeningSubjectIds,
-  indexWorkRelations, clipSeriesRepresentative,
+  escapeHtml as esc, segmentTimeRange, preferredPlaybackTarget, findSegments,
+  findSubjects, findHomeSubjects, catalogFilters, subtypeCounts, seasonNames, quarterStartMonth,
+  timelineContributors, validateCatalog, videoUrl, recordingDate as dateOf,
+  recordingKinds, categories, subjectCategory, paginate,
 } from "./domain.mjs";
 import { createAnalytics } from "./analytics.mjs";
 import { aboutMarkup } from "./about.mjs";
-import { isLocalCover } from "./assets.mjs";
+import { createPages, card, cover, external, formatDate, formatSummary, releaseLabel, backLink, missingMarkup, missingMeta, pagination } from "./pages.mjs";
+import { readRoute, workPath, recordingPath, seriesPath, listUrl, VIDEO_PAGE_SIZE } from "./routes.mjs";
 import { startBackgroundRotation } from "./background.mjs";
 import { startMascot } from "./mascot.mjs";
 async function startArtwork() {
@@ -41,11 +38,10 @@ document.querySelector(".skip").addEventListener("click", (e) => {
   main.scrollIntoView();
 });
 let data,
-  relations,
+  pages,
   worksById,
   segmentsById,
   recordingsById,
-  recordingPageNames,
   config,
   aboutCopy,
   summaryFiles,
@@ -57,68 +53,62 @@ let preferDanmaku = false;
 let catalogFacet, videoDateExpanded = false;
 let previousSearchSuggestions = [];
 try { preferDanmaku = localStorage.getItem("prefer-danmaku") === "true"; } catch {}
-const catalogNavigationKey = "catalog-navigation-v1";
-let catalogNavigation = { hash: "#/", y: 0 };
+const canonical = document.querySelector('link[rel="canonical"]');
+const siteOrigin = new URL(canonical.href).origin;
+const description = document.querySelector('meta[name="description"]');
+const currentUrl = () => location.pathname + location.hash;
+const catalogNavigationKey = "catalog-navigation-v2";
+let catalogNavigation = { url: "/", y: 0 };
 try {
   const saved = JSON.parse(sessionStorage.getItem(catalogNavigationKey));
-  if (/^#\/(?:\?.*)?$/.test(saved?.hash) && Number.isFinite(saved.y) && saved.y >= 0) {
+  const candidate = new URL(saved?.url || "/", location.origin);
+  if (saved && candidate.origin === location.origin && readRoute(candidate).page === "home" &&
+      saved.url === candidate.pathname + candidate.hash && Number.isFinite(saved.y) && saved.y >= 0) {
     catalogNavigation = saved;
   }
 } catch { /* Navigation still works in memory when storage is unavailable. */ }
-function rememberCatalog(hash, y) {
-  catalogNavigation = { hash, y };
+function rememberCatalog(url, y) {
+  catalogNavigation = { url, y };
   try { sessionStorage.setItem(catalogNavigationKey, JSON.stringify(catalogNavigation)); } catch {}
-  document.querySelector('[data-nav="anime"]').setAttribute("href", hash);
+  document.querySelector('[data-nav="anime"]').setAttribute("href", url);
 }
-function backLink(fallback, label) {
-  const previous = history.state?.previousRoute;
-  return `<a class="back" href="${esc(previous || fallback)}">← ${previous ? "返回上一页" : esc(label)}</a>`;
+
+function setView(url, title) {
+  if (currentUrl() !== url) history.replaceState(history.state, "", url);
+  const meta = pages.metadata(location.pathname);
+  document.title = title || meta.title;
+  description.content = meta.description;
+  canonical.href = siteOrigin + location.pathname;
+  document.querySelector('meta[name="robots"]')?.remove();
+}
+
+function plainClick(event) {
+  return event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
 }
 function savePosition() {
   if (!history.state || history.state.scrollY === window.scrollY) return;
   history.replaceState({ ...history.state, scrollY: window.scrollY }, "");
 }
-document.addEventListener("click", (event) => {
+function followLink(event) {
   const link = event.target.closest("a[href]");
-  if (!link) return;
-  savePosition();
-  if (parseRoute(location.hash).page === "home") {
-    rememberCatalog(location.hash || "#/", window.scrollY);
-  }
-  if (link.matches(".back") && history.state?.previousRoute && event.button === 0 &&
-      !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
+  if (!link || event.defaultPrevented || !plainClick(event) || link.target ||
+      link.origin !== location.origin || link.classList.contains("skip") ||
+      readRoute(link).page === "missing") return;
+  event.preventDefault();
+  if (link.matches(".back") && history.state?.previousRoute) {
     history.back();
+    return;
   }
-}, true);
+  visit(link.pathname + link.hash);
+}
 window.addEventListener("scrollend", savePosition);
 window.addEventListener("pagehide", () => {
   savePosition();
-  if (parseRoute(location.hash).page === "home") rememberCatalog(location.hash || "#/", window.scrollY);
+  if (readRoute(location).page === "home") rememberCatalog(currentUrl(), window.scrollY);
 });
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-const subject = (id) => data.subjects.find((s) => s.id === id);
 const video = (bvid) => data.videos.find((v) => v.bvid === bvid);
-const external = (href, label, cls = "") =>
-  `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-const pill = (label, cls = "") =>
-  `<span class="pill ${cls}">${esc(label)}</span>`;
-const formatDate = (d) => d?.replaceAll("-", ".") || "日期待核实";
-const formatSummary = (value) =>
-  esc(value.split("[简介原文]")[0].trimEnd()).replace(/(?:\r\n|\r|\n)+/g, "<br>");
-const shortDate = (d) => d ? formatDate(d).slice(2) : "日期待核实";
-const dateOf = (v) => recordingDate(v);
-const shortTitle = (title) => title.replace(/^【[^】]*】\s*/, "");
-function cover(s, cls = "", eager = false, sizes = "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 280px") {
-  const variants = (s.image_variants || []).filter(v => isLocalCover(v.image));
-  const url = variants[0]?.image || (isLocalCover(s.image) ? s.image : "");
-  return `<div class="cover ${cls}" style="--cover-color:${esc(s.color || "#d6d0ec")}"><span class="cover-fallback" aria-hidden="true">${esc(s.name.slice(0, 2))}</span>${url ? `<img src="${esc(url)}" ${variants.length ? `srcset="${variants.map(v => `${esc(v.image)} ${v.width}w`).join(", ")}" sizes="${sizes}" width="${variants[0].width}" height="${variants[0].height}"` : ""} alt="${esc(s.name)}封面" loading="${eager ? "eager" : "lazy"}" decoding="async">` : ""}</div>`;
-}
-function releaseLabel(s) {
-  if (s.air_date?.length >= 7) return `${s.air_date.slice(0, 4)} 年 ${Number(s.air_date.slice(5, 7))} 月`;
-  const year = s.air_date || (s.quarter !== "999999" && s.quarter?.slice(0, 4));
-  return year ? `${year} 年` : s.upcoming ? "未定档" : "日期待核实";
-}
+let visit;
 function bindQuickSearch() {
   const form = quickSearch.querySelector("form");
   const input = form.querySelector("input");
@@ -126,7 +116,7 @@ function bindQuickSearch() {
   const status = quickSearch.querySelector(".quick-status");
   const all = quickSearch.querySelector(".quick-all");
   let timer;
-  const resultUrl = query => `#/?${new URLSearchParams({q: query, quick: "all"})}`;
+  const resultUrl = query => `/#?${new URLSearchParams({q: query, quick: "all"})}`;
 
   function update() {
     const query = input.value.trim();
@@ -136,7 +126,7 @@ function bindQuickSearch() {
     const group = (title, rows) => rows.length
       ? `<section><h2>${title}</h2>${rows.join("")}</section>` : "";
     const subjectRows = subjects.slice(0, 3).map(s =>
-      `<a class="quick-hit" href="#/anime/${s.id}">${cover(s, "quick-cover", true, "34px")}<span><strong>${esc(s.name)}</strong><small>${esc(releaseLabel(s))}</small></span></a>`);
+      `<a class="quick-hit" href="${workPath(s.id)}">${cover(s, "quick-cover", true, "34px")}<span><strong>${esc(s.name)}</strong><small>${esc(releaseLabel(s))}</small></span></a>`);
     const clipRows = clips.slice(0, 3).map(e => {
       const target = preferredPlaybackTarget(e, preferDanmaku);
       const url = videoUrl(e.playback_bvid || e.bvid, target.p, target.seconds);
@@ -173,7 +163,7 @@ function bindQuickSearch() {
     if (event.target === quickSearch) {
       const rect = quickSearch.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) quickSearch.close();
-    } else if (event.target.closest('a[href^="#"]')) quickSearch.close();
+    } else if (event.target.closest('a[href^="/"]')) quickSearch.close();
   });
   function schedule(event) {
     clearTimeout(timer);
@@ -187,7 +177,7 @@ function bindQuickSearch() {
     if (!query) return;
     savePosition();
     quickSearch.close();
-    location.hash = resultUrl(query);
+    visit(resultUrl(query));
   });
   document.addEventListener("keydown", event => {
     if (event.key !== "/" || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
@@ -196,13 +186,6 @@ function bindQuickSearch() {
     if (headerSearch.hidden) document.querySelector("#search")?.focus();
     else open();
   });
-}
-function card(s, i) {
-  const counts = s.recent
-    ? `<span>近 90 天 · <b>${s.recent.mentionCount}</b> 期</span>`
-    : `<span><b>${s.mentionCount}</b><span class="count-unit">期</span>录播</span><span><b>${s.segments.length}</b><span class="count-unit">个</span>切片</span>`;
-  return `<a class="anime-card" href="#/anime/${s.id}">${cover(s, "", i < 4)}<div class="card-top"><span>${esc(releaseLabel(s))} · ${esc(categories[subjectCategory(s)])}</span></div><h3>${esc(s.name)}</h3>
-    <div class="card-bottom"><span class="card-counts">${counts}</span><span class="card-date"><span class="date-prefix">最近 </span>${shortDate(s.recent?.latest || s.latest)}</span></div></a>`;
 }
 function facetChoice(parent, child, label, active, count) {
   return `<button type="button" class="facet-${child === "all" ? "parent" : "child"}" data-parent="${esc(parent)}" data-child="${esc(child)}" aria-pressed="${active}">${esc(label)}${count === undefined ? "" : ` <small>${count}</small>`}</button>`;
@@ -227,22 +210,14 @@ function renderFacetChoices(panel, html) {
     panel.querySelector(`[data-parent="${CSS.escape(focused.parent)}"][data-child="${CSS.escape(focused.child)}"]`)?.focus({preventScroll:true});
   }
 }
-function renderPagination(pager, {page, pages}, heading, changePage) {
-  if (pages <= 1) {
-    pager.replaceChildren();
-    return;
-  }
-  const button = (label, target) =>
-    `<button type="button" data-page="${target}" ${target === page ? "disabled" : ""}>${label}</button>`;
-  pager.innerHTML = `<div class="page-buttons">
-    ${button("首页", 1)}${button("上一页", Math.max(1, page - 1))}
-    <span aria-live="polite">第 ${page} / ${pages} 页</span>
-    ${button("下一页", Math.min(pages, page + 1))}${button("末页", pages)}
-  </div><form class="page-jump">
-    <input name="page" type="number" inputmode="numeric" min="1" max="${pages}" required aria-label="跳转页码" placeholder="页码">
-    <button type="submit">跳转</button>
-  </form>`;
+function renderPagination(pager, paged, heading, urlFor, changePage) {
+  const {page, pages} = paged;
+  pager.innerHTML = pagination(paged, urlFor);
+  if (pages <= 1) return;
   function go(target) {
+    if (!Number.isInteger(target) || target < 1 || target > pages || target === page) return;
+    savePosition();
+    history.pushState({ previousRoute: currentUrl(), scrollY: 0 }, "", urlFor(target));
     changePage(target);
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});
@@ -250,7 +225,10 @@ function renderPagination(pager, {page, pages}, heading, changePage) {
   }
   pager.querySelector(".page-buttons").addEventListener("click", event => {
     const target = event.target.closest("[data-page]");
-    if (target) go(Number(target.dataset.page));
+    if (target && plainClick(event)) {
+      event.preventDefault();
+      go(Number(target.dataset.page));
+    }
   });
   pager.querySelector("form").addEventListener("submit", event => {
     event.preventDefault();
@@ -273,46 +251,18 @@ function homeSearchSuggestions(allSubjects, recentSubjects) {
   return previousSearchSuggestions;
 }
 function home() {
-  const params = parseRoute(location.hash).params;
+  const params = readRoute(location).params;
   const q = params.get("q") || "";
   const presenters = ["大鼻子叔叔", "诶嘿酱", "泛哥哥"];
   const presenter = presenters[Math.floor(Math.random() * presenters.length)];
-  const availableSubjects = findHomeSubjects(data, {quickFilter: "all"});
+  const availableSubjects = pages.allWorks;
   const suggestions = homeSearchSuggestions(availableSubjects, findHomeSubjects(data, {quickFilter: "recent"}));
   const availableCategories = new Set(availableSubjects.map(subjectCategory));
   let quickFilter = params.get("quick") || (q ? "all" : "recent");
   if (quickFilter === "current") quickFilter = "recent";
   if (!["all", "recent", "time-machine", "satellite"].includes(quickFilter)) quickFilter = "recent";
-  const coverage = recordingCoverage(recordingsById.values());
   let pageNumber = params.get("page") || 1;
-  main.innerHTML = `
-    <section class="club-lounge">
-      <div class="lounge-search">
-        <h1>想听<span>${presenter}</span><span>聊什么？</span></h1>
-        <form class="search" id="search-form" role="search">
-          <i class="search-glass" aria-hidden="true"></i>
-          <input id="search" type="search" aria-label="搜索作品或切片" placeholder="搜索作品或切片" value="${esc(q)}" autocomplete="off">
-        </form>
-        <div class="suggestions"><span>试试搜索</span>
-          ${suggestions.map(name => `<button type="button" data-query="${esc(name)}">${esc(name)}</button>`).join("")}
-        </div>
-      </div>
-      <aside class="collection-shelf" aria-label="部室收录">
-        <dl class="shelf-counts">
-          <div class="shelf-work"><dt><i class="media-icon disc-icon" aria-hidden="true"></i>部作品</dt><dd>${availableSubjects.length}</dd></div>
-          <div class="shelf-recording"><dt><i class="media-icon tape-icon" aria-hidden="true"></i>期录播</dt><dd>${recordingsById.size}</dd></div>
-          <div class="shelf-clip"><dt><i class="media-icon film-icon" aria-hidden="true"></i>个切片</dt><dd>${data.segments.filter(e => isIndexedSegment(e) && e.subject_ids.length).length}</dd></div>
-        </dl>
-        <p class="shelf-dates">收录日期　${formatDate(coverage.from)} — ${formatDate(coverage.to)}</p>
-      </aside>
-    </section>
-    <section class="catalog-section" aria-label="作品栏目"><div class="section-head"><div class="catalog-heading"><div class="quick-filters" id="catalog-tabs" aria-label="作品栏目"><button type="button" data-quick-filter="recent">近期热聊</button><button type="button" data-quick-filter="time-machine">时光机</button><button type="button" data-quick-filter="satellite">新作卫星</button><button type="button" data-quick-filter="all">所有作品</button><span id="result-count" class="result-count" role="status"></span></div></div><div class="catalog-controls" aria-label="作品筛选">
-      <div class="facet-control"><button type="button" class="facet-toggle" id="type-toggle" aria-controls="type-options"></button><button type="button" class="facet-clear" id="clear-type" aria-label="清除类型筛选" hidden>×</button></div>
-      <div class="facet-control"><button type="button" class="facet-toggle" id="date-toggle" aria-controls="date-options"></button><button type="button" class="facet-clear" id="clear-date" aria-label="清除日期筛选" hidden>×</button></div>
-    </div></div>
-    <div class="facet-panel" id="type-options" role="group" aria-label="作品类型"></div>
-    <div class="facet-panel date-panel" id="date-options" role="group" aria-label="年份和季度" hidden></div>
-    <div id="anime-grid" class="anime-grid"></div></section><section id="segment-results" class="search-segments" hidden aria-label="匹配的切片"></section>`;
+  main.innerHTML = pages.catalogShell({presenter, suggestions, q});
   const categoryParam = params.get("category");
   let category = ["manga", "novel"].includes(categoryParam) ? "book" : categoryParam;
   if (!availableCategories.has(category)) category = "all";
@@ -340,7 +290,6 @@ function home() {
       if (event.key === "Escape") { showPanel(null); toggle.focus(); }
     });
   }
-  document.querySelector("#anime-grid").insertAdjacentHTML("afterend", '<nav class="pagination" id="pagination" aria-label="作品分页"></nav>');
   const resultCount = main.querySelector("#result-count");
   const update = (resetPage = true) => {
     clearTimeout(searchTimer);
@@ -380,7 +329,10 @@ function home() {
     document.querySelectorAll("[data-quick-filter]").forEach((button) => {
       const selected = button.dataset.quickFilter === quickFilter;
       button.classList.toggle("active", selected);
-      button.setAttribute("aria-pressed", String(selected));
+      if (button.matches("a")) {
+        if (selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      } else button.setAttribute("aria-pressed", String(selected));
     });
     resultCount.textContent = `${results.length} 部`;
     const paged = paginate(results, pageNumber);
@@ -388,11 +340,11 @@ function home() {
     const urlParams = new URLSearchParams();
     for (const [key, value] of Object.entries({ q: document.querySelector("#search").value,
       category, subtype, year, season: selectedSeason, quarter: legacyQuarter, quick: quickFilter })) {
-      if (value && (key === "quick" || value !== "all")) urlParams.set(key, value);
+      if (value && (key === "quick" || key === "q" || value !== "all")) urlParams.set(key, value);
     }
-    if (pageNumber > 1) urlParams.set("page", pageNumber);
-    history.replaceState(history.state, "", `#/${urlParams.size ? "?" + urlParams : ""}`);
-    rememberCatalog(location.hash, catalogNavigation.hash === location.hash ? catalogNavigation.y : 0);
+    const urlFor = n => listUrl("anime", urlParams, n);
+    setView(urlFor(pageNumber));
+    rememberCatalog(currentUrl(), catalogNavigation.url === currentUrl() ? catalogNavigation.y : 0);
     document.querySelector("#anime-grid").innerHTML = results.length
       ? paged.items.map(card).join("")
       : `<div class="empty"><span aria-hidden="true">⌕</span>${matchingIds
@@ -405,8 +357,8 @@ function home() {
     } else if (catalog.nextElementSibling !== clips) {
       catalog.after(clips);
     }
-    clips.innerHTML = `<div class="section-head"><h2>切片</h2><span>${matches.length} 个结果</span></div><div class="timeline">${matches.map(e => segment(e)).join("") || '<p class="search-no-clips">没有匹配的切片。</p>'}</div>`;
-    renderPagination(main.querySelector("#pagination"), paged, main.querySelector("#catalog-tabs"), target => {
+    clips.innerHTML = `<div class="section-head"><h2>切片</h2><span>${matches.length} 个结果</span></div><div class="timeline">${matches.map(e => pages.segment(e, {preferDanmaku})).join("") || '<p class="search-no-clips">没有匹配的切片。</p>'}</div>`;
+    renderPagination(main.querySelector("#pagination"), paged, main.querySelector("#catalog-tabs"), urlFor, target => {
       pageNumber = target;
       update(false);
     });
@@ -455,7 +407,9 @@ function home() {
     dateToggle.focus();
   });
   document.querySelectorAll("[data-quick-filter]").forEach((button) =>
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
+      if (!plainClick(event)) return;
+      event.preventDefault();
       const target = button.dataset.quickFilter;
       if (quickFilter === target) return;
       quickFilter = target;
@@ -479,47 +433,6 @@ function home() {
   );
   update(false);
 }
-function seriesLink(id, name, suffix) {
-  return `<a class="series-work" href="#/series/${id}">${esc(name)}</a><span class="series-suffix">${esc(suffix)}</span>`;
-}
-function segment(e, { contextSubject, recording = false } = {}) {
-  const v = video(e.bvid);
-  const target = preferredPlaybackTarget(e, preferDanmaku);
-  const screening = v.kind === "screening" || e.source.type === "screening-guide";
-  const related = !contextSubject && isIndexedSegment(e) ? [...new Set(e.subject_ids)].map(id => worksById.get(id)) : [];
-  const representative = recording ? worksById.get(clipSeriesRepresentative(e.subject_ids, relations)) : null;
-  const progressBadge = s => {
-    const progress = !screening && episodeProgress(s, v);
-    if (!progress) return "";
-    const label = esc(`${s.name} · ${progress}`);
-    return `<span class="episode-progress" title="${label}">${esc(progress)}</span>`;
-  };
-  const workLink = s => `<a href="#/anime/${s.id}">${esc(s.name)}</a>`;
-  let source;
-  if (contextSubject) {
-    const title = esc(shortTitle(v.title));
-    const sourceTitle = recordingsById.has(v.bvid)
-      ? `<a class="source-video" href="${recordingPath(v)}">${title}</a>`
-      : `<span class="source-video">${title}</span>`;
-    source = `${sourceTitle}<time class="segment-date" datetime="${esc(dateOf(v))}">${shortDate(dateOf(v))}</time>`;
-  } else if (representative) {
-    const targets = relations.get(representative.id);
-    const otherWorks = related.filter(s => s.id !== representative.id && !targets.has(s.id));
-    source = `<span>${seriesLink(representative.id, representative.name, "系列")}</span>${otherWorks.map(workLink).join("")}`;
-  } else {
-    source = related.map(workLink).join("");
-  }
-  const progressSubjects = contextSubject ? [contextSubject] : related;
-  const badges = recording && related.length > 1 ? "" : progressSubjects.map(progressBadge).join("");
-  const { start, end } = segmentTimeRange(e);
-  return `<article class="segment ${badges ? "has-progress" : ""} ${contextSubject ? "" : "recording-segment"}" id="${esc(e.id)}">
-    <div class="segment-body"><div class="segment-heading"><h3>${external(videoUrl(e.playback_bvid || e.bvid, target.p, target.seconds), esc(e.text), "clip-link")}</h3>${badges}</div>
-    <p class="segment-time-range">${esc(`${start} – ${end || "结束待核实"}`)}</p></div>
-    ${source ? `<div class="segment-source">${source}</div>` : ""}</article>`;
-}
-function danmakuControl() {
-  return `<label class="danmaku-control"><input type="checkbox" role="switch" id="prefer-danmaku" ${preferDanmaku ? "checked" : ""}>优先弹幕版</label>`;
-}
 main.addEventListener("change", event => {
   if (event.target.id !== "prefer-danmaku") return;
   preferDanmaku = event.target.checked;
@@ -530,9 +443,6 @@ main.addEventListener("change", event => {
     link.href = videoUrl(entry.playback_bvid || entry.bvid, target.p, target.seconds);
   }
 });
-function timelineOrderControl() {
-  return `<button class="timeline-order" id="timeline-order" type="button" aria-label="时间排序：${timelineOrder === "desc" ? "最新在前，点击切换为最早在前" : "最早在前，点击切换为最新在前"}"><span aria-hidden="true">${timelineOrder === "desc" ? "↓" : "↑"}</span> ${timelineOrder === "desc" ? "最新在前" : "最早在前"}</button>`;
-}
 function bindTimelineControls(render) {
   document.querySelector("#timeline-order")?.addEventListener("click", () => {
     timelineOrder = timelineOrder === "desc" ? "asc" : "desc";
@@ -541,34 +451,6 @@ function bindTimelineControls(render) {
     document.querySelector("#timeline-order")?.focus({ preventScroll: true });
     window.scrollTo(0, y);
   });
-}
-function durationStat(segments) {
-  const { seconds, incomplete } = totalDuration(segments);
-  if (incomplete && seconds < 60) return "总时长待核实";
-  if (seconds > 0 && seconds < 60) return '总时长不足 <strong>1</strong> 分钟';
-  const minutes = incomplete ? Math.floor(seconds / 60) : Math.round(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  const parts = [];
-  if (hours) parts.push(`<strong>${hours}</strong> 小时`);
-  if (!hours || minutes % 60) parts.push(`<strong>${minutes % 60}</strong> 分钟`);
-  return `总时长${incomplete ? "至少" : ""} ${parts.join(" ")}`;
-}
-function relatedWorks(id) {
-  return [...relations.get(id)].map(target => worksById.get(target));
-}
-function relationsPanel(s) {
-  const members = relatedWorks(s.id);
-  if (!members.length) return "";
-  const links = members.map(target => {
-    const detail = [target.air_date?.slice(0, 4), target.platform].filter(Boolean).join(" · ");
-    return `<a class="relation-item" href="#/anime/${target.id}" title="${esc(target.name)}">
-      <div aria-hidden="true">${cover(target, "relation-cover", false, "44px")}</div>
-      <div class="relation-copy"><strong>${esc(target.name)}</strong>${detail ? `<small>${esc(detail)}</small>` : ""}</div></a>`;
-  }).join("");
-  return `<nav class="subject-relations" aria-labelledby="relations-title">
-    <div class="relations-heading"><h2 id="relations-title">关联作品</h2><span>${members.length} 部</span>
-      <a class="relations-more" href="#/series/${s.id}" hidden>查看全部 <span aria-hidden="true">→</span></a></div>
-    <div class="relations-row">${links}</div></nav>`;
 }
 function bindRelations() {
   relationsObserver?.disconnect();
@@ -587,42 +469,23 @@ function bindRelations() {
 function seriesPage(id) {
   const s = worksById.get(Number(id));
   if (!s) return notFound();
-  const members = [s, ...relatedWorks(s.id)];
+  setView(seriesPath(s.id), `${s.name} · 关联作品 - 诶嘿漫谈部`);
+  const members = [s, ...pages.relatedWorks(s.id)];
   const cards = members.map(card).join("");
-  main.innerHTML = `<div class="page-wrap">${backLink(`#/anime/${s.id}`, s.name)}
+  main.innerHTML = `<div class="page-wrap">${backLink(workPath(s.id), s.name, history.state?.previousRoute)}
     <div class="page-title"><h1>《${esc(s.name)}》的关联作品</h1><p>${members.length} 部（含本作） · ${external(`https://bgm.tv/subject/${s.id}/relations/graph`, "Bangumi 关联图 ↗", "text-link")}</p></div>
     <div class="anime-grid">${cards}</div></div>`;
 }
 function animePage(id) {
   const s = worksById.get(Number(id));
   if (!s) return notFound();
-  const segments = [...s.segments].sort((a, b) => {
-    const byDate = dateOf(video(a.bvid)).localeCompare(dateOf(video(b.bvid)));
-    return (timelineOrder === "asc" ? byDate : -byDate) ||
-      a.bvid.localeCompare(b.bvid) ||
-      compareSegmentStart(a, b);
+  setView(workPath(s.id));
+  main.innerHTML = pages.workPage(s, {
+    timelineOrder, preferDanmaku, previous: history.state?.previousRoute, catalog: catalogNavigation.url,
   });
-  const collections = (s.collection_bvids || []).map((bvid, i, all) =>
-    external(`https://www.bilibili.com/video/${bvid}`, all.length > 1 ? `合集视频 ${i + 1}` : "合集视频", "play primary")
-  ).join("");
-  main.innerHTML = `<div class="page-wrap">${backLink(catalogNavigation.hash, "聊动画")}<section class="subject-hero">${cover(s, "detail-cover", false, "(max-width: 700px) 104px, (max-width: 1000px) 226px, 272px")}<div class="subject-info"><h1>${esc(s.name)}</h1><p class="original">${esc(s.original_name)}</p><div class="subject-meta">${pill(releaseLabel(s))}${pill(categories[subjectCategory(s)])}${external(`https://bgm.tv/subject/${s.id}`, "在 Bangumi 查看")}<span class="bangumi-rating" id="bangumi-rating" aria-live="polite" hidden></span></div>
-    <div class="subject-summary"><p class="summary" id="subject-summary-text" aria-live="polite"></p><button class="summary-toggle" type="button" aria-expanded="false" aria-controls="subject-summary-text" hidden>展开</button></div>
-    <div class="subject-numbers">
-      <div class="subject-stats"><span><strong>${s.mentionCount}</strong> 期录播</span><span><strong>${segments.length}</strong> 个切片</span><span>${durationStat(segments)}</span></div>
-      <div class="subject-actions"><div class="timeline-controls">${danmakuControl()}${timelineOrderControl()}</div>${collections ? `<div class="collection-links">${collections}</div>` : ""}</div>
-    </div></div></section>${relationsPanel(s)}<section class="timeline" aria-label="相关片段">${segments.map((e) => segment(e, { contextSubject: s })).join("")}</section></div>`;
   bindRelations();
   bindTimelineControls(() => animePage(id));
   showSummary(s.id);
-  const ratingTarget = document.querySelector("#bangumi-rating");
-  const score = Number(s.rating?.score);
-  if (Number.isFinite(score) && score > 0) {
-    ratingTarget.hidden = false;
-    ratingTarget.title = `Bangumi 评分 · 更新于 ${s.rating_fetched_at.slice(0, 10)}`;
-    ratingTarget.innerHTML = `<span class="rating-value"><strong>${score.toFixed(1)}</strong><small>/10</small></span>`;
-  } else {
-    ratingTarget.remove();
-  }
 }
 async function fetchData(url) {
   const response = await fetch(url, {cache: "force-cache"});
@@ -641,7 +504,7 @@ async function showSummary(id) {
   if (!summaries.has(id)) {
     const request = fetchData(new URL(file, import.meta.url)).then(summary => {
       if (typeof summary !== "string") throw new Error("简介格式错误");
-      return summary;
+      return formatSummary(summary);
     }).catch(error => {
       summaries.delete(id);
       throw error;
@@ -659,7 +522,7 @@ async function showSummary(id) {
   }
   // A route change or timeline reordering may have replaced this panel.
   if (!text.isConnected) return;
-  text.innerHTML = formatSummary(summary);
+  text.innerHTML = summary;
   bindSummary();
 }
 function bindSummary() {
@@ -689,12 +552,8 @@ function bindSummary() {
   summaryObserver.observe(info.closest(".subject-hero"));
   measure();
 }
-function recordingPath(v, screeningOnly = false) {
-  return `#/video/${v.bvid}${screeningOnly ? "?type=screening" : ""}`;
-}
-
 function videosPage() {
-  const recordings = sortRecordings(recordingsById.values());
+  const recordings = pages.recordings;
   const quartersByVideo = new Map(recordings.map(v => {
     const date = dateOf(v);
     const start = quarterStartMonth(date.slice(5, 7));
@@ -703,8 +562,8 @@ function videosPage() {
   const quarters = [...new Set(quartersByVideo.values())].filter(Boolean);
   const presenters = ["大鼻子叔叔", "诶嘿酱", "泛哥哥"];
   const presenter = presenters[Math.floor(Math.random() * presenters.length)];
-  const params = parseRoute(location.hash).params;
-  let selectedType = Object.hasOwn(recordingPageNames, params.get("type")) ? params.get("type") : "all";
+  const params = readRoute(location).params;
+  let selectedType = Object.hasOwn(pages.recordingPageNames, params.get("type")) ? params.get("type") : "all";
   const quarterParam = params.get("quarter");
   const validQuarter = quarters.includes(quarterParam);
   const yearParam = params.get("year");
@@ -712,31 +571,7 @@ function videosPage() {
   let selectedYear = validQuarter ? quarterParam.slice(0, 4) : validYear ? yearParam : "all";
   let selectedSeason = validQuarter ? quarterParam.slice(4) : "all";
   let pageNumber = params.get("page") || 1;
-  const videoRow = (v) => {
-    const type = recordingView(v, selectedType);
-    const entries = data.segments.filter(e => e.bvid === v.bvid);
-    const screening = type === "screening";
-    const heading = `<h2><a class="recording-link" href="${recordingPath(v, selectedType === "screening")}">${esc(shortTitle(v.title))}</a></h2>`;
-    const works = screening ? screeningSubjectIds(recordingEntries(v, entries, "screening")).map(subject) : [];
-    let workLinks;
-    if (v.screening_series && works.length) {
-      const first = works.sort((a, b) =>
-        (a.air_date || "9999").localeCompare(b.air_date || "9999")
-      )[0];
-      workLinks = seriesLink(first.id, v.screening_series, "系列放映会");
-    } else {
-      workLinks = works.map(s =>
-        `<a class="screening-work" href="#/anime/${s.id}"><span class="screening-name">${esc(s.name)}</span></a><span class="screening-suffix">放映会</span>`
-      ).join("、");
-    }
-    const details = screening
-      ? `<div class="screening-heading">${heading}${workLinks ? `<p>${workLinks}</p>` : ""}</div>`
-      : `${heading}<div class="recording-card-bottom">${entries.length} 个切片 · ${new Set(entries.flatMap(e => e.subject_ids)).size} 部相关作品</div>`;
-    return `<article class="segment recording-card"><time class="recording-date" datetime="${dateOf(v)}">${shortDate(dateOf(v))}</time>${details}</article>`;
-  };
-  main.innerHTML = `<div class="page-wrap"><div class="page-title video-page-title"><div class="video-title-copy"><h1>想回顾<span class="host-name">${presenter}</span>哪期直播？</h1><div class="quick-filters video-type-filters" aria-label="录播分类"><button type="button" data-video-type="all">全部录播</button>${Object.entries(recordingPageNames).map(([kind,name]) => `<button type="button" data-video-type="${kind}">${esc(name)}</button>`).join("")}<span id="video-result-count" class="result-count" role="status"></span></div></div><div class="facet-control"><button type="button" class="facet-toggle" id="video-quarter" aria-controls="video-quarters" aria-expanded="false"></button><button type="button" class="facet-clear" id="clear-video-date" aria-label="清除录播日期筛选" hidden>×</button></div></div>
-    <div class="facet-panel date-panel" id="video-quarters" role="group" aria-label="录播年份和季度" hidden></div>
-    <div class="timeline recording-grid" id="video-list"></div><nav class="pagination" id="pagination" aria-label="录播分页"></nav></div>`;
+  main.innerHTML = pages.videoShell({presenter});
   const typeButtons = main.querySelectorAll("[data-video-type]");
   const resultCount = main.querySelector("#video-result-count");
   const quarterToggle = main.querySelector("#video-quarter");
@@ -760,17 +595,17 @@ function videosPage() {
     const typed = selectedType === "all" ? recordings : recordings.filter(v => recordingKinds(v).includes(selectedType));
     const matches = typed.filter(v => quartersByVideo.get(v).startsWith(datePrefix));
     resultCount.textContent = `${matches.length} 期`;
-    const paged = paginate(matches, pageNumber, 48);
+    const paged = paginate(matches, pageNumber, VIDEO_PAGE_SIZE);
     pageNumber = paged.page;
     const filters = new URLSearchParams();
     if (selectedType !== "all") filters.set("type", selectedType);
     if (selectedSeason !== "all") filters.set("quarter", datePrefix);
     else if (selectedYear !== "all") filters.set("year", selectedYear);
-    if (pageNumber > 1) filters.set("page", pageNumber);
-    history.replaceState(history.state, "", `#/videos${filters.size ? "?" + filters : ""}`);
-    main.querySelector("#video-list").innerHTML = paged.items.map(videoRow).join("") ||
+    const urlFor = n => listUrl("videos", filters, n);
+    setView(urlFor(pageNumber));
+    main.querySelector("#video-list").innerHTML = paged.items.map(v => pages.videoRow(v, selectedType)).join("") ||
       '<p class="search-no-clips">当前筛选下没有录播。</p>';
-    renderPagination(main.querySelector("#pagination"), paged, main.querySelector(".video-page-title h1"), target => {
+    renderPagination(main.querySelector("#pagination"), paged, main.querySelector(".video-page-title h1"), urlFor, target => {
       pageNumber = target;
       render();
     });
@@ -818,24 +653,29 @@ function videosPage() {
 function videoPage(bvid) {
   const v = recordingsById.get(bvid);
   if (!v) return notFound();
-  const entries = data.segments.filter((e) => e.bvid === bvid);
-  const requestedType = parseRoute(location.hash).params.get("type");
+  const requestedType = readRoute(location).params.get("type");
   const type = requestedType === "screening" && recordingKinds(v).includes("screening") ? "screening" : "all";
-  const clips = recordingEntries(v, entries, type).sort(compareSegmentStart);
-  main.innerHTML = `<div class="page-wrap">${backLink(type === "screening" ? "#/videos?type=screening" : "#/videos", "补录播")}<div class="page-title"><div class="eyebrow video-posted-date">${shortDate(dateOf(v))}</div><h1>${esc(shortTitle(v.title))}</h1><div class="recording-controls">${external(`https://www.bilibili.com/video/${bvid}/`, "打开完整录播", "text-link")}${danmakuControl()}</div></div><div class="timeline">${clips.map(e => segment(e, { recording: true })).join("")}</div></div>`;
+  setView(recordingPath(v, type === "screening"));
+  main.innerHTML = pages.videoPage(v, {type, preferDanmaku, previous: history.state?.previousRoute});
 }
 function aboutPage() {
+  setView("/about/");
   main.innerHTML = aboutMarkup(aboutCopy, timelineContributors(data));
 }
 function notFound() {
-  main.innerHTML =
-    '<div class="page-wrap empty"><h1>这份档案还不存在</h1><p>链接可能已变更，也可能暂未收录。</p><a href="#/">回到作品</a></div>';
+  main.innerHTML = missingMarkup;
+  document.title = missingMeta.title;
+  description.content = missingMeta.description;
+  canonical.removeAttribute("href");
+  if (!document.querySelector('meta[name="robots"]')) {
+    document.head.insertAdjacentHTML("beforeend", '<meta name="robots" content="noindex">');
+  }
 }
 function render() {
   clearTimeout(searchTimer);
   summaryObserver?.disconnect();
   relationsObserver?.disconnect();
-  const r = parseRoute(location.hash);
+  const r = readRoute(location);
   if (quickSearch.open) quickSearch.close();
   headerSearch.hidden = r.page === "home";
   document.querySelectorAll("[data-nav]").forEach((a) => {
@@ -858,11 +698,7 @@ function render() {
   else if (r.page === "video") videoPage(r.id);
   else if (r.page === "about") aboutPage();
   else notFound();
-  document.querySelector('[data-nav="anime"]').setAttribute("href", catalogNavigation.hash);
-  document.title =
-    (["anime", "series"].includes(r.page) && worksById.has(Number(r.id))
-      ? worksById.get(Number(r.id)).name + (r.page === "series" ? " · 关联作品 · " : " · ")
-      : "") + "诶嘿漫谈部";
+  document.querySelector('[data-nav="anime"]').setAttribute("href", catalogNavigation.url);
 }
 try {
   const [catalog, metadata] = await Promise.all([
@@ -874,13 +710,12 @@ try {
   aboutCopy = metadata.about;
   summaryFiles = metadata.summaries;
   validateCatalog(data);
-  const hiddenRecordingKinds = new Set(config.hidden_recording_kinds);
-  recordingPageNames = Object.fromEntries(Object.entries(programNames).filter(([kind]) => !hiddenRecordingKinds.has(kind)));
-  recordingsById = new Map(data.videos
-    .filter(v => !recordingKinds(v).some(kind => hiddenRecordingKinds.has(kind)))
-    .map(v => [v.bvid, v]));
-  worksById = new Map(findSubjects(data).map(s => [s.id, s]));
-  relations = indexWorkRelations(metadata.relations, worksById);
+  pages = createPages(data, config, metadata.relations);
+  ({ worksById, recordingsById } = pages);
+  // Direct visits already have this summary. SPA visits still load just the selected work.
+  const summary = main.querySelector("#subject-summary-text");
+  const initial = readRoute({pathname: location.pathname, hash: ""});
+  if (summary && initial.page === "anime") summaries.set(Number(initial.id), summary.innerHTML);
   segmentsById = new Map(data.segments.map(entry => [entry.id, entry]));
   const analytics = createAnalytics(config.analytics);
   const trackClip = event => {
@@ -892,22 +727,30 @@ try {
   };
   document.addEventListener('click', trackClip);
   document.addEventListener('auxclick', trackClip);
-  const navigate = (event) => {
+  const navigate = () => {
     if (!Object.hasOwn(history.state || {}, "previousRoute")) {
-      const previousRoute = event ? new URL(event.oldURL).hash || "#/" : null;
-      const scrollY = (location.hash || "#/") === catalogNavigation.hash ? catalogNavigation.y : 0;
-      history.replaceState({ ...history.state, previousRoute, scrollY }, "");
+      const scrollY = currentUrl() === catalogNavigation.url ? catalogNavigation.y : 0;
+      history.replaceState({ previousRoute: null, scrollY }, "");
     }
     const y = history.state.scrollY;
     render();
-    const route = parseRoute(location.hash);
-    analytics.page(route.page === 'anime' && subject(Number(route.id)) ? Number(route.id) : null);
+    const route = readRoute(location);
+    analytics.page(route.page === "anime" && worksById.has(Number(route.id)) ? Number(route.id) : null);
     main.focus({ preventScroll: true });
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
   };
+  visit = url => {
+    if (url === currentUrl()) return;
+    savePosition();
+    if (readRoute(location).page === "home") rememberCatalog(currentUrl(), window.scrollY);
+    history.pushState({ previousRoute: currentUrl(), scrollY: url === catalogNavigation.url ? catalogNavigation.y : 0 }, "", url);
+    navigate();
+  };
   navigate();
+  delete document.body.dataset.static;
   void startArtwork();
-  window.addEventListener("hashchange", navigate);
+  window.addEventListener("popstate", navigate);
+  document.addEventListener("click", followLink);
   bindQuickSearch();
   document.addEventListener(
     "error",
@@ -917,5 +760,8 @@ try {
     true,
   );
 } catch (error) {
-  main.innerHTML = `<div class="page-wrap empty"><h1>档案暂时没有打开</h1><p>${esc(error.message)}</p><p>请刷新重试，或检查站点的数据文件是否部署完整。</p><button onclick="location.reload()">重新加载</button></div>`;
+  console.error(error);
+  main.querySelectorAll(".anime-card picture source").forEach(source => source.remove());
+  main.insertAdjacentHTML("beforebegin", '<p role="alert" class="static-note">互动功能暂时无法加载，仍可通过链接浏览档案。<button type="button">重新加载</button></p>');
+  document.querySelector(".static-note button").onclick = () => location.reload();
 }

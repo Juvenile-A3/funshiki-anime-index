@@ -655,7 +655,13 @@ main > * {
   gap: 6px;
   flex-wrap: wrap;
 }
-.quick-filters button {
+.quick-filters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+}
+.quick-filters :is(button, a) {
   white-space: nowrap;
   height: 38px;
   padding: 0 19px;
@@ -668,11 +674,11 @@ main > * {
   font-weight: 700;
   line-height: 1.1;
 }
-.quick-filters button:hover:not(.active) {
+.quick-filters :is(button, a):hover:not(.active) {
   border-color: var(--accent);
   color: var(--accent);
 }
-.quick-filters button.active {
+.quick-filters :is(button, a).active {
   background: var(--denim);
   border-color: var(--denim);
   color: #fff;
@@ -716,7 +722,7 @@ main > * {
   font: inherit;
   text-align: center;
 }
-.pagination button {
+.pagination :is(button, a) {
   padding: 10px 18px;
   border: 1px solid var(--line, #ddd);
   border-radius: 8px;
@@ -730,7 +736,7 @@ main > * {
 @media (max-width: 600px) {
   .pagination { gap: 10px; }
   .page-buttons { gap: 4px; }
-  .pagination button { padding: 9px 7px; }
+  .pagination :is(button, a) { padding: 9px 7px; }
 }
 .anime-card {
   container-type: inline-size;
@@ -771,6 +777,7 @@ main > * {
   border-radius: inherit;
   pointer-events: none;
 }
+.anime-card .cover picture { display: contents; }
 .anime-card .cover img {
   position: absolute;
   inset: 0;
@@ -1597,7 +1604,7 @@ button:disabled {
     justify-content: flex-start;
     flex-wrap: nowrap;
   }
-  .quick-filters button {
+  .quick-filters :is(button, a) {
     padding: 7px;
     font-size: 13px;
     flex: 1;
@@ -2162,7 +2169,7 @@ button:disabled {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
-.filters select, .timeline-order, .pagination button {
+.filters select, .timeline-order, .pagination :is(button, a) {
   background: var(--paper);
   border-color: var(--line);
   border-radius: var(--paper-radius);
@@ -2277,4 +2284,19 @@ button:disabled {
   .video-type-filters button { font-size: 13px; }
   .quick-filters { gap: 4px; }
   .about-page { width: calc(100% - 40px); margin: 24px auto 0; padding: 20px; }
+}
+
+/* Reserve space while the interactive catalog loads. Links already work. */
+[data-static] main :is(.catalog-controls, .page-jump, .timeline-controls, .danmaku-control,
+  .video-type-filters, .facet-control, .suggestions, .quick-filters button) { visibility: hidden; }
+[data-static] main .facet-panel { display: none; }
+[data-static] .lounge-search .suggestions { min-height: 28px; }
+[data-static] .subject-summary .summary { max-height: 9.5em; }
+[data-static] .subject-relations .relations-row { max-height: 78px; overflow: auto; }
+[data-static] .subject-relations:target .relations-row { max-height: none; }
+.static-note { text-align: center; padding: 12px; background: var(--card-background); }
+@media (scripting: none) {
+  [data-static] main :is(#search-form, .catalog-controls, .page-jump, .timeline-controls,
+    .danmaku-control, .video-type-filters, .facet-control, .suggestions, .quick-filters button) { display: none; }
+  [data-static] .subject-summary .summary, [data-static] .subject-relations .relations-row { max-height: none; }
 }

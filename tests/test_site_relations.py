@@ -4,10 +4,15 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from sync_site_relations import UnavailableSeries, direct_relations, series_members
+from sync_site_relations import UnavailableSeries, catalog_relations, direct_relations, series_members
 
 
 class RelationTests(unittest.TestCase):
+    def test_cached_edges_follow_the_current_catalog(self):
+        old = {'1': {'direct': [[2, '前传'], [3, '续集']], 'series': [2, 3]}, '2': {'series': [1]}}
+        self.assertEqual(catalog_relations(old, {1, 3}),
+                         {'1': {'direct': [[3, '续集']], 'series': [3]}, '3': {}})
+
     def test_unavailable_public_graph_is_distinct_from_invalid_html(self):
         with self.assertRaises(UnavailableSeries):
             series_members('数据库中没有查询您所指定的条目'.encode('utf8'), 11, {11})

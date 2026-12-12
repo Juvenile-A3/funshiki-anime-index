@@ -8,7 +8,7 @@ const data = JSON.parse(await readFile(new URL('../data/catalog.json', import.me
 test('published catalog resolves every subject and clip', () => assert.equal(validateCatalog(data), true));
 test('reviewed work topics extend the recording roster from 2022 onward', () => {
   const videos = new Map(data.videos.map(v => [v.bvid,v]));
-  assert.deepEqual([...new Set(data.videos.flatMap(recordingKinds))].sort(), ['life_talk','op_ed','screening','talk','tea','watch_party']);
+  assert.deepEqual([...new Set(data.videos.flatMap(recordingKinds))].sort(), ['op_ed','screening','talk','tea']);
   const discussions = data.videos.filter(v => v.kind !== 'screening');
   assert.deepEqual([...new Set(discussions.map(v => (v.live_date || v.published_date).slice(0,4)))].sort(),
     ['2022','2023','2024','2025','2026']);

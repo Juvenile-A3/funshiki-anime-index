@@ -12,7 +12,7 @@ function inlineText(value) {
 }
 
 function creditParagraph(value, name, url, avatar) {
-  const portrait = avatar ? `<img src="./assets/credits/${avatar}.webp" alt="" width="28" height="28">` : '';
+  const portrait = avatar ? `<img src="/assets/credits/${avatar}.webp" alt="" width="28" height="28">` : '';
   const link = `<a class="credit-name" href="${url}" target="_blank" rel="noopener noreferrer">${portrait}${esc(name)}</a>`;
   return `<p>${esc(value).replace(esc(name), () => link)}</p>`;
 }

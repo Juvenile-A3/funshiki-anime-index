@@ -1,6 +1,6 @@
 import { mkdir, copyFile, writeFile, rm, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { prepareSite } from "./site-data.mjs";
 import { backgroundPaths } from "../site/background.mjs";
 import { mascotPaths } from "../site/mascot.mjs";
@@ -20,6 +20,8 @@ await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 for (const file of [
   "app.mjs",
+  "pages.mjs",
+  "routes.mjs",
   "about.mjs",
   "analytics.mjs",
   "domain.mjs",
@@ -28,10 +30,15 @@ for (const file of [
   "mascot.mjs",
   "style.css",
   "theme-lounge.css",
+  "googlefc799318a3fb860d.html",
 ])
   await copyFile(join(root, "site", file), join(root, "dist", file));
 await mkdir(join(dist, "assets/data"), { recursive: true });
-for (const [path, text] of files) await writeFile(join(dist, path), text);
+for (const [path, text] of files) {
+  const file = join(dist, path);
+  if (path.endsWith("/index.html")) await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, text);
+}
 await mkdir(join(dist, "assets/covers"), { recursive: true });
 await mkdir(join(dist, "assets/backgrounds"), { recursive: true });
 await mkdir(join(dist, "assets/mascots"), { recursive: true });
@@ -53,6 +60,8 @@ await copyFile(
 await copyFile(join(root, "config/site.json"), join(root, "dist/config.json"));
 await copyFile(join(root, "config/about.json"), join(dist, "about.json"));
 await copyFile(join(root, "CNAME"), join(root, "dist/CNAME"));
-console.log(
-  `Built static site: ${localized.subjects.length} subjects, ${localized.videos.length} videos, ${localized.segments.length} timepoints.`,
-);
+const paths = [...files.keys()];
+const pages = paths.filter(path => path.endsWith("index.html"));
+const works = pages.filter(path => /^anime\/\d+\//.test(path));
+const recordings = pages.filter(path => path.startsWith("video/"));
+console.log(`Built ${pages.length} public pages (${works.length} works, ${recordings.length} recordings), plus 404.html, sitemap.xml and robots.txt.`);

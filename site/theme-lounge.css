@@ -60,7 +60,7 @@ html[data-design="lounge"] .film-icon::before {
 }
 html[data-design="lounge"] .catalog-section .section-head { margin-bottom: 14px; padding-bottom: 0; }
 html[data-design="lounge"] .quick-filters { gap: 3px; }
-html[data-design="lounge"] .quick-filters button {
+html[data-design="lounge"] .quick-filters :is(button, a) {
   background: transparent;
   border-color: transparent;
   font-weight: 600;

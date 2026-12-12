@@ -1,5 +1,5 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, sep } from "node:path";
 import { spawn } from "node:child_process";
@@ -8,8 +8,11 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const production = process.argv.includes("--dist");
 const servedRoot = resolve(root, production ? "dist" : "site");
 const generated = production ? null : (await prepareSite(root)).files;
+const notFound = generated?.get("404.html") ?? await readFile(resolve(servedRoot, "404.html"));
 const types = {
   ".html": "text/html; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
@@ -23,15 +26,16 @@ const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://localhost");
     const path = decodeURIComponent(url.pathname);
+    const relative = path.slice(1) + (path.endsWith("/") ? "index.html" : "");
     const source = production
-      ? `dist/${path === "/" ? "index.html" : path.slice(1)}`
+      ? `dist/${relative}`
       : path === "/catalog.json"
         ? "data/catalog.json"
         : path === "/about.json"
           ? "config/about.json"
         : path === "/config.json"
           ? "config/site.json"
-          : `site/${path === "/" ? "index.html" : path.slice(1)}`;
+          : `site/${relative}`;
     const file = resolve(root, source);
     const allowedData = !production && (path === "/catalog.json" || path === "/config.json" || path === "/about.json");
     if (!allowedData && !file.startsWith(servedRoot + sep)) {
@@ -39,16 +43,27 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
-    const content = generated?.get(path === "/" ? "index.html" : path.slice(1)) ?? await readFile(file);
+    if (!extname(file) && !path.startsWith("//") &&
+        (production ? (await stat(file)).isDirectory() : generated.has(relative + "/index.html"))) {
+      res.writeHead(301, { Location: url.pathname + "/" + url.search });
+      res.end();
+      return;
+    }
+    const content = generated?.get(relative) ?? await readFile(file);
     res.writeHead(200, {
       "Content-Type": types[extname(file)] || "application/octet-stream",
       "Cache-Control": /^\/assets\/(covers\/\d+-[a-f0-9]{16}\.webp|data\/(index|metadata|\d+)-[a-f0-9]{16}\.json)$/.test(path)
         ? "public, max-age=31536000, immutable" : "no-store",
     });
     res.end(content);
-  } catch {
-    res.writeHead(404);
-    res.end("Not found");
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "ENOTDIR" || error.code === "EISDIR") {
+      res.writeHead(404, {"Content-Type": types[".html"], "Cache-Control": "no-store"});
+      res.end(notFound);
+    } else {
+      res.writeHead(error instanceof URIError ? 400 : 500);
+      res.end();
+    }
   }
 });
 // Keep the published site away from old workbench/mobile origins (4173–4175).

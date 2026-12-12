@@ -28,3 +28,14 @@ test('catalog version changes when public content changes', () => {
   input.segments[0].text += ' corrected';
   assert.notEqual(publicCatalog(input).version, catalog.version);
 });
+
+test('do not serialize unlisted items or standalone metadata', () => {
+  const input = structuredClone(catalog);
+  for (const key of ['segments', 'subjects', 'videos']) {
+    input[key][0].hidden = true;
+    assert.throws(() => publicCatalog(input), /未公开/);
+    delete input[key][0].hidden;
+  }
+  input.subjects.push({id: -1, name: 'unused'});
+  assert.throws(() => publicCatalog(input), /未公开/);
+});

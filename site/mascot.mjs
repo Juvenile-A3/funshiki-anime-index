@@ -57,7 +57,7 @@ export function startMascot(root) {
       clearTimeout(timer);
       return;
     }
-    const path = imagePath(current, reducedMotion.matches);
+    const path = new URL(imagePath(current, reducedMotion.matches), import.meta.url).href;
     if (image.getAttribute("src") !== path) image.src = path;
     image.classList.toggle("mascot-photo", Boolean(current.photo));
     image.classList.toggle("mascot-mirrored", Boolean(current.mirror));

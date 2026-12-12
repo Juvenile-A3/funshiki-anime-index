@@ -22606,27 +22606,6 @@
       "summary": "Sudeki, a world torn apart into light, shadow and dark. Rent asunder by deceit and betrayal, the land cries out for a peace that only four united heroes can bring. Beyond the protective walls of Illumina Castle lie miles of pastoral, rolling countryside, though once a serene landscape, the Aklorian forces have "
     },
     {
-      "id": 284157,
-      "name": "原神",
-      "original_name": "原神",
-      "aliases": [
-        "Genshin Impact",
-        "原神",
-        "원신"
-      ],
-      "search_aliases": [
-        "Genshin Impact",
-        "原神",
-        "원신"
-      ],
-      "type": 4,
-      "platform": "游戏",
-      "air_date": "2020-09-28",
-      "quarter": "999999",
-      "image": "https://lain.bgm.tv/pic/cover/l/1a/22/284157_zgv97.jpg",
-      "summary": "在七种元素交汇的大陆——「提瓦特」，每个人都可以成为神。\r\n\r\n你从世界之外漂流而来，降临大地。在这广阔的世界中，你自由旅行、结识同伴、寻找掌控尘世元素的七神，直到与分离的血亲重聚，在终点见证一切旅途的沉淀。\r\n\r\n维系者正在死去，创造者尚未到来。面对无法掌控的境遇，人类总会喟叹自身的无力……\r\n但在人生最陡峭的转折处，若有凡人的渴望达到极致，神明的视线就将投射而下。\r\n\r\n当失散的双子在尘沙中重聚、世界的谜底在「神之眼」中尽数显现之时——\r\n旅行者，你将去往何方？\r\n\r\n《原神》是由米哈游自主研发的一款全新开放世界冒险游戏。游戏发生在一个被称作「提瓦特」的幻想世界，在这里，被神选中的人将被授予「神之眼」，导引元素之力。你将扮演一位名为「旅行者」的神秘角色，在自由的旅行中邂逅性格各异、能力独特的同伴们，和他们一起击败强敌，找回失散的亲人——同时，逐步发掘「原神」的真相。"
-    },
-    {
       "id": 420084,
       "name": "异修罗",
       "original_name": "異修羅",
@@ -26843,27 +26822,6 @@
       "quarter": "999999",
       "image": "https://lain.bgm.tv/pic/cover/l/70/73/274021_5R32l.jpg",
       "summary": "快乐，是因为我们在一起！\r\n我们的──\r\n柔道青春生活，开始啰！\r\n在国中最后一次大赛没留下成果，\r\n园田未知本来打算放弃柔道。\r\n可是在好朋友早苗，和最后的对战对手──\r\n永远的邀请下，高中也要继续柔道…？"
-    },
-    {
-      "id": 401777,
-      "name": "原神",
-      "original_name": "原神",
-      "aliases": [
-        "Genshin Impact",
-        "原神",
-        "원신"
-      ],
-      "search_aliases": [
-        "Genshin Impact",
-        "原神",
-        "원신"
-      ],
-      "type": 2,
-      "platform": "其他",
-      "air_date": null,
-      "quarter": "999999",
-      "image": "https://lain.bgm.tv/pic/cover/l/91/f8/401777_UGGdg.jpg",
-      "summary": ""
     },
     {
       "id": 325286,
@@ -47162,23 +47120,6 @@
       ]
     },
     {
-      "bvid": "BV1BhtCeUEEb",
-      "title": "【泛式/录播】日本杂谈回，我房间还蛮大的！",
-      "kind": "life_talk",
-      "live_date": "2024-09-21",
-      "published_date": "2024-09-22",
-      "pages": [
-        {
-          "p": 1,
-          "cid": 25675764245,
-          "duration": 4412,
-          "title": "20240921_212335",
-          "variant": "normal",
-          "verification": "metadata"
-        }
-      ]
-    },
-    {
       "bvid": "BV1tPbFeGEan",
       "title": "【泛式/录播】微型杂谈回（深夜Punch+舔甜歌姬）",
       "kind": "talk",
@@ -50842,23 +50783,6 @@
       ]
     },
     {
-      "bvid": "BV1F44y1x7V3",
-      "title": "【泛式/录播】一起看崩坏3新春会 & 崩3动画短片观影会",
-      "kind": "watch_party",
-      "live_date": "2022-01-27",
-      "published_date": "2022-01-28",
-      "pages": [
-        {
-          "p": 3,
-          "cid": 494122477,
-          "duration": 3605,
-          "title": "2022012703",
-          "variant": "normal",
-          "verification": "metadata"
-        }
-      ]
-    },
-    {
       "bvid": "BV1B3411Y7fL",
       "title": "【泛式/录播】别开炮，是友军",
       "kind": "talk",
@@ -50873,40 +50797,6 @@
           "cid": 490358823,
           "duration": 14009,
           "title": "录制-33989-20220122-212303-340-迟 到 杂 谈 回",
-          "variant": "normal",
-          "verification": "metadata"
-        }
-      ]
-    },
-    {
-      "bvid": "BV15u41117zW",
-      "title": "【泛式/录播】黑屏听2021百大up颁奖",
-      "kind": "watch_party",
-      "live_date": "2022-01-21",
-      "published_date": "2022-01-22",
-      "pages": [
-        {
-          "p": 1,
-          "cid": 489584967,
-          "duration": 6917,
-          "title": "录制-33989-20220121-190003-470-先看百大颁奖，然后原神新春会",
-          "variant": "normal",
-          "verification": "metadata"
-        }
-      ]
-    },
-    {
-      "bvid": "BV1wq4y117Gh",
-      "title": "【泛式/录播】百大归来杂谈",
-      "kind": "life_talk",
-      "live_date": "2022-01-15",
-      "published_date": "2022-01-15",
-      "pages": [
-        {
-          "p": 4,
-          "cid": 485281794,
-          "duration": 3605,
-          "title": "2022011504",
           "variant": "normal",
           "verification": "metadata"
         }
@@ -93660,38 +93550,6 @@
       ]
     },
     {
-      "id": "library-comment-mcp-entry:3e4771edd537510f26336c7f",
-      "bvid": "BV15u41117zW",
-      "text": "看崩三新动画",
-      "subject_ids": [
-        226613
-      ],
-      "kind": "indexed",
-      "source": {
-        "type": "library-timeline",
-        "author": "Neo_millennium",
-        "url": "https://www.bilibili.com/video/BV15u41117zW/",
-        "original_text": "看崩三新动画"
-      },
-      "targets": [
-        {
-          "p": 1,
-          "cid": 489584967,
-          "seconds": 5743,
-          "end_seconds": 6917
-        }
-      ],
-      "playback_targets": [
-        {
-          "p": 1,
-          "cid": 489584967,
-          "seconds": 5743,
-          "end_seconds": 6917,
-          "variant": "source"
-        }
-      ]
-    },
-    {
       "id": "library-note-entry:ff63a317de18b597afabd2b3",
       "bvid": "BV1624y147kv",
       "text": "蓝色监狱（竹鱼狂喜）",
@@ -111244,38 +111102,6 @@
       ]
     },
     {
-      "id": "library-comment-entry:473d082027e6184df1560b65",
-      "bvid": "BV1BhtCeUEEb",
-      "text": "电视直接看鲜肉，天穗之咲稻姬",
-      "subject_ids": [
-        478684
-      ],
-      "kind": "indexed",
-      "source": {
-        "type": "library-timeline",
-        "author": "逆命者之矛",
-        "url": "https://www.bilibili.com/video/BV1BhtCeUEEb/#reply242742600449",
-        "original_text": "电视直接看鲜肉，天穗之咲稻姬"
-      },
-      "targets": [
-        {
-          "p": 1,
-          "cid": 25675764245,
-          "seconds": 4210,
-          "end_seconds": 4412
-        }
-      ],
-      "playback_targets": [
-        {
-          "p": 1,
-          "cid": 25675764245,
-          "seconds": 4210,
-          "end_seconds": 4412,
-          "variant": "source"
-        }
-      ]
-    },
-    {
       "id": "library-note-entry:b0fa9b3714776d64f153b40c",
       "bvid": "BV1Bu4y1U7Ct",
       "text": "“mygo真有去年契约之吻的调调。”",
@@ -118725,39 +118551,6 @@
           "cid": 1144278480,
           "seconds": 11974.48,
           "end_seconds": 14177.92,
-          "variant": "source"
-        }
-      ]
-    },
-    {
-      "id": "library-comment-mcp-entry:224d3e05fff3de7f24761b27",
-      "bvid": "BV1F44y1x7V3",
-      "text": "reburn",
-      "subject_ids": [
-        172168,
-        226613
-      ],
-      "kind": "indexed",
-      "source": {
-        "type": "library-timeline",
-        "author": "幽暗飘渺",
-        "url": "https://www.bilibili.com/video/BV1F44y1x7V3/",
-        "original_text": "reburn"
-      },
-      "targets": [
-        {
-          "p": 3,
-          "cid": 494122477,
-          "seconds": 1330,
-          "end_seconds": 1735
-        }
-      ],
-      "playback_targets": [
-        {
-          "p": 3,
-          "cid": 494122477,
-          "seconds": 1330,
-          "end_seconds": 1735,
           "variant": "source"
         }
       ]
@@ -198570,70 +198363,6 @@
       ]
     },
     {
-      "id": "library-comment-mcp-entry:92e9361b4933cfe97f70ca98",
-      "bvid": "BV1wq4y117Gh",
-      "text": "六星队打傀影，被录播组剪成了二创",
-      "subject_ids": [
-        225878
-      ],
-      "kind": "indexed",
-      "source": {
-        "type": "library-timeline",
-        "author": "米安_",
-        "url": "https://www.bilibili.com/video/BV1wq4y117Gh/",
-        "original_text": "看录播组切片BV1cZ4y1D7df"
-      },
-      "targets": [
-        {
-          "p": 4,
-          "cid": 485281794,
-          "seconds": 2150,
-          "end_seconds": 2858
-        }
-      ],
-      "playback_targets": [
-        {
-          "p": 4,
-          "cid": 485281794,
-          "seconds": 2150,
-          "end_seconds": 2858,
-          "variant": "source"
-        }
-      ]
-    },
-    {
-      "id": "library-comment-mcp-entry:1524e130fcca20d77754f916",
-      "bvid": "BV1wq4y117Gh",
-      "text": "看明日方舟BV1mm4y1D7JJ，BV1SR4y1g7Br，BV1fr4y1v78Z",
-      "subject_ids": [
-        225878
-      ],
-      "kind": "indexed",
-      "source": {
-        "type": "library-timeline",
-        "author": "米安_",
-        "url": "https://www.bilibili.com/video/BV1wq4y117Gh/",
-        "original_text": "看明日方舟BV1mm4y1D7JJ，BV1SR4y1g7Br，BV1fr4y1v78Z"
-      },
-      "targets": [
-        {
-          "p": 4,
-          "cid": 485281794,
-          "seconds": 2916,
-          "end_seconds": 3605
-        }
-      ],
-      "playback_targets": [
-        {
-          "p": 4,
-          "cid": 485281794,
-          "seconds": 2916,
-          "end_seconds": 3605,
-          "variant": "source"
-        }
-      ]
-    },
-    {
       "id": "library-asr_supplement:5dcaee1fb061ce860b8eadba",
       "bvid": "BV1xS4y1t7HC",
       "text": "《异度神剑3》留待淡季",
@@ -275981,5 +275710,5 @@
       ]
     }
   ],
-  "version": "641de257303f746a"
+  "version": "316b7ca41b27c67d"
 }

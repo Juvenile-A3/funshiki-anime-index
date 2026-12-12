@@ -42,6 +42,7 @@
 !/data/catalog.json
 !/package.json
 !/scripts/build.mjs
+!/scripts/static-pages.mjs
 !/scripts/site-data.mjs
 !/scripts/public-catalog.mjs
 !/scripts/requirements-assets.txt
@@ -52,6 +53,8 @@
 !/site/about.mjs
 !/site/analytics.mjs
 !/site/app.mjs
+!/site/pages.mjs
+!/site/routes.mjs
 !/site/assets.mjs
 !/site/background.mjs
 !/site/mascot.mjs
@@ -71,6 +74,7 @@
 !/site/assets/relations.json
 !/site/domain.mjs
 !/site/index.html
+!/site/googlefc799318a3fb860d.html
 !/site/style.css
 !/site/theme-lounge.css
 !/tests/analytics.test.mjs
@@ -78,6 +82,7 @@
 !/tests/assets.test.mjs
 !/tests/domain.test.mjs
 !/tests/public-catalog.test.mjs
+!/tests/static-pages.test.mjs
 !/tests/test_site_assets.py
 !/tests/test_site_relations.py
 !/tests/test_site_seasons.py

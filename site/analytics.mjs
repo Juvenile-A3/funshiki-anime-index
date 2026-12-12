@@ -23,7 +23,8 @@ export function createAnalytics(config, win = window, doc = document) {
   script.onerror = () => { failed = true; queue.length = 0; };
   doc.head.append(script);
   function routePath() {
-    const path = win.location.hash.split('?')[0] || '#/';
+    if (!win.location.hash.startsWith('#/')) return win.location.pathname;
+    const path = win.location.hash.split('?')[0];
     return win.location.pathname + (/^#\/(?:anime\/\d+|video\/BV\w+|videos|about)?$/.test(path) ? path : '#/');
   }
   return {

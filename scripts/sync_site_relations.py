@@ -49,6 +49,19 @@ def series_members(raw, sid, catalog_ids):
     return members
 
 
+def catalog_relations(previous, ids):
+    """Filter cached targets too, including snapshots reused after a failed refresh."""
+    entries = {}
+    for sid in sorted(ids):
+        entry = dict(previous.get(str(sid), {}))
+        if 'direct' in entry:
+            entry['direct'] = [[target, label] for target, label in entry['direct'] if target in ids]
+        if 'series' in entry:
+            entry['series'] = [target for target in entry['series'] if target in ids]
+        entries[str(sid)] = entry
+    return entries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--allow-stale', action='store_true')
@@ -57,7 +70,7 @@ def main():
     subjects = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))['subjects']
     ids = {s['id'] for s in subjects}
     previous = json.loads(SNAPSHOT.read_text(encoding='utf-8')) if SNAPSHOT.exists() else {}
-    entries = {str(sid): dict(previous.get(str(sid), {})) for sid in sorted(ids)}
+    entries = catalog_relations(previous, ids)
     retry_missing = args.missing_only and entries.keys() == previous.keys()
     failures = 0
     with ThreadPoolExecutor(max_workers=4) as pool:

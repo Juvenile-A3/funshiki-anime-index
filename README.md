@@ -4,7 +4,7 @@
 
 从作品出发，寻找泛式动漫杂谈的相关切片，也可以按录播浏览和搜索。本站只提供索引，点击片段会跳转到B站原视频。
 
-12 月 12 日更新后共收录 1,795 部作品、300 期录播和 6,819 个切片。[在 GitHub 阅读更新说明](./CHANGELOG.md) · [在网站查看](https://funshiki-anime-index.cn/#/about)
+12 月 12 日更新后共收录 1,795 部作品、300 期录播和 6,814 个切片。[在 GitHub 阅读更新说明](./CHANGELOG.md) · [在网站查看](https://funshiki-anime-index.cn/about/)
 
 ## 本地运行
 
@@ -19,6 +19,10 @@ npm run preview
 ```
 
 运行 `npm run check` 检查并构建网站，输出目录为 `dist/`。主分支通过 GitHub Actions 部署到 GitHub Pages。
+
+构建时按公开展示范围生成作品页 `/anime/{Bangumi ID}/`、录播页 `/video/{BV号}/`、目录分页和关于页。关闭 JavaScript 后仍可浏览目录、查看时间轴并跳转原视频。旧版 `#/anime/…`、`#/video/…` 等链接由浏览器自动转换，搜索和筛选条件只保留在网址片段中。
+
+规范网址和 `sitemap.xml` 使用 `CNAME` 中的正式域名。构建会同步生成 `robots.txt` 和 `404.html`，无需手动维护页面清单。
 
 ## 数据与致谢
 
