@@ -9,6 +9,8 @@
       content="从一部作品出发，找到泛式聊到它的录播切片。基于泛式档案整理的数据，按作品、季度和录播检索。"
     />
     <title>诶嘿漫谈部 · 聊过的作品，有迹可循</title>
+    <link id="site-index" rel="preload" as="fetch" href="./{{index}}" crossorigin fetchpriority="high" />
+    <link id="site-metadata" rel="preload" as="fetch" href="./{{metadata}}" crossorigin />
     <link rel="icon" href="./assets/favicon-head.ico?v=closeup-2" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
     <link rel="icon" href="./assets/favicon-head-16.png?v=closeup-2" sizes="16x16" type="image/png" />
     <link rel="icon" href="./assets/favicon-head-32.png?v=closeup-2" sizes="32x32" type="image/png" />
@@ -67,6 +69,6 @@
       >请启用 JavaScript 查看索引。原始录播可前往 B
       站下播型泛式录播组的公开收藏夹查看。</noscript
     >
-    <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./app.mjs?v={{appVersion}}"></script>
   </body>
 </html>

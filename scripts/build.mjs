@@ -1,22 +1,12 @@
-import { mkdir, copyFile, readFile, rm, access } from "node:fs/promises";
+import { mkdir, copyFile, writeFile, rm, access } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
-import { assertPublicCatalog } from "./public-catalog.mjs";
-import { validateCatalog } from "../site/domain.mjs";
-import { applyLocalAssets } from "../site/assets.mjs";
+import { prepareSite } from "./site-data.mjs";
 import { backgroundPaths } from "../site/background.mjs";
 import { mascotPaths } from "../site/mascot.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "dist");
-const catalog = JSON.parse(
-  await readFile(join(root, "data/catalog.json"), "utf8"),
-);
-assertPublicCatalog(catalog);
-validateCatalog(catalog);
-const manifest = JSON.parse(await readFile(join(root, "site/assets/subjects.json"), "utf8"));
-const settings = JSON.parse(await readFile(join(root, "config/site.json"), "utf8"));
-const localized = applyLocalAssets(structuredClone(catalog), manifest, settings.release_facts);
-validateCatalog(localized);
+const {localized, files} = await prepareSite(root);
 // Check all covers before replacing a previously working build. Never fetch at build time.
 const covers = new Set();
 for (const subject of localized.subjects) {
@@ -29,7 +19,6 @@ for (const path of artwork) await access(join(root, "site", path));
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 for (const file of [
-  "index.html",
   "app.mjs",
   "about.mjs",
   "analytics.mjs",
@@ -41,6 +30,8 @@ for (const file of [
   "theme-lounge.css",
 ])
   await copyFile(join(root, "site", file), join(root, "dist", file));
+await mkdir(join(dist, "assets/data"), { recursive: true });
+for (const [path, text] of files) await writeFile(join(dist, path), text);
 await mkdir(join(dist, "assets/covers"), { recursive: true });
 await mkdir(join(dist, "assets/backgrounds"), { recursive: true });
 await mkdir(join(dist, "assets/mascots"), { recursive: true });
@@ -63,5 +54,5 @@ await copyFile(join(root, "config/site.json"), join(root, "dist/config.json"));
 await copyFile(join(root, "config/about.json"), join(dist, "about.json"));
 await copyFile(join(root, "CNAME"), join(root, "dist/CNAME"));
 console.log(
-  `Built static site: ${catalog.subjects.length} subjects, ${catalog.videos.length} videos, ${catalog.segments.length} timepoints.`,
+  `Built static site: ${localized.subjects.length} subjects, ${localized.videos.length} videos, ${localized.segments.length} timepoints.`,
 );

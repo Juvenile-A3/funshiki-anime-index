@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { applyLocalAssets, isLocalCover } from "../site/assets.mjs";
+import { browserData } from "../scripts/site-data.mjs";
+import { episodeProgress, findSegments, findSubjects } from "../site/domain.mjs";
 
 const source = "https://lain.bgm.tv/pic/cover/l/example.jpg";
 const image = "assets/covers/12-0123456789abcdef.webp";
@@ -8,6 +10,46 @@ const catalog = () => ({ subjects: [{ id: 12, image: source, name: "Example" }] 
 const manifest = () => ({ subjects: { 12: {
   image, image_source: source, rating: { score: 8.2 }, rating_fetched_at: "2026-11-05T00:00:00Z",
 } } });
+
+test("the browser index preserves search, cover, episode and playback data without shipping summaries", () => {
+  const work = {
+    id: 12, name: "测试作品", original_name: "Test", aliases: [], search_aliases: ["别名"],
+    platform: "TV", air_date: "2025-01-01", summary: "仅在详情页加载的简介", image,
+    image_variants: [{image, width: 320, height: 450}],
+    airing: {episode_count: 2, episodes: [{number: 1, broadcast_date: "2025-01-01"}], episode_dates: ["2025-01-01"]},
+  };
+  const bvid = "BV1234567890";
+  const video = {bvid, live_date: "2025-01-03", pages: [{p: 1, cid: 123, duration: 60}]};
+  const clip = {
+    id: "one", bvid, subject_ids: [12], kind: "indexed", text: "新标题",
+    source: {type: "library-timeline", author: "作者", original_text: "旧标题", url: "https://example.org"},
+    targets: [{p: 1, cid: 123, seconds: 10, end_seconds: 20}],
+  };
+  const input = {schema_version: 1, subjects: [work], videos: [video], segments: [clip]};
+  const extras = {settings: {}, relations: {}, about: {}};
+  const build = () => browserData(input, extras);
+  const {files, index, metadata} = build();
+  const data = JSON.parse(files.get(index));
+  const {summaries} = JSON.parse(files.get(metadata));
+  assert.equal(files.get(index).includes(work.summary), false);
+  assert.equal(JSON.parse(files.get(summaries[12])), work.summary);
+  assert.deepEqual(findSubjects(data, "别名")[0].image_variants, work.image_variants);
+  assert.deepEqual(findSegments(data, "旧标题")[0].targets, clip.targets);
+  assert.equal(episodeProgress(data.subjects[0], video), "#1");
+  assert.ok(clip.source.url);
+  assert.equal(data.segments[0].source.url, undefined);
+  assert.equal(build().metadata, metadata);
+  work.summary = "更新简介";
+  const updated = build();
+  assert.equal(updated.index, index);
+  assert.notEqual(updated.metadata, metadata);
+  assert.notEqual(JSON.parse(updated.files.get(updated.metadata)).summaries[12], summaries[12]);
+  work.summary = "";
+  work.name = "改名";
+  const renamed = build();
+  assert.notEqual(renamed.index, index);
+  assert.deepEqual(JSON.parse(renamed.files.get(renamed.metadata)).summaries, {});
+});
 
 test("local covers and saved ratings replace runtime external dependencies", () => {
   const result = applyLocalAssets(catalog(), manifest());

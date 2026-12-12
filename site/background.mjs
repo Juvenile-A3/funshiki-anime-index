@@ -76,7 +76,6 @@ export function startBackgroundRotation(background) {
     }
     if (timer !== undefined) return;
 
-    preload ??= loadNext();
     countdownStarted = performance.now();
     timer = setTimeout(() => {
       timer = undefined;

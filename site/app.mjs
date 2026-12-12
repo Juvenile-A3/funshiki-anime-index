@@ -10,11 +10,19 @@ import {
 } from "./domain.mjs";
 import { createAnalytics } from "./analytics.mjs";
 import { aboutMarkup } from "./about.mjs";
-import { applyLocalAssets, isLocalCover } from "./assets.mjs";
+import { isLocalCover } from "./assets.mjs";
 import { startBackgroundRotation } from "./background.mjs";
 import { startMascot } from "./mascot.mjs";
-startMascot(document.querySelector(".site-mascot"));
-startBackgroundRotation(document.querySelector(".site-background"));
+async function startArtwork() {
+  // Give the first row priority, without waiting indefinitely on a slow cover.
+  const covers = [...document.querySelectorAll("main .cover img")].slice(0, 4);
+  await Promise.race([
+    Promise.allSettled(covers.map(image => image.decode())),
+    new Promise(resolve => setTimeout(resolve, 1500)),
+  ]);
+  startMascot(document.querySelector(".site-mascot"));
+  startBackgroundRotation(document.querySelector(".site-background"));
+}
 const main = document.querySelector("main");
 const headerSearch = document.querySelector("#header-search");
 const quickSearch = document.querySelector("#quick-search");
@@ -40,6 +48,7 @@ let data,
   recordingPageNames,
   config,
   aboutCopy,
+  summaryFiles,
   timelineOrder = "asc",
   searchTimer,
   relationsObserver,
@@ -597,14 +606,14 @@ function animePage(id) {
     external(`https://www.bilibili.com/video/${bvid}`, all.length > 1 ? `合集视频 ${i + 1}` : "合集视频", "play primary")
   ).join("");
   main.innerHTML = `<div class="page-wrap">${backLink(catalogNavigation.hash, "聊动画")}<section class="subject-hero">${cover(s, "detail-cover", false, "(max-width: 700px) 104px, (max-width: 1000px) 226px, 272px")}<div class="subject-info"><h1>${esc(s.name)}</h1><p class="original">${esc(s.original_name)}</p><div class="subject-meta">${pill(releaseLabel(s))}${pill(categories[subjectCategory(s)])}${external(`https://bgm.tv/subject/${s.id}`, "在 Bangumi 查看")}<span class="bangumi-rating" id="bangumi-rating" aria-live="polite" hidden></span></div>
-    <div class="subject-summary"><p class="summary" id="subject-summary-text">${formatSummary(s.summary || "暂无作品简介。")}</p><button class="summary-toggle" type="button" aria-expanded="false" aria-controls="subject-summary-text">展开</button></div>
+    <div class="subject-summary"><p class="summary" id="subject-summary-text" aria-live="polite"></p><button class="summary-toggle" type="button" aria-expanded="false" aria-controls="subject-summary-text" hidden>展开</button></div>
     <div class="subject-numbers">
       <div class="subject-stats"><span><strong>${s.mentionCount}</strong> 期录播</span><span><strong>${segments.length}</strong> 个切片</span><span>${durationStat(segments)}</span></div>
       <div class="subject-actions"><div class="timeline-controls">${danmakuControl()}${timelineOrderControl()}</div>${collections ? `<div class="collection-links">${collections}</div>` : ""}</div>
     </div></div></section>${relationsPanel(s)}<section class="timeline" aria-label="相关片段">${segments.map((e) => segment(e, { contextSubject: s })).join("")}</section></div>`;
   bindRelations();
   bindTimelineControls(() => animePage(id));
-  bindSummary();
+  showSummary(s.id);
   const ratingTarget = document.querySelector("#bangumi-rating");
   const score = Number(s.rating?.score);
   if (Number.isFinite(score) && score > 0) {
@@ -614,6 +623,44 @@ function animePage(id) {
   } else {
     ratingTarget.remove();
   }
+}
+async function fetchData(url) {
+  const response = await fetch(url, {cache: "force-cache"});
+  if (!response.ok) throw new Error("数据文件未能加载");
+  return response.json();
+}
+const summaries = new Map();
+async function showSummary(id) {
+  const text = document.querySelector("#subject-summary-text");
+  const file = summaryFiles[id];
+  if (!file) {
+    text.textContent = "暂无作品简介。";
+    return;
+  }
+  text.textContent = "正在加载简介…";
+  if (!summaries.has(id)) {
+    const request = fetchData(new URL(file, import.meta.url)).then(summary => {
+      if (typeof summary !== "string") throw new Error("简介格式错误");
+      return summary;
+    }).catch(error => {
+      summaries.delete(id);
+      throw error;
+    });
+    summaries.set(id, request);
+  }
+  let summary;
+  try {
+    summary = await summaries.get(id);
+  } catch {
+    if (!text.isConnected) return;
+    text.innerHTML = '简介暂时无法加载。<button type="button" class="text-link">重试</button>';
+    text.querySelector("button").onclick = () => showSummary(id);
+    return;
+  }
+  // A route change or timeline reordering may have replaced this panel.
+  if (!text.isConnected) return;
+  text.innerHTML = formatSummary(summary);
+  bindSummary();
 }
 function bindSummary() {
   summaryObserver?.disconnect();
@@ -818,27 +865,22 @@ function render() {
       : "") + "诶嘿漫谈部";
 }
 try {
-  const relationRequest = fetch(new URL("./assets/relations.json", import.meta.url))
-    .then(response => response.ok ? response.json() : {}).catch(() => ({}));
-  const responses = await Promise.all([
-    fetch(new URL("./catalog.json", import.meta.url)),
-    fetch(new URL("./config.json", import.meta.url)),
-    fetch(new URL("./assets/subjects.json", import.meta.url)),
-    fetch(new URL("./about.json", import.meta.url)),
+  const [catalog, metadata] = await Promise.all([
+    fetchData(document.querySelector("#site-index").href),
+    fetchData(document.querySelector("#site-metadata").href),
   ]);
-  if (responses.some((r) => !r.ok)) throw new Error("数据文件未能加载");
-  const [catalog, settings, assets, copy] = await Promise.all(responses.map((r) => r.json()));
-  data = applyLocalAssets(catalog, assets, settings.release_facts);
-  config = settings;
-  aboutCopy = copy;
+  data = catalog;
+  config = metadata.config;
+  aboutCopy = metadata.about;
+  summaryFiles = metadata.summaries;
   validateCatalog(data);
-  const hiddenRecordingKinds = new Set(settings.hidden_recording_kinds);
+  const hiddenRecordingKinds = new Set(config.hidden_recording_kinds);
   recordingPageNames = Object.fromEntries(Object.entries(programNames).filter(([kind]) => !hiddenRecordingKinds.has(kind)));
   recordingsById = new Map(data.videos
     .filter(v => !recordingKinds(v).some(kind => hiddenRecordingKinds.has(kind)))
     .map(v => [v.bvid, v]));
   worksById = new Map(findSubjects(data).map(s => [s.id, s]));
-  relations = indexWorkRelations(await relationRequest, worksById);
+  relations = indexWorkRelations(metadata.relations, worksById);
   segmentsById = new Map(data.segments.map(entry => [entry.id, entry]));
   const analytics = createAnalytics(config.analytics);
   const trackClip = event => {
@@ -864,6 +906,7 @@ try {
     requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "instant" }));
   };
   navigate();
+  void startArtwork();
   window.addEventListener("hashchange", navigate);
   bindQuickSearch();
   document.addEventListener(

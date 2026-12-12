@@ -42,6 +42,7 @@
 !/data/catalog.json
 !/package.json
 !/scripts/build.mjs
+!/scripts/site-data.mjs
 !/scripts/public-catalog.mjs
 !/scripts/requirements-assets.txt
 !/scripts/serve.mjs

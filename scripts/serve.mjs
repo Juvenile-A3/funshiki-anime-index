@@ -3,9 +3,11 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve, extname, sep } from "node:path";
 import { spawn } from "node:child_process";
+import { prepareSite } from "./site-data.mjs";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const production = process.argv.includes("--dist");
 const servedRoot = resolve(root, production ? "dist" : "site");
+const generated = production ? null : (await prepareSite(root)).files;
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -37,10 +39,10 @@ const server = createServer(async (req, res) => {
       res.end();
       return;
     }
-    const content = await readFile(file);
+    const content = generated?.get(path === "/" ? "index.html" : path.slice(1)) ?? await readFile(file);
     res.writeHead(200, {
       "Content-Type": types[extname(file)] || "application/octet-stream",
-      "Cache-Control": /\/assets\/covers\/\d+-[a-f0-9]{16}\.webp$/.test(path)
+      "Cache-Control": /^\/assets\/(covers\/\d+-[a-f0-9]{16}\.webp|data\/(index|metadata|\d+)-[a-f0-9]{16}\.json)$/.test(path)
         ? "public, max-age=31536000, immutable" : "no-store",
     });
     res.end(content);
