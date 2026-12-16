@@ -109,14 +109,14 @@
       "pipeline_version": 2
     },
     "470667": {
-      "image": "assets/covers/470667-1f2242e06a38c665.webp",
-      "image_source": "https://lain.bgm.tv/pic/cover/l/77/40/470667_Z8KqT.jpg",
+      "image": "assets/covers/470667-b26f8921c983b1ec.webp",
+      "image_source": "https://lain.bgm.tv/pic/cover/l/77/40/470667_8gq0J.jpg",
       "rating": {
-        "score": 7.7,
-        "total": 6,
+        "score": 8,
+        "total": 8,
         "rank": 0
       },
-      "rating_fetched_at": "2026-11-05T10:05:56.266400+00:00",
+      "rating_fetched_at": "2026-12-16T09:30:37.430769+00:00",
       "upstream": {
         "name": "航海王",
         "original_name": "THE ONE PIECE",
@@ -126,24 +126,24 @@
         ],
         "type": 2,
         "platform": "WEB",
-        "air_date": null,
-        "quarter": "999999",
-        "summary": "東の海（イーストブルー）の端に位置する、フーシャ村。\r\n村の少年、モンキー・Ｄ・ルフィは、悪魔の実を食べたことによって体がゴムのように伸びる、ゴム人間になってしまった！\r\n\r\n偉大なる海賊シャンクスと出会い、ルフィは自らも海賊になること夢見る。\r\nそんなルフィにシャンクスは海での再会を約束し、自分の麦わら帽子を預けて出航していった。\r\n\r\nそれから10年後。成長したルフィは、揺るがぬ夢を抱えたまま、１人大海原へ漕ぎ出す。\r\n「海賊王に、おれはなる!!!」そう高らかに宣言した。\r\n\r\nマンガ『ONE PIECE』の「東の海(イーストブルー)編」第１話から再びアニメ化される新シリーズ。\r\n制作は WIT STUDIO が⼿がけ、Netflix 等で公開予定。\r\n\r\n配信⽇︓2027 年 2 ⽉より Netflix にて世界配信スタート︕",
-        "image": "https://lain.bgm.tv/pic/cover/l/77/40/470667_Z8KqT.jpg"
+        "air_date": "2027-02-04",
+        "quarter": "202701",
+        "summary": "待ちきれない、冒険のはじまり。\r\n\r\n「おれの財宝か？ 欲しけりゃくれてやるぜ……。\r\n探してみろ。この世の全てをそこに置いてきた。」\r\n\r\n〝海賊王〟ゴールド・ロジャーが死に際に放ったその言葉は、\r\n全世界の人々を海へ駆り立てた。彼が遺した、世界のどこかに眠る\r\n〝ひとつなぎの大秘宝（ワンピース）〟を追い求め、世は大海賊時代を迎える。\r\n\r\nフーシャ村に暮らす少年、モンキー・Ｄ・ルフィ。\r\n海賊に憧れる彼はある日、赤髪海賊団のシャンクスたちが持ち帰った\r\n〝悪魔の実〟を口にしたことで、全身ゴム人間となり、一生泳げない体になってしまう。\r\nとある事件がきっかけとなり、少年の憧れは偉大な男への誓いに変わった。\r\n\r\n10年後、大きな目標と揺るがぬ信念を胸に、\r\nルフィは小さな船で大海原へと漕ぎ出す。\r\n「海賊王に、おれはなる!!!!」\r\n\r\n航海の先で待ち受ける、数々の出会いと別れ。\r\n〝麦わらの一味〟の冒険がここから始まる!!\r\n\r\n1997年の連載開始以来、世界中で愛され、【シリーズ累計発行部数6億部】を突破した\r\n尾田栄一郎による世界的人気コミック『ONE PIECE』。\r\n\r\nその壮大な物語をはじまりの場所から、新たなアニメーションで鮮やかに描き出す。\r\n\r\nまだ見ぬ海へ。まだ見ぬ仲間と。\r\n今、新たな冒険が幕を開ける。",
+        "image": "https://lain.bgm.tv/pic/cover/l/77/40/470667_8gq0J.jpg"
       },
       "image_variants": [
         {
-          "image": "assets/covers/470667-4266536a348d2660.webp",
+          "image": "assets/covers/470667-f4bb7806542dd51f.webp",
           "width": 320,
-          "height": 474
+          "height": 400
         },
         {
-          "image": "assets/covers/470667-1f2242e06a38c665.webp",
+          "image": "assets/covers/470667-b26f8921c983b1ec.webp",
           "width": 640,
-          "height": 948
+          "height": 800
         }
       ],
-      "image_sha256": "bfe1f0283a29e71c5b855c2531b3c2b941da98cef6eae1614da6b25d3e69b343",
+      "image_sha256": "48f07cd2584f6bed92e1046a524ff8ddf4e081a85c7dd1feb52676d8dad821d3",
       "metadata": {
         "name": "航海王",
         "original_name": "THE ONE PIECE",
@@ -155,12 +155,57 @@
         ],
         "type": 2,
         "platform": "WEB",
-        "air_date": null,
-        "quarter": "999999",
-        "summary": "東の海（イーストブルー）の端に位置する、フーシャ村。\r\n村の少年、モンキー・Ｄ・ルフィは、悪魔の実を食べたことによって体がゴムのように伸びる、ゴム人間になってしまった！\r\n\r\n偉大なる海賊シャンクスと出会い、ルフィは自らも海賊になること夢見る。\r\nそんなルフィにシャンクスは海での再会を約束し、自分の麦わら帽子を預けて出航していった。\r\n\r\nそれから10年後。成長したルフィは、揺るがぬ夢を抱えたまま、１人大海原へ漕ぎ出す。\r\n「海賊王に、おれはなる!!!」そう高らかに宣言した。\r\n\r\nマンガ『ONE PIECE』の「東の海(イーストブルー)編」第１話から再びアニメ化される新シリーズ。\r\n制作は WIT STUDIO が⼿がけ、Netflix 等で公開予定。\r\n\r\n配信⽇︓2027 年 2 ⽉より Netflix にて世界配信スタート︕"
+        "air_date": "2027-02-04",
+        "quarter": "202701",
+        "summary": "待ちきれない、冒険のはじまり。\r\n\r\n「おれの財宝か？ 欲しけりゃくれてやるぜ……。\r\n探してみろ。この世の全てをそこに置いてきた。」\r\n\r\n〝海賊王〟ゴールド・ロジャーが死に際に放ったその言葉は、\r\n全世界の人々を海へ駆り立てた。彼が遺した、世界のどこかに眠る\r\n〝ひとつなぎの大秘宝（ワンピース）〟を追い求め、世は大海賊時代を迎える。\r\n\r\nフーシャ村に暮らす少年、モンキー・Ｄ・ルフィ。\r\n海賊に憧れる彼はある日、赤髪海賊団のシャンクスたちが持ち帰った\r\n〝悪魔の実〟を口にしたことで、全身ゴム人間となり、一生泳げない体になってしまう。\r\nとある事件がきっかけとなり、少年の憧れは偉大な男への誓いに変わった。\r\n\r\n10年後、大きな目標と揺るがぬ信念を胸に、\r\nルフィは小さな船で大海原へと漕ぎ出す。\r\n「海賊王に、おれはなる!!!!」\r\n\r\n航海の先で待ち受ける、数々の出会いと別れ。\r\n〝麦わらの一味〟の冒険がここから始まる!!\r\n\r\n1997年の連載開始以来、世界中で愛され、【シリーズ累計発行部数6億部】を突破した\r\n尾田栄一郎による世界的人気コミック『ONE PIECE』。\r\n\r\nその壮大な物語をはじまりの場所から、新たなアニメーションで鮮やかに描き出す。\r\n\r\nまだ見ぬ海へ。まだ見ぬ仲間と。\r\n今、新たな冒険が幕を開ける。"
       },
       "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/77/40/470667_Z8KqT.jpg",
-      "pipeline_version": 2
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-02-04",
+        "end": "2027-02-04",
+        "confirmed_end": "2027-02-04",
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-02-04"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-04"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 7,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/470667/ep"
+      }
     },
     "718086": {
       "upstream": {
@@ -253985,6 +254030,399 @@
         "episode_count": 8,
         "basis": "episode_airdates",
         "source_url": "https://bgm.tv/subject/600890/ep"
+      }
+    },
+    "184840": {
+      "upstream": {
+        "name": "终末的伊泽塔",
+        "original_name": "終末のイゼッタ",
+        "aliases": [
+          "Izetta: The Last Witch",
+          "Shuumatsu no Izetta",
+          "イゼッタ、フィーネ",
+          "Izetta, Die Letzte Hexe"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-01",
+        "quarter": "201610",
+        "summary": "——如果公主殿下与我约定的话，我便会为了公主殿下而战。身为最后的魔女——\r\n公元1939年，帝国主义国家日耳曼尼亚帝国突然开始了对邻国的侵略。\r\n战火瞬间蔓延到整个欧洲，时代被卷入了大战的漩涡之中。\r\n之后，1940年，日耳曼尼亚将其矛头指向了青山绿水的阿尔卑斯小国——埃尔施塔特公国。",
+        "image": "https://lain.bgm.tv/pic/cover/l/2c/15/184840_1kbri.jpg"
+      },
+      "rating": {
+        "score": 6.7,
+        "total": 3152,
+        "rank": 3961
+      },
+      "rating_fetched_at": "2026-12-16T09:28:03.069393+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/184840-fc70a80cdd1816ba.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/184840-1b37d0bf08db04e2.webp",
+          "width": 500,
+          "height": 706
+        }
+      ],
+      "image": "assets/covers/184840-1b37d0bf08db04e2.webp",
+      "image_sha256": "cbddbc6c0eb0881f57bf6588eea49f39c421b2937bf4244206dc5439807b6c0c",
+      "metadata": {
+        "name": "终末的伊泽塔",
+        "original_name": "終末のイゼッタ",
+        "aliases": [
+          "Izetta: The Last Witch",
+          "Shuumatsu no Izetta",
+          "イゼッタ、フィーネ",
+          "Izetta, Die Letzte Hexe",
+          "终末的伊泽塔",
+          "終末のイゼッタ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-01",
+        "quarter": "201610",
+        "summary": "——如果公主殿下与我约定的话，我便会为了公主殿下而战。身为最后的魔女——\r\n公元1939年，帝国主义国家日耳曼尼亚帝国突然开始了对邻国的侵略。\r\n战火瞬间蔓延到整个欧洲，时代被卷入了大战的漩涡之中。\r\n之后，1940年，日耳曼尼亚将其矛头指向了青山绿水的阿尔卑斯小国——埃尔施塔特公国。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/2c/15/184840_1kbri.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/2c/15/184840_1kbri.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2016-10-01",
+        "end": "2016-12-17",
+        "confirmed_end": "2016-12-17",
+        "quarters": [
+          "201610"
+        ],
+        "episode_dates": [
+          "2016-10-01",
+          "2016-10-08",
+          "2016-10-15",
+          "2016-10-22",
+          "2016-10-29",
+          "2016-11-05",
+          "2016-11-12",
+          "2016-11-19",
+          "2016-11-26",
+          "2016-12-03",
+          "2016-12-10",
+          "2016-12-17"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2016-10-01"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2016-10-08"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2016-10-15"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2016-10-22"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2016-10-29"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2016-11-05"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2016-11-12"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2016-11-19"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2016-11-26"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2016-12-03"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2016-12-10"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2016-12-17"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/184840/ep"
+      }
+    },
+    "174142": {
+      "upstream": {
+        "name": "编舟记",
+        "original_name": "舟を編む",
+        "aliases": [
+          "Fune wo Amu",
+          "Fune o Amu",
+          "The Great Passage",
+          "启航吧！编舟计划"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-13",
+        "quarter": "201610",
+        "summary": "不善言辞却成为营业部员的马缔光也，与看似轻佻却成为辞典编辑部员的西冈正志，偶然在街上相遇。\r\n推进着中型国语辞典《大渡海》刊行计划的出版社·玄武书房的老牌编辑·荒木，因自己临近退休而努力寻找着后继者。此时他从西冈那里听闻了马缔的事情，于是选上了他……。\r\n“将联系人与人的——言语编织起来”\r\n无法传达的话语。不能传达的思念。\r\n这是，如此笨拙的人们所展开的故事。",
+        "image": "https://lain.bgm.tv/pic/cover/l/71/ff/174142_HirNZ.jpg"
+      },
+      "rating": {
+        "score": 7.6,
+        "total": 3296,
+        "rank": 765
+      },
+      "rating_fetched_at": "2026-12-16T09:28:03.055501+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/174142-d8e661b08d722329.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/174142-d4dec72d796cf2cc.webp",
+          "width": 600,
+          "height": 849
+        }
+      ],
+      "image": "assets/covers/174142-d4dec72d796cf2cc.webp",
+      "image_sha256": "0cd48f22642ae009c593258e4bf2b22b95638ba7cd8a21479776710af5c7d607",
+      "metadata": {
+        "name": "编舟记",
+        "original_name": "舟を編む",
+        "aliases": [
+          "Fune wo Amu",
+          "Fune o Amu",
+          "The Great Passage",
+          "启航吧！编舟计划",
+          "编舟记",
+          "舟を編む"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-13",
+        "quarter": "201610",
+        "summary": "不善言辞却成为营业部员的马缔光也，与看似轻佻却成为辞典编辑部员的西冈正志，偶然在街上相遇。\r\n推进着中型国语辞典《大渡海》刊行计划的出版社·玄武书房的老牌编辑·荒木，因自己临近退休而努力寻找着后继者。此时他从西冈那里听闻了马缔的事情，于是选上了他……。\r\n“将联系人与人的——言语编织起来”\r\n无法传达的话语。不能传达的思念。\r\n这是，如此笨拙的人们所展开的故事。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/71/ff/174142_HirNZ.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/71/ff/174142_HirNZ.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2016-10-13",
+        "end": "2016-12-22",
+        "confirmed_end": "2016-12-22",
+        "quarters": [
+          "201610"
+        ],
+        "episode_dates": [
+          "2016-10-13",
+          "2016-10-20",
+          "2016-10-27",
+          "2016-11-03",
+          "2016-11-10",
+          "2016-11-17",
+          "2016-11-24",
+          "2016-12-01",
+          "2016-12-08",
+          "2016-12-15",
+          "2016-12-22"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2016-10-13"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2016-10-20"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2016-10-27"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2016-11-03"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2016-11-10"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2016-11-17"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2016-11-24"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2016-12-01"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2016-12-08"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2016-12-15"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2016-12-22"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 11,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/174142/ep"
+      }
+    },
+    "174998": {
+      "upstream": {
+        "name": "冰上的尤里",
+        "original_name": "ユーリ!!! on ICE",
+        "aliases": [
+          "Yuuri!!! on Ice",
+          "勇利!!! on ICE"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-05",
+        "quarter": "201610",
+        "summary": "　　背负着全日本的期待而挑战的大奖赛——结局是惨败，就此回到了故乡九州的花样滑冰选手胜生勇利。\r\n　　「是现役续行还是退役…二选一…」怀着这样的思绪蜗居于老家的勇利，而突然前来拜访勇利的是那位世界选手权五连霸的维克多·尼基弗洛夫…\r\n　　日本的危崖选手胜生勇利与俄罗斯的下克上选手尤利·普利谢斯基。两位YURI与王者维克多·尼基弗洛夫发起挑战的前所未闻的大奖赛，现在，拉开了序幕！",
+        "image": "https://lain.bgm.tv/pic/cover/l/e6/55/174998_4Zc3U.jpg"
+      },
+      "rating": {
+        "score": 7.2,
+        "total": 3443,
+        "rank": 1798
+      },
+      "rating_fetched_at": "2026-12-16T09:28:03.083786+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/174998-f972626c31ceae19.webp",
+          "width": 320,
+          "height": 449
+        },
+        {
+          "image": "assets/covers/174998-dfa24542c14a6269.webp",
+          "width": 640,
+          "height": 899
+        }
+      ],
+      "image": "assets/covers/174998-dfa24542c14a6269.webp",
+      "image_sha256": "0fae01281172fc1acf6487e659348e640ea44a231d5d8cc530887e01142d64c8",
+      "metadata": {
+        "name": "冰上的尤里",
+        "original_name": "ユーリ!!! on ICE",
+        "aliases": [
+          "Yuuri!!! on Ice",
+          "勇利!!! on ICE",
+          "冰上的尤里",
+          "ユーリ!!! on ICE"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2016-10-05",
+        "quarter": "201610",
+        "summary": "　　背负着全日本的期待而挑战的大奖赛——结局是惨败，就此回到了故乡九州的花样滑冰选手胜生勇利。\r\n　　「是现役续行还是退役…二选一…」怀着这样的思绪蜗居于老家的勇利，而突然前来拜访勇利的是那位世界选手权五连霸的维克多·尼基弗洛夫…\r\n　　日本的危崖选手胜生勇利与俄罗斯的下克上选手尤利·普利谢斯基。两位YURI与王者维克多·尼基弗洛夫发起挑战的前所未闻的大奖赛，现在，拉开了序幕！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/e6/55/174998_4Zc3U.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/e6/55/174998_4Zc3U.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2016-10-05",
+        "end": "2016-12-21",
+        "confirmed_end": "2016-12-21",
+        "quarters": [
+          "201610"
+        ],
+        "episode_dates": [
+          "2016-10-05",
+          "2016-10-12",
+          "2016-10-19",
+          "2016-10-26",
+          "2016-11-02",
+          "2016-11-09",
+          "2016-11-16",
+          "2016-11-23",
+          "2016-11-30",
+          "2016-12-07",
+          "2016-12-14",
+          "2016-12-21"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2016-10-05"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2016-10-12"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2016-10-19"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2016-10-26"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2016-11-02"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2016-11-09"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2016-11-16"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2016-11-23"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2016-11-30"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2016-12-07"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2016-12-14"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2016-12-21"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/174998/ep"
       }
     }
   }
