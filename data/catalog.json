@@ -51162,6 +51162,38 @@
       ]
     },
     {
+      "id": "archive-f05d046dedcad007",
+      "bvid": "BV1peyKzJEW8",
+      "text": "恋爱药后面就是甜甜甜了",
+      "subject_ids": [
+        624923
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1peyKzJEW8?t=6318.1"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 6318.1,
+          "end_seconds": 6331.4,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 6318.1,
+          "end_seconds": 6331.4,
+          "variant": "source"
+        }
+      ]
+    },
+    {
       "id": "archive-a4bb41ba6556e7b0",
       "bvid": "BV1peyKzJEW8",
       "text": "兽王武神泛团务必绷住",
@@ -51189,6 +51221,102 @@
           "cid": 44404442076,
           "seconds": 6345.4,
           "end_seconds": 7807.9,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-cdfe84d4133936a7",
+      "bvid": "BV1peyKzJEW8",
+      "text": "千岁的比赛还没打完，等比完再一起聊",
+      "subject_ids": [
+        584847
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1peyKzJEW8?t=7854.9"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7854.9,
+          "end_seconds": 7876.8,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7854.9,
+          "end_seconds": 7876.8,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-9b9175c6556199cc",
+      "bvid": "BV1peyKzJEW8",
+      "text": "学生会好看归好看，画面可不好放",
+      "subject_ids": [
+        554779
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1peyKzJEW8?t=7874.4"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7874.4,
+          "end_seconds": 7890.4,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7874.4,
+          "end_seconds": 7890.4,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-435d118a7c0b0e53",
+      "bvid": "BV1peyKzJEW8",
+      "text": "罗梅莉亚连着两集都好看",
+      "subject_ids": [
+        511936
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1peyKzJEW8?t=7889.2"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7889.2,
+          "end_seconds": 7898.3,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 7889.2,
+          "end_seconds": 7898.3,
           "variant": "source"
         }
       ]
@@ -51381,6 +51509,38 @@
           "cid": 44404442076,
           "seconds": 11376.1,
           "end_seconds": 11415.6,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-b084f98ebfe59fe0",
+      "bvid": "BV1peyKzJEW8",
+      "text": "去年刚聊过，录播组还留着放映回",
+      "subject_ids": [
+        174584
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1peyKzJEW8?t=11518.7"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 11518.7,
+          "end_seconds": 11533.9,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 44404442076,
+          "seconds": 11518.7,
+          "end_seconds": 11533.9,
           "variant": "source"
         }
       ]
@@ -55334,6 +55494,44 @@
       ]
     },
     {
+      "id": "archive-7c7cb3638ccc07ab",
+      "bvid": "BV1PZs769EAh",
+      "text": "学生会的新 OP 跟 ED 一样厉害吗？",
+      "subject_ids": [
+        554779
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1PZs769EAh?t=13248.1"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 43616567644,
+          "seconds": 13248.1,
+          "end_seconds": 13261,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 43616567644,
+          "seconds": 13248.1,
+          "end_seconds": 13261,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 43635509289,
+          "seconds": 13248.1,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
       "id": "archive-525b21f911174a33",
       "bvid": "BV1PZs769EAh",
       "text": "下播鱼叫，魔女始动",
@@ -56007,6 +56205,38 @@
           "cid": 43425727301,
           "seconds": 13964.4,
           "end_seconds": 14053.8,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-156eb9fe3ab5335a",
+      "bvid": "BV1kV4x6CE7f",
+      "text": "感情戏挺酸爽，大家更想看《兽王武神》吧？",
+      "subject_ids": [
+        555605
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1kV4x6CE7f?t=14064.7"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 43425727301,
+          "seconds": 14064.7,
+          "end_seconds": 14087,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 43425727301,
+          "seconds": 14064.7,
+          "end_seconds": 14087,
           "variant": "source"
         }
       ]
@@ -65570,6 +65800,44 @@
       ]
     },
     {
+      "id": "archive-0745aa00557216aa",
+      "bvid": "BV1bfuL6nEhn",
+      "text": "讲托列哥那往事的这一话，神回！",
+      "subject_ids": [
+        552533
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1bfuL6nEhn?t=15198.2"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 40735476950,
+          "seconds": 15198.2,
+          "end_seconds": 15215.3,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 40735476950,
+          "seconds": 15198.2,
+          "end_seconds": 15215.3,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 40747075209,
+          "seconds": 15198.2,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
       "id": "archive-1b1ee41dc5a1f4ea",
       "bvid": "BV1bfuL6nEhn",
       "text": "下播无竹鱼偷跑花织转生",
@@ -66520,6 +66788,38 @@
       ]
     },
     {
+      "id": "archive-3e00075d6f194079",
+      "bvid": "BV1VS3j6PEic",
+      "text": "《鬼的新娘》怎么看出了《防风少年》的感觉？",
+      "subject_ids": [
+        563745
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1VS3j6PEic?t=7754.6&p=2"
+      },
+      "targets": [
+        {
+          "p": 2,
+          "cid": 40308573180,
+          "seconds": 7754.6,
+          "end_seconds": 7766.8,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 2,
+          "cid": 40308573180,
+          "seconds": 7754.6,
+          "end_seconds": 7766.8,
+          "variant": "source"
+        }
+      ]
+    },
+    {
       "id": "archive-4e9a6bf27794d550",
       "bvid": "BV1VS3j6PEic",
       "text": "穹庐下的魔女大型烤羊现场",
@@ -66579,6 +66879,38 @@
           "cid": 40308573180,
           "seconds": 8148.7,
           "end_seconds": 8758.3,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-d4389de15f6f7ddd",
+      "bvid": "BV1VS3j6PEic",
+      "text": "画到死可以攒一攒，重剧情的番不用每次都聊",
+      "subject_ids": [
+        545917
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1VS3j6PEic?t=8812.4&p=2"
+      },
+      "targets": [
+        {
+          "p": 2,
+          "cid": 40308573180,
+          "seconds": 8812.4,
+          "end_seconds": 8821,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 2,
+          "cid": 40308573180,
+          "seconds": 8812.4,
+          "end_seconds": 8821,
           "variant": "source"
         }
       ]
@@ -66713,6 +67045,44 @@
           "p": 2,
           "cid": 40107838215,
           "seconds": 2695.5,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
+      "id": "archive-703e6e615a3b5432",
+      "bvid": "BV1XhKT6dEFK",
+      "text": "完全不知道在干什么，给大叔看迷茫了",
+      "subject_ids": [
+        276787
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1XhKT6dEFK?t=3880.6"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 3880.6,
+          "end_seconds": 3901.5,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 3880.6,
+          "end_seconds": 3901.5,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 40107838215,
+          "seconds": 3880.6,
           "variant": "danmaku"
         }
       ]
@@ -67174,6 +67544,44 @@
       ]
     },
     {
+      "id": "archive-5e60cf8f26c9e02d",
+      "bvid": "BV1XhKT6dEFK",
+      "text": "恋死第二话还没看，对不起捏",
+      "subject_ids": [
+        541285
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1XhKT6dEFK?t=12697.7"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 12697.7,
+          "end_seconds": 12705.2,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 12697.7,
+          "end_seconds": 12705.2,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 40107838215,
+          "seconds": 12697.7,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
       "id": "archive-0145f3731f20c41b",
       "bvid": "BV1XhKT6dEFK",
       "text": "为什么欺负薇欧拉",
@@ -67245,6 +67653,44 @@
           "p": 2,
           "cid": 40107838215,
           "seconds": 14656.3,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
+      "id": "archive-f002766a7f280a48",
+      "bvid": "BV1XhKT6dEFK",
+      "text": "薇姐的眼泪是不是被 P 掉了？神髓没了！",
+      "subject_ids": [
+        583729
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1XhKT6dEFK?t=16452.2"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 16452.2,
+          "end_seconds": 16474.2,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 40082477025,
+          "seconds": 16452.2,
+          "end_seconds": 16474.2,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 40107838215,
+          "seconds": 16452.2,
           "variant": "danmaku"
         }
       ]
@@ -67693,6 +68139,38 @@
           "cid": 39884360570,
           "seconds": 10955.7,
           "end_seconds": 11877.3,
+          "variant": "source"
+        }
+      ]
+    },
+    {
+      "id": "archive-1d1209f20b69fdad",
+      "bvid": "BV1rLNG6JE9G",
+      "text": "第二话都扎上针了，大叔也不敢乱放",
+      "subject_ids": [
+        622206
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1rLNG6JE9G?t=11884.1"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 39884360570,
+          "seconds": 11884.1,
+          "end_seconds": 11913.5,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 39884360570,
+          "seconds": 11884.1,
+          "end_seconds": 11913.5,
           "variant": "source"
         }
       ]
@@ -80005,6 +80483,44 @@
       ]
     },
     {
+      "id": "archive-147db6dd9509415e",
+      "bvid": "BV1EtAKzuEyr",
+      "text": "PV 播放量这么低？那先看别的吧",
+      "subject_ids": [
+        576121
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1EtAKzuEyr?t=10557.1"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 36877567850,
+          "seconds": 10557.1,
+          "end_seconds": 10569.6,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 36877567850,
+          "seconds": 10557.1,
+          "end_seconds": 10569.6,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 36879532356,
+          "seconds": 10557.1,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
       "id": "archive-ceaea021a091c389",
       "bvid": "BV1EtAKzuEyr",
       "text": "婚姻剧毒pv",
@@ -80076,6 +80592,44 @@
           "p": 2,
           "cid": 36879532356,
           "seconds": 10704.7,
+          "variant": "danmaku"
+        }
+      ]
+    },
+    {
+      "id": "archive-6610dc3621eca912",
+      "bvid": "BV1EtAKzuEyr",
+      "text": "搜个 PV，怎么连第一话都出来了？",
+      "subject_ids": [
+        505258
+      ],
+      "kind": "indexed",
+      "source": {
+        "type": "archive-csv",
+        "author": "泛式档案",
+        "url": "https://www.bilibili.com/video/BV1EtAKzuEyr?t=10872.0"
+      },
+      "targets": [
+        {
+          "p": 1,
+          "cid": 36877567850,
+          "seconds": 10872,
+          "end_seconds": 10889.3,
+          "variant": "source"
+        }
+      ],
+      "playback_targets": [
+        {
+          "p": 1,
+          "cid": 36877567850,
+          "seconds": 10872,
+          "end_seconds": 10889.3,
+          "variant": "normal"
+        },
+        {
+          "p": 2,
+          "cid": 36879532356,
+          "seconds": 10872,
           "variant": "danmaku"
         }
       ]
@@ -276312,5 +276866,5 @@
       ]
     }
   ],
-  "version": "37025507310d80db"
+  "version": "ad11d837799675b1"
 }

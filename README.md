@@ -4,7 +4,7 @@
 
 从作品出发，寻找泛式动漫杂谈的相关切片，也可以按录播浏览和搜索。本站只提供索引，点击片段会跳转到B站原视频。
 
-12 月 16 日更新后共收录 1,798 部作品、301 期录播和 6,830 个切片。[在 GitHub 阅读更新说明](./CHANGELOG.md) · [在网站查看](https://funshiki-anime-index.cn/about/)
+12 月 16 日更新后共收录 1,798 部作品、301 期录播和 6,846 个切片。[在 GitHub 阅读更新说明](./CHANGELOG.md) · [在网站查看](https://funshiki-anime-index.cn/about/)
 
 ## 本地运行
 
