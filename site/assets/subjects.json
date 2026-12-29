@@ -57,14 +57,14 @@
       "pipeline_version": 2
     },
     "697173": {
-      "image": "assets/covers/697173-c761c3fe77abfa8c.webp",
-      "image_source": "https://lain.bgm.tv/pic/cover/l/56/25/697173_F1V21.jpg",
+      "image": "assets/covers/697173-152238f7ced70165.webp",
+      "image_source": "https://lain.bgm.tv/pic/cover/l/56/25/697173_N5N4U.jpg",
       "rating": {
         "score": 0,
         "total": 0,
         "rank": 0
       },
-      "rating_fetched_at": "2026-11-05T10:05:56.709862+00:00",
+      "rating_fetched_at": "2026-12-29T14:23:19.474175+00:00",
       "upstream": {
         "name": "航海王：神之谷",
         "original_name": "ONE PIECE FILM GOD VALLEY",
@@ -73,24 +73,24 @@
         ],
         "type": 2,
         "platform": "剧场版",
-        "air_date": null,
-        "quarter": "999999",
+        "air_date": "2027-08-06",
+        "quarter": "202707",
         "summary": "このたび『ONE PIECE FILM RED』(2022年公開)以来の映画最新作、『ONE PIECE FILM GOD VALLEY』が2027年夏に公開することが決定！　さらに2029年には『ONE PIECE FILM BAAD』の公開も決定しました!!\r\n\r\n2027年7月22日(木)に記念すべき連載30周年を迎える『ONE PIECE』。\r\n『ONE PIECE FILM GOD VALLEY』はまさにアニバーサリーイヤーでの公開にふさわしいタイトルとなっています。\r\n\r\nさらに、2029年10月20日(土)にはTVアニメ『ONE PIECE』の放送も30周年を迎えますが、この記念すべき年にも『ONE PIECE FILM BAAD』を公開します。\r\nこちらの『ONE PIECE FILM BAAD』のタイトル画像は尾田先生直筆です！\r\n\r\nぜひ今後の続報もお楽しみに!!",
-        "image": "https://lain.bgm.tv/pic/cover/l/56/25/697173_F1V21.jpg"
+        "image": "https://lain.bgm.tv/pic/cover/l/56/25/697173_N5N4U.jpg"
       },
       "image_variants": [
         {
-          "image": "assets/covers/697173-f0c50a84c379da42.webp",
+          "image": "assets/covers/697173-5fbfcfd9a1c578bb.webp",
           "width": 320,
-          "height": 360
+          "height": 452
         },
         {
-          "image": "assets/covers/697173-c761c3fe77abfa8c.webp",
-          "width": 602,
-          "height": 678
+          "image": "assets/covers/697173-152238f7ced70165.webp",
+          "width": 640,
+          "height": 904
         }
       ],
-      "image_sha256": "4adc44ff6d3d0370f010391b85f4d971fc4eba278e6398fcb94729efcb06e0a1",
+      "image_sha256": "16c18ad5dff501924f7278f6823c969f76a05761bae08eed5211ab7e3c103c43",
       "metadata": {
         "name": "航海王：神之谷",
         "original_name": "ONE PIECE FILM GOD VALLEY",
@@ -101,8 +101,8 @@
         ],
         "type": 2,
         "platform": "剧场版",
-        "air_date": null,
-        "quarter": "999999",
+        "air_date": "2027-08-06",
+        "quarter": "202707",
         "summary": "このたび『ONE PIECE FILM RED』(2022年公開)以来の映画最新作、『ONE PIECE FILM GOD VALLEY』が2027年夏に公開することが決定！　さらに2029年には『ONE PIECE FILM BAAD』の公開も決定しました!!\r\n\r\n2027年7月22日(木)に記念すべき連載30周年を迎える『ONE PIECE』。\r\n『ONE PIECE FILM GOD VALLEY』はまさにアニバーサリーイヤーでの公開にふさわしいタイトルとなっています。\r\n\r\nさらに、2029年10月20日(土)にはTVアニメ『ONE PIECE』の放送も30周年を迎えますが、この記念すべき年にも『ONE PIECE FILM BAAD』を公開します。\r\nこちらの『ONE PIECE FILM BAAD』のタイトル画像は尾田先生直筆です！\r\n\r\nぜひ今後の続報もお楽しみに!!"
       },
       "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/56/25/697173_F1V21.jpg",
@@ -254423,6 +254423,2813 @@
         "episode_count": 12,
         "basis": "episode_airdates",
         "source_url": "https://bgm.tv/subject/174998/ep"
+      }
+    },
+    "529682": {
+      "upstream": {
+        "name": "阿尔卡纳蒂亚",
+        "original_name": "アルカナディア",
+        "aliases": [
+          "ARCANADEA"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "次世代エネルギー「アルカナ粒子」の発見により、目まぐるしい発展を遂げた近未来。\r\n\r\n無気力に生きてきた大学生・空閑翔吾の前に、突如空から手のひらサイズの少女・ルミティアが降ってきた。\r\n彼女に「マスター」と呼ばれた瞬間から、空閑の日常は少しずつ変わり始める。\r\n世界の均衡を変えた『アルカナ粒子』\r\n世界に変化をもたらした『壊世ノ夜―カイセノヨル―』\r\n世界に異変を引き起こす『アルカナストーン』\r\n空閑の色褪せた日々は、ルミティアとの出会いによって急速に色付いていく。\r\n\r\nシリーズ累計出荷数70万個超！\r\nコトブキヤ発の人気プラモデルシリーズ『アルカナディア』が待望のTVアニメ化！\r\n\r\nこれは、手のひらサイズのパートナーと紡ぐ、「絆」の物語——",
+        "image": "https://lain.bgm.tv/pic/cover/l/9e/73/529682_6s3Sp.jpg"
+      },
+      "rating": {
+        "score": 6,
+        "total": 3,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:24.755610+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/529682-ae51c005cce60127.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/529682-581a1b650023a3a6.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/529682-581a1b650023a3a6.webp",
+      "image_sha256": "6a9a656dfd19d35dfc83ae311fe39c41d5faaa167102cc7b1785df2db5e8baa5",
+      "metadata": {
+        "name": "阿尔卡纳蒂亚",
+        "original_name": "アルカナディア",
+        "aliases": [
+          "ARCANADEA",
+          "阿尔卡纳蒂亚",
+          "アルカナディア"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "次世代エネルギー「アルカナ粒子」の発見により、目まぐるしい発展を遂げた近未来。\r\n\r\n無気力に生きてきた大学生・空閑翔吾の前に、突如空から手のひらサイズの少女・ルミティアが降ってきた。\r\n彼女に「マスター」と呼ばれた瞬間から、空閑の日常は少しずつ変わり始める。\r\n世界の均衡を変えた『アルカナ粒子』\r\n世界に変化をもたらした『壊世ノ夜―カイセノヨル―』\r\n世界に異変を引き起こす『アルカナストーン』\r\n空閑の色褪せた日々は、ルミティアとの出会いによって急速に色付いていく。\r\n\r\nシリーズ累計出荷数70万個超！\r\nコトブキヤ発の人気プラモデルシリーズ『アルカナディア』が待望のTVアニメ化！\r\n\r\nこれは、手のひらサイズのパートナーと紡ぐ、「絆」の物語——"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/9e/73/529682_6s3Sp.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/9e/73/529682_6s3Sp.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-03-27",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-27"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/529682/ep"
+      }
+    },
+    "665415": {
+      "upstream": {
+        "name": "蝙蝠杀手",
+        "original_name": "ムルシエラゴ",
+        "aliases": [
+          "MURCIÉLAGO-ムルシエラゴ-"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "以恶制恶──。\r\n国家为了对付凶恶犯罪，采取了超越法规的处置方式，选中曾夺走715条人命的大量杀人者・红守黑湖，担任「国选杀手」。\r\n国家还派出拥有超绝车技的天然少女・屠樱雏子，担任她的监视役兼搭档。\r\n接连找上门的凶恶事件，就交给这对最狂搭档──\r\n打破常规、让人上瘾的剧药系双人动作剧，即将开演！\r\n\r\n\r\n\r\n[简介原文]\r\n悪を以て悪を制す ─。\r\n\r\n超法規的措置によって選ばれた元死刑囚にして国選処刑人 紅守黒湖\r\nその監視役であり、超絶なドラテクを操る相棒 弔桜ひな子\r\n最狂コンビの元に舞い込む凶悪事件の数々。\r\n\r\n型破りな狂気がクセになる\r\n劇薬系バディアクションが始動 ─。",
+        "image": "https://lain.bgm.tv/pic/cover/l/aa/c3/665415_qBn11.jpg"
+      },
+      "rating": {
+        "score": 6.7,
+        "total": 3,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:24.757545+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/665415-812b3a240c26d3e6.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/665415-1014e24f24734291.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/665415-1014e24f24734291.webp",
+      "image_sha256": "8f5e5b995baf2dba6f4ba10e8baa5b4ed4bafb68acc13afbef5544750898590a",
+      "metadata": {
+        "name": "蝙蝠杀手",
+        "original_name": "ムルシエラゴ",
+        "aliases": [
+          "MURCIÉLAGO-ムルシエラゴ-",
+          "蝙蝠杀手",
+          "ムルシエラゴ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "以恶制恶──。\r\n国家为了对付凶恶犯罪，采取了超越法规的处置方式，选中曾夺走715条人命的大量杀人者・红守黑湖，担任「国选杀手」。\r\n国家还派出拥有超绝车技的天然少女・屠樱雏子，担任她的监视役兼搭档。\r\n接连找上门的凶恶事件，就交给这对最狂搭档──\r\n打破常规、让人上瘾的剧药系双人动作剧，即将开演！\r\n\r\n\r\n\r\n[简介原文]\r\n悪を以て悪を制す ─。\r\n\r\n超法規的措置によって選ばれた元死刑囚にして国選処刑人 紅守黒湖\r\nその監視役であり、超絶なドラテクを操る相棒 弔桜ひな子\r\n最狂コンビの元に舞い込む凶悪事件の数々。\r\n\r\n型破りな狂気がクセになる\r\n劇薬系バディアクションが始動 ─。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/aa/c3/665415_qBn11.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/aa/c3/665415_qBn11.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-03-27",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-27"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/665415/ep"
+      }
+    },
+    "668372": {
+      "upstream": {
+        "name": "虎鸫 -TSUGUMI PROJECT-",
+        "original_name": "虎鶫 -TSUGUMI PROJECT-",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "遥远的未来。在高辐射环境下，异形生物横行四方。「旧日本」早已成了一片无人居住的「魔境」。雷欧尼蒙冤入狱，被迫与妻儿分离，还被判了死刑。如今，他奉命执行一项「不成功就得死」的机密任务。在那里，雷欧尼遇见了少女、巨兽，以及其他异形……开拓漫画表现新境界的 ippatu 献上这部超硬派生存动作巨作！\r\n\r\n\r\n\r\n[简介原文]\r\nはるか未来――。\r\n高放射線量下で異形の生物たちが跋扈する、\r\n永きにわたり人の住まぬ“魔境”となった地、「旧日本」。\r\n無実の罪で妻と子から引き離され死刑囚となったレオーネは\r\n「成功か死か」の極秘任務を命じられる。\r\nそこでレオーネは少女や巨獣など数々の異形に出会う……。\r\n漫画描写の新地平を拓く ippatu が贈る、\r\n超本格スペクタクル・アポカリプス!!!!",
+        "image": "https://lain.bgm.tv/pic/cover/l/79/49/668372_6K88Z.jpg"
+      },
+      "rating": {
+        "score": 5.5,
+        "total": 2,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:24.759409+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/668372-efc4db02a4a68456.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/668372-ac55836396a98804.webp",
+          "width": 640,
+          "height": 904
+        }
+      ],
+      "image": "assets/covers/668372-ac55836396a98804.webp",
+      "image_sha256": "e8936747e111b87f0e31808223763de0d71b03027ebafd708adbea5563183386",
+      "metadata": {
+        "name": "虎鸫 -TSUGUMI PROJECT-",
+        "original_name": "虎鶫 -TSUGUMI PROJECT-",
+        "aliases": [
+          "虎鸫 -TSUGUMI PROJECT-",
+          "虎鶫 -TSUGUMI PROJECT-"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "遥远的未来。在高辐射环境下，异形生物横行四方。「旧日本」早已成了一片无人居住的「魔境」。雷欧尼蒙冤入狱，被迫与妻儿分离，还被判了死刑。如今，他奉命执行一项「不成功就得死」的机密任务。在那里，雷欧尼遇见了少女、巨兽，以及其他异形……开拓漫画表现新境界的 ippatu 献上这部超硬派生存动作巨作！\r\n\r\n\r\n\r\n[简介原文]\r\nはるか未来――。\r\n高放射線量下で異形の生物たちが跋扈する、\r\n永きにわたり人の住まぬ“魔境”となった地、「旧日本」。\r\n無実の罪で妻と子から引き離され死刑囚となったレオーネは\r\n「成功か死か」の極秘任務を命じられる。\r\nそこでレオーネは少女や巨獣など数々の異形に出会う……。\r\n漫画描写の新地平を拓く ippatu が贈る、\r\n超本格スペクタクル・アポカリプス!!!!"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/79/49/668372_6K88Z.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/79/49/668372_6K88Z.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-07",
+        "end": "2027-03-25",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11",
+          "2027-02-18",
+          "2027-02-25",
+          "2027-03-04",
+          "2027-03-11",
+          "2027-03-18",
+          "2027-03-25"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-07"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-14"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-21"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-28"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-11"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-18"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-25"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-04"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-11"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-18"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-25"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/668372/ep"
+      }
+    },
+    "642052": {
+      "upstream": {
+        "name": "笔、手铐和事实婚",
+        "original_name": "ペンと手錠と事実婚",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "真相は、スケッチブックに描かれる――。\r\n\r\n『ベルセルク』『3月のライオン』『あそびあそばせ』など数々の超人気作品を輩出してきた「ヤングアニマル」（白泉社）で好評連載中。\r\nコミックス累計40万部突破（既刊6巻（※2026年4月現在））の大人気作品『ペンと手錠と事実婚』（原作：椹木伸一、作画：ガス山タンク）がファン待望のアニメ化！　\r\n\r\n一言も言葉を発しない筆談女子高生ヒロイン・梔子鶫と、現場一筋のカタブツ中年刑事・切鮫鋭二。\r\n世代も立場も超えた名コンビが繰り広げる、新感覚ラブコメ×ミステリー、ここに開幕！",
+        "image": "https://lain.bgm.tv/pic/cover/l/a1/87/642052_ckSTv.jpg"
+      },
+      "rating": {
+        "score": 6.9,
+        "total": 7,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:25.399779+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/642052-3c4fde0cc9b2419a.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/642052-8e5eee5d325037ba.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/642052-8e5eee5d325037ba.webp",
+      "image_sha256": "9ae5e00f4887ee8f78c5f63bb2b97c9abb0494b0ac6de9fc771e0baf735f4f67",
+      "metadata": {
+        "name": "笔、手铐和事实婚",
+        "original_name": "ペンと手錠と事実婚",
+        "aliases": [
+          "笔、手铐和事实婚",
+          "ペンと手錠と事実婚"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "真相は、スケッチブックに描かれる――。\r\n\r\n『ベルセルク』『3月のライオン』『あそびあそばせ』など数々の超人気作品を輩出してきた「ヤングアニマル」（白泉社）で好評連載中。\r\nコミックス累計40万部突破（既刊6巻（※2026年4月現在））の大人気作品『ペンと手錠と事実婚』（原作：椹木伸一、作画：ガス山タンク）がファン待望のアニメ化！　\r\n\r\n一言も言葉を発しない筆談女子高生ヒロイン・梔子鶫と、現場一筋のカタブツ中年刑事・切鮫鋭二。\r\n世代も立場も超えた名コンビが繰り広げる、新感覚ラブコメ×ミステリー、ここに開幕！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/a1/87/642052_ckSTv.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/a1/87/642052_ckSTv.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-03-27",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-27"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/642052/ep"
+      }
+    },
+    "718694": {
+      "upstream": {
+        "name": "魂环",
+        "original_name": "スピリットサークル",
+        "aliases": [
+          "Spirit Circle"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2026-12-27",
+        "quarter": "202610",
+        "summary": "霊が視える中学生・桶屋風太。\r\n彼の運命は、謎の転校生・石神鉱子との出会いで激変する。\r\n「あんたの魂を殺して、輪廻を断つ」\r\n鉱子から語られたのは、２人を結ぶ“前世からの因縁”だった。\r\n\r\nなぜ自分は命を狙われ、鉱子と戦わねばならないのか――。\r\nその理由を知るため風太は、遥かなる古代、\r\n果ては未来へと時空を超え、\r\n自らの“過去生”を巡る、壮絶な魂の旅へ出る。",
+        "image": "https://lain.bgm.tv/pic/cover/l/a6/a8/718694_o0TAd.jpg"
+      },
+      "rating": {
+        "score": 7.4,
+        "total": 377,
+        "rank": 1236
+      },
+      "rating_fetched_at": "2026-12-29T14:23:24.752372+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/718694-572eec64da68935a.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/718694-4fda66efe9670892.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/718694-4fda66efe9670892.webp",
+      "image_sha256": "44905f3c671ddb22264c87c894673647928abbf9a6453164bf256be8ba0dc700",
+      "metadata": {
+        "name": "魂环",
+        "original_name": "スピリットサークル",
+        "aliases": [
+          "Spirit Circle",
+          "魂环",
+          "スピリットサークル"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2026-12-27",
+        "quarter": "202610",
+        "summary": "霊が視える中学生・桶屋風太。\r\n彼の運命は、謎の転校生・石神鉱子との出会いで激変する。\r\n「あんたの魂を殺して、輪廻を断つ」\r\n鉱子から語られたのは、２人を結ぶ“前世からの因縁”だった。\r\n\r\nなぜ自分は命を狙われ、鉱子と戦わねばならないのか――。\r\nその理由を知るため風太は、遥かなる古代、\r\n果ては未来へと時空を超え、\r\n自らの“過去生”を巡る、壮絶な魂の旅へ出る。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/a6/a8/718694_o0TAd.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/a6/a8/718694_o0TAd.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2026-12-27",
+        "end": "2027-03-19",
+        "confirmed_end": null,
+        "quarters": [
+          "202610",
+          "202701"
+        ],
+        "episode_dates": [
+          "2026-12-27",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12",
+          "2027-02-19",
+          "2027-02-26",
+          "2027-03-05",
+          "2027-03-12",
+          "2027-03-19"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2026-12-27"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-01-15"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-01-22"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-01-29"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-02-05"
+          },
+          {
+            "number": 13,
+            "broadcast_date": "2027-02-12"
+          },
+          {
+            "number": 14,
+            "broadcast_date": "2027-02-19"
+          },
+          {
+            "number": 15,
+            "broadcast_date": "2027-02-26"
+          },
+          {
+            "number": 16,
+            "broadcast_date": "2027-03-05"
+          },
+          {
+            "number": 17,
+            "broadcast_date": "2027-03-12"
+          },
+          {
+            "number": 18,
+            "broadcast_date": "2027-03-19"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 18,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/718694/ep"
+      }
+    },
+    "663525": {
+      "upstream": {
+        "name": "离巢的魔王城",
+        "original_name": "すだちの魔王城",
+        "aliases": [
+          "啟程的魔王城"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-04",
+        "quarter": "202701",
+        "summary": "「勇者」打倒「魔王」、世界重获和平后十年，曾经人声鼎沸的「最初村」（Lv.1之村）道具店「酢橘屋」早已门可罗雀。店主村人仍守着亡父留下的这家店——他深信当年勇者讨伐魔王时，第一间光顾的就是这间「传说中的道具店」。为了维持生意，他每天靠在万事屋打工勉强度日。就在某天，一名拥有「魔族」特征、金色双眸的神秘少女现身在他面前，这场相遇竟将彻底改变村人平凡的人生……\r\n\r\n\r\n\r\n[简介原文]\r\n勇者が魔王を倒し、世界が平和を取り戻してから、10年の時が過ぎ―――\r\n\r\nかつて、冒険者達の多くが旅の準備を整えたサイショ村（通称“Lv.1の村”）の\r\n道具屋、『すだち屋』はカンコドリの巣と化していた。\r\n\r\n廃業の危機に瀕してもなお、亡き父の跡を継いで\r\n店を営業し続ける、店主のムラビト。\r\n\r\nすだち屋は“勇者”が魔王討伐の旅で最初に買い物に訪れた、\r\nいわば伝説の道具屋……。",
+        "image": "https://lain.bgm.tv/pic/cover/l/9f/d6/663525_8xI2E.jpg"
+      },
+      "rating": {
+        "score": 5.8,
+        "total": 5,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:25.876799+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/663525-195a1ade488e8f42.webp",
+          "width": 320,
+          "height": 449
+        },
+        {
+          "image": "assets/covers/663525-598d88c1641b9618.webp",
+          "width": 640,
+          "height": 899
+        }
+      ],
+      "image": "assets/covers/663525-598d88c1641b9618.webp",
+      "image_sha256": "201a3f91af84aef78d8bec6b8ba4475164f1f06fe49d53d3f57199dbbe21c94c",
+      "metadata": {
+        "name": "离巢的魔王城",
+        "original_name": "すだちの魔王城",
+        "aliases": [
+          "啟程的魔王城",
+          "离巢的魔王城",
+          "すだちの魔王城"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-04",
+        "quarter": "202701",
+        "summary": "「勇者」打倒「魔王」、世界重获和平后十年，曾经人声鼎沸的「最初村」（Lv.1之村）道具店「酢橘屋」早已门可罗雀。店主村人仍守着亡父留下的这家店——他深信当年勇者讨伐魔王时，第一间光顾的就是这间「传说中的道具店」。为了维持生意，他每天靠在万事屋打工勉强度日。就在某天，一名拥有「魔族」特征、金色双眸的神秘少女现身在他面前，这场相遇竟将彻底改变村人平凡的人生……\r\n\r\n\r\n\r\n[简介原文]\r\n勇者が魔王を倒し、世界が平和を取り戻してから、10年の時が過ぎ―――\r\n\r\nかつて、冒険者達の多くが旅の準備を整えたサイショ村（通称“Lv.1の村”）の\r\n道具屋、『すだち屋』はカンコドリの巣と化していた。\r\n\r\n廃業の危機に瀕してもなお、亡き父の跡を継いで\r\n店を営業し続ける、店主のムラビト。\r\n\r\nすだち屋は“勇者”が魔王討伐の旅で最初に買い物に訪れた、\r\nいわば伝説の道具屋……。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/9f/d6/663525_8xI2E.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/9f/d6/663525_8xI2E.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-04",
+        "end": "2027-03-22",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08",
+          "2027-02-15",
+          "2027-02-22",
+          "2027-03-01",
+          "2027-03-08",
+          "2027-03-15",
+          "2027-03-22"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-04"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-11"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-18"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-25"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-01"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-08"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-15"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-22"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-01"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-08"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-15"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-22"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/663525/ep"
+      }
+    },
+    "478555": {
+      "upstream": {
+        "name": "末世孤雄",
+        "original_name": "ゾンビのあふれた世界で俺だけが襲われない",
+        "aliases": [
+          "在遍地都是丧尸的世界里唯独我不被袭击"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-01",
+        "quarter": "202701",
+        "summary": "街道上突然涌现大量僵尸，人类接连遭到攻击。世界在瞬间走向崩坏。在这场极度混乱的惊悚之中，唯独有个名叫武村雄介的男人，不知为何拥有不被僵尸袭击的特殊体质。\r\n在伦理与道德荡然无存的世界里，不受任何人妨碍，绝对安全的武村，没有像个英雄般挺身而出，而是随自己的欲望行事。\r\n\r\n以新颖的设定与高潮迭起的剧情，揭露”生”与”性”本质的僵尸惊悚动作作品！\r\n\r\n\r\n\r\n[简介原文]\r\n突如として街中にゾンビがあふれ、次々と人々が襲われるなか、世界は瞬く間に崩壊へと向かう。\r\nそんな極限のパニックのなか、なぜか自分だけがゾンビに襲われない特殊な体質を持った男、武村雄介。\r\n倫理も道徳も消え失せた世界で、誰にも邪魔されない絶対的な安全を手に入れた武村は、英雄として立ち上がるのではなく、己の欲望の赴くままに行動を開始する。\r\n斬新な設定と怒涛の展開で“生” と“性”の本質を暴き出すゾンビパニックアクション！",
+        "image": "https://lain.bgm.tv/pic/cover/l/81/62/478555_Z0M0y.jpg"
+      },
+      "rating": {
+        "score": 6.9,
+        "total": 7,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.305531+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/478555-550689296f7e75c3.webp",
+          "width": 320,
+          "height": 455
+        },
+        {
+          "image": "assets/covers/478555-0b9994c7ca420a86.webp",
+          "width": 608,
+          "height": 864
+        }
+      ],
+      "image": "assets/covers/478555-0b9994c7ca420a86.webp",
+      "image_sha256": "4e96155005b661bf042978466a368cfc82a33e6cfdf5f1b1ed6afea628a26dfd",
+      "metadata": {
+        "name": "末世孤雄",
+        "original_name": "ゾンビのあふれた世界で俺だけが襲われない",
+        "aliases": [
+          "在遍地都是丧尸的世界里唯独我不被袭击",
+          "末世孤雄",
+          "ゾンビのあふれた世界で俺だけが襲われない",
+          "末日孤雄"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-01",
+        "quarter": "202701",
+        "summary": "街道上突然涌现大量僵尸，人类接连遭到攻击。世界在瞬间走向崩坏。在这场极度混乱的惊悚之中，唯独有个名叫武村雄介的男人，不知为何拥有不被僵尸袭击的特殊体质。\r\n在伦理与道德荡然无存的世界里，不受任何人妨碍，绝对安全的武村，没有像个英雄般挺身而出，而是随自己的欲望行事。\r\n\r\n以新颖的设定与高潮迭起的剧情，揭露”生”与”性”本质的僵尸惊悚动作作品！\r\n\r\n\r\n\r\n[简介原文]\r\n突如として街中にゾンビがあふれ、次々と人々が襲われるなか、世界は瞬く間に崩壊へと向かう。\r\nそんな極限のパニックのなか、なぜか自分だけがゾンビに襲われない特殊な体質を持った男、武村雄介。\r\n倫理も道徳も消え失せた世界で、誰にも邪魔されない絶対的な安全を手に入れた武村は、英雄として立ち上がるのではなく、己の欲望の赴くままに行動を開始する。\r\n斬新な設定と怒涛の展開で“生” と“性”の本質を暴き出すゾンビパニックアクション！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/81/62/478555_Z0M0y.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/81/62/478555_Z0M0y.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-01",
+        "end": "2027-03-19",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12",
+          "2027-02-19",
+          "2027-02-26",
+          "2027-03-05",
+          "2027-03-12",
+          "2027-03-19"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-01"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-15"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-22"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-01-29"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-05"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-12"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-19"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-02-26"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-05"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-12"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-19"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/478555/ep"
+      }
+    },
+    "663533": {
+      "upstream": {
+        "name": "用锅子挡子弹的同时",
+        "original_name": "鍋に弾丸を受けながら",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-05",
+        "quarter": "202701",
+        "summary": "平时绝对品尝不到的顶级美食体验就在这里！？为了追寻高达五万分的极致美味，美少女（内里其实是个大叔）将前往世界各地的秘境深处，大啖当地既可疑又充满魅惑的各式料理！纪实×混沌×硬派的美食报道动画！\r\n\r\n\r\n\r\n[简介原文]\r\n普通じゃ味わえない、極上グルメ体験がここにある──！？50000点の美味を求めて美少女（中身はおじさん）が世界各地のディープなスポットに赴き、現地の怪しくも魅惑的な料理の数々を喰らう！ノンフィクション＆カオス＆ハードグルメリポートアニメ！",
+        "image": "https://lain.bgm.tv/pic/cover/l/f2/d9/663533_mF392.jpg"
+      },
+      "rating": {
+        "score": 6.2,
+        "total": 5,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.180176+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/663533-e79102ed56193fc8.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/663533-a73903ad810f46d9.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/663533-a73903ad810f46d9.webp",
+      "image_sha256": "35a8f845fb5f4864f9c452642686c2c24870b0e83d185c05cab5c8075d903ea2",
+      "metadata": {
+        "name": "用锅子挡子弹的同时",
+        "original_name": "鍋に弾丸を受けながら",
+        "aliases": [
+          "用锅子挡子弹的同时",
+          "鍋に弾丸を受けながら"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-05",
+        "quarter": "202701",
+        "summary": "平时绝对品尝不到的顶级美食体验就在这里！？为了追寻高达五万分的极致美味，美少女（内里其实是个大叔）将前往世界各地的秘境深处，大啖当地既可疑又充满魅惑的各式料理！纪实×混沌×硬派的美食报道动画！\r\n\r\n\r\n\r\n[简介原文]\r\n普通じゃ味わえない、極上グルメ体験がここにある──！？50000点の美味を求めて美少女（中身はおじさん）が世界各地のディープなスポットに赴き、現地の怪しくも魅惑的な料理の数々を喰らう！ノンフィクション＆カオス＆ハードグルメリポートアニメ！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/f2/d9/663533_mF392.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/f2/d9/663533_mF392.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-05",
+        "end": "2027-03-23",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09",
+          "2027-02-16",
+          "2027-02-23",
+          "2027-03-02",
+          "2027-03-09",
+          "2027-03-16",
+          "2027-03-23"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-05"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-12"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-19"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-26"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-02"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-09"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-16"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-23"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-02"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-09"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-16"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-23"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/663533/ep"
+      }
+    },
+    "633697": {
+      "upstream": {
+        "name": "祝福 BLESS",
+        "original_name": "ブレス",
+        "aliases": [
+          "Bless"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "曾是模特儿的宇田川爱亚，因畏惧否定而放弃了彩妆师的梦想。某天，她与总是微微驼背、掩饰雀斑与高挑身材的同学炭崎纯，一同被选为校庆大赛的参赛者。原定由纯担任造型师、爱亚当模特儿，却在纯的提议下互换角色，改由爱亚负责化妆、纯走上伸展台。筹备期间，爱亚发掘了纯不为人知的潜在魅力，萌生了用彩妆将其引导出来的念头。重新追寻梦想的热血青春群像剧，就此揭幕！\r\n\r\n\r\n\r\n[简介原文]\r\n講談社「月刊少年シリウス」で連載中の園山ゆきのによる『ブレス』。\r\n\r\nメイクアップアーティストになる夢を諦めた宇田川アイアと、モデルへの憧れを抱きながらも踏み出せずにいた炭崎純。やりたいことを隠し、周りに合わせてきた2人は、学園祭のコンテストをきっかけに、“メイク”で夢へ歩き出す――\r\n\r\n悩み、壁にぶつかりながらも夢に挑み続ける熱いストーリーと、リアルなメイク描写が話題を呼び、累計発行部数125万部を突破している人気作品がついにTVアニメ化！\r\n\r\nアニメーション制作はA-1Picturesが担当。監督・北村翔太郎を筆頭に実力派スタッフが集結し、眩しいほどに輝く青春群像劇を色鮮やかに描き出す――！",
+        "image": "https://lain.bgm.tv/pic/cover/l/4c/f5/633697_Sxf4b.jpg"
+      },
+      "rating": {
+        "score": 6.3,
+        "total": 3,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.047604+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/633697-0980581424c51add.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/633697-915cdccb5e96717f.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/633697-915cdccb5e96717f.webp",
+      "image_sha256": "dd88fdbfe2e8da3ffb63fd24d860013d6cec615665452b28bf7880d33746f719",
+      "metadata": {
+        "name": "祝福 BLESS",
+        "original_name": "ブレス",
+        "aliases": [
+          "Bless",
+          "祝福 BLESS",
+          "ブレス"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "曾是模特儿的宇田川爱亚，因畏惧否定而放弃了彩妆师的梦想。某天，她与总是微微驼背、掩饰雀斑与高挑身材的同学炭崎纯，一同被选为校庆大赛的参赛者。原定由纯担任造型师、爱亚当模特儿，却在纯的提议下互换角色，改由爱亚负责化妆、纯走上伸展台。筹备期间，爱亚发掘了纯不为人知的潜在魅力，萌生了用彩妆将其引导出来的念头。重新追寻梦想的热血青春群像剧，就此揭幕！\r\n\r\n\r\n\r\n[简介原文]\r\n講談社「月刊少年シリウス」で連載中の園山ゆきのによる『ブレス』。\r\n\r\nメイクアップアーティストになる夢を諦めた宇田川アイアと、モデルへの憧れを抱きながらも踏み出せずにいた炭崎純。やりたいことを隠し、周りに合わせてきた2人は、学園祭のコンテストをきっかけに、“メイク”で夢へ歩き出す――\r\n\r\n悩み、壁にぶつかりながらも夢に挑み続ける熱いストーリーと、リアルなメイク描写が話題を呼び、累計発行部数125万部を突破している人気作品がついにTVアニメ化！\r\n\r\nアニメーション制作はA-1Picturesが担当。監督・北村翔太郎を筆頭に実力派スタッフが集結し、眩しいほどに輝く青春群像劇を色鮮やかに描き出す――！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/4c/f5/633697_Sxf4b.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/4c/f5/633697_Sxf4b.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-08",
+        "end": "2027-03-26",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12",
+          "2027-02-19",
+          "2027-02-26",
+          "2027-03-05",
+          "2027-03-12",
+          "2027-03-19",
+          "2027-03-26"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-15"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-22"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-29"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-05"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-12"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-19"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-26"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-05"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-12"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-19"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-26"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/633697/ep"
+      }
+    },
+    "609634": {
+      "upstream": {
+        "name": "既然要画恋爱漫画",
+        "original_name": "描くなるうえは",
+        "aliases": [
+          "Kakunaru Ue wa",
+          "Now That We Draw"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "僕の世界が、上書きされていく。\r\n\r\n2次元をこよなく愛する上原くんの夢は、漫画家。\r\n\r\nしかし、編集部へ持ち込みをしたラブコメ漫画は「恋愛にリアリティが無い」と一蹴され、撃沈…。\r\n夢を諦めようとしていたそんな時、同じクラスのギャル・宮本仁衣奈に原稿を見られてしまう。\r\nただのキラキラギャルだと思っていた仁衣奈の密かな夢もまた、漫画家だった。\r\n\r\n『超運命じゃん！　あたしと付き合ってくれない！？』\r\n\r\nそうしてはじまったのは、漫画のための「秘密の疑似恋愛」で…！？\r\n\r\n一生交わるはずのなかったふたりの出会いが、まだ見ぬ青春へと動き出す！\r\n\r\n夢×青春、どまんなかラブコメディ、\r\nはじまります！！",
+        "image": "https://lain.bgm.tv/pic/cover/l/de/a3/609634_k45S9.jpg"
+      },
+      "rating": {
+        "score": 7.5,
+        "total": 8,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.597333+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/609634-cef9294090fca423.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/609634-32bee10715cac7bf.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/609634-32bee10715cac7bf.webp",
+      "image_sha256": "8bc1b6844467873c3846e6e4f5b6c392333f404ae041d698d463efe36825095e",
+      "metadata": {
+        "name": "既然要画恋爱漫画",
+        "original_name": "描くなるうえは",
+        "aliases": [
+          "Kakunaru Ue wa",
+          "Now That We Draw",
+          "既然要画恋爱漫画",
+          "描くなるうえは"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "僕の世界が、上書きされていく。\r\n\r\n2次元をこよなく愛する上原くんの夢は、漫画家。\r\n\r\nしかし、編集部へ持ち込みをしたラブコメ漫画は「恋愛にリアリティが無い」と一蹴され、撃沈…。\r\n夢を諦めようとしていたそんな時、同じクラスのギャル・宮本仁衣奈に原稿を見られてしまう。\r\nただのキラキラギャルだと思っていた仁衣奈の密かな夢もまた、漫画家だった。\r\n\r\n『超運命じゃん！　あたしと付き合ってくれない！？』\r\n\r\nそうしてはじまったのは、漫画のための「秘密の疑似恋愛」で…！？\r\n\r\n一生交わるはずのなかったふたりの出会いが、まだ見ぬ青春へと動き出す！\r\n\r\n夢×青春、どまんなかラブコメディ、\r\nはじまります！！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/de/a3/609634_k45S9.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/de/a3/609634_k45S9.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-08",
+        "end": "2027-03-26",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12",
+          "2027-02-19",
+          "2027-02-26",
+          "2027-03-05",
+          "2027-03-12",
+          "2027-03-19",
+          "2027-03-26"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-15"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-22"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-29"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-05"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-12"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-19"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-26"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-05"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-12"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-19"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-26"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/609634/ep"
+      }
+    },
+    "705345": {
+      "upstream": {
+        "name": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
+        "original_name": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第2クール",
+        "aliases": [
+          "Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den Part 2",
+          "Though I Am an Inept Villainess Part 2"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-10",
+        "quarter": "202701",
+        "summary": "玲琳と慧月の活躍により、後宮での呪いの騒動は収束。入れ替わりを通じて、玲琳と慧月は互いの人柄を知り、二人の間には友情が芽生え始めていた。\r\n季節は移り変わり、初秋。皇太子と雛女が豊作を願う儀式〈豊穣祭〉の開催地が、朱家の治める南領に決まった。後見の妃が不在の中、慧月は豊穣祭の主催として重圧を感じながらも懸命に準備を進めていく。一方、玲琳はそんな慧月を全力で支えながら、はじめての外遊に心を躍らせていた。\r\nしかし到着して早々に、予期せぬ事件が発生し儀式は中断。取り乱した慧月の術が暴走し、玲琳と慧月は再び入れ替わってしまう。さらに、混乱のさなか、入れ替わり後の玲琳が謎の人物に攫われてしまい――⁉\r\n過保護な玲琳の二人の兄・黄（こう）景行（けいこう）と黄（こう）景彰（けいしょう）も巻き込んで、事態は思わぬ方向へと進んでいく。慧月を陥れようと忍び寄る、新たな黒幕の正体とは……。\r\n正反対の少女が繰り広げる痛快“入れ替わり”逆転劇、第二幕「はじめての外遊」編、開幕！",
+        "image": "https://lain.bgm.tv/pic/cover/l/79/ee/705345_9cxoW.jpg"
+      },
+      "rating": {
+        "score": 7.6,
+        "total": 12,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.945084+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/705345-a38774b038bb1766.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/705345-bb8074cc39fdd6e7.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/705345-bb8074cc39fdd6e7.webp",
+      "image_sha256": "8c541994d965b6102a8f4ea04bcae7598e6a727595e00e8de54e5e977f761b7e",
+      "metadata": {
+        "name": "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
+        "original_name": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第2クール",
+        "aliases": [
+          "Futsutsuka na Akujo de wa Gozaimasu ga: Suuguu Chouso Torikae Den Part 2",
+          "Though I Am an Inept Villainess Part 2",
+          "恶女不才，请多关照 ～雏宫蝶鼠换身传～ 第2部分",
+          "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～ 第2クール"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-10",
+        "quarter": "202701",
+        "summary": "玲琳と慧月の活躍により、後宮での呪いの騒動は収束。入れ替わりを通じて、玲琳と慧月は互いの人柄を知り、二人の間には友情が芽生え始めていた。\r\n季節は移り変わり、初秋。皇太子と雛女が豊作を願う儀式〈豊穣祭〉の開催地が、朱家の治める南領に決まった。後見の妃が不在の中、慧月は豊穣祭の主催として重圧を感じながらも懸命に準備を進めていく。一方、玲琳はそんな慧月を全力で支えながら、はじめての外遊に心を躍らせていた。\r\nしかし到着して早々に、予期せぬ事件が発生し儀式は中断。取り乱した慧月の術が暴走し、玲琳と慧月は再び入れ替わってしまう。さらに、混乱のさなか、入れ替わり後の玲琳が謎の人物に攫われてしまい――⁉\r\n過保護な玲琳の二人の兄・黄（こう）景行（けいこう）と黄（こう）景彰（けいしょう）も巻き込んで、事態は思わぬ方向へと進んでいく。慧月を陥れようと忍び寄る、新たな黒幕の正体とは……。\r\n正反対の少女が繰り広げる痛快“入れ替わり”逆転劇、第二幕「はじめての外遊」編、開幕！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/79/ee/705345_9cxoW.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/79/ee/705345_9cxoW.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-10",
+        "end": "2027-03-28",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-10",
+          "2027-01-17",
+          "2027-01-24",
+          "2027-01-31",
+          "2027-02-07",
+          "2027-02-14",
+          "2027-02-21",
+          "2027-02-28",
+          "2027-03-07",
+          "2027-03-14",
+          "2027-03-21",
+          "2027-03-28"
+        ],
+        "episodes": [
+          {
+            "number": 12,
+            "broadcast_date": "2027-01-10"
+          },
+          {
+            "number": 13,
+            "broadcast_date": "2027-01-17"
+          },
+          {
+            "number": 14,
+            "broadcast_date": "2027-01-24"
+          },
+          {
+            "number": 15,
+            "broadcast_date": "2027-01-31"
+          },
+          {
+            "number": 16,
+            "broadcast_date": "2027-02-07"
+          },
+          {
+            "number": 17,
+            "broadcast_date": "2027-02-14"
+          },
+          {
+            "number": 18,
+            "broadcast_date": "2027-02-21"
+          },
+          {
+            "number": 19,
+            "broadcast_date": "2027-02-28"
+          },
+          {
+            "number": 20,
+            "broadcast_date": "2027-03-07"
+          },
+          {
+            "number": 21,
+            "broadcast_date": "2027-03-14"
+          },
+          {
+            "number": 22,
+            "broadcast_date": "2027-03-21"
+          },
+          {
+            "number": 23,
+            "broadcast_date": "2027-03-28"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/705345/ep"
+      }
+    },
+    "572435": {
+      "upstream": {
+        "name": "平屋小品",
+        "original_name": "ひらやすみ",
+        "aliases": [
+          "平屋慢生活",
+          "Hirayasumi"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "生田ヒロト、29歳、フリーター。\r\n定職なし、恋人なし、普通ならあるはずの？将来の不安も一切ない、お気楽な自由人。\r\nそんな彼は、人柄のよさだけで、仲良くなった近所のおばあちゃん・和田はなえさんから、タダで一戸建ての平屋を譲り受けることに。\r\n阿佐ヶ谷・高円寺など東京都杉並区を舞台に、変わりゆく季節と変わらない日々を、今日も優しく照らし出す、もらった平屋モラトリアム\r\nあなたも「ひらやすみ」してみませんか？",
+        "image": "https://lain.bgm.tv/pic/cover/l/78/26/572435_yzWGP.jpg"
+      },
+      "rating": {
+        "score": 7,
+        "total": 7,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:26.980592+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/572435-1df2fe3cdca2b48c.webp",
+          "width": 320,
+          "height": 458
+        },
+        {
+          "image": "assets/covers/572435-ff146f93128ab802.webp",
+          "width": 640,
+          "height": 916
+        }
+      ],
+      "image": "assets/covers/572435-ff146f93128ab802.webp",
+      "image_sha256": "7f018ba685c2a782459a4dc3d8e82c0a1e9dd0e83091461507d50fa739adf1b8",
+      "metadata": {
+        "name": "平屋小品",
+        "original_name": "ひらやすみ",
+        "aliases": [
+          "平屋慢生活",
+          "Hirayasumi",
+          "平屋小品",
+          "ひらやすみ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "生田ヒロト、29歳、フリーター。\r\n定職なし、恋人なし、普通ならあるはずの？将来の不安も一切ない、お気楽な自由人。\r\nそんな彼は、人柄のよさだけで、仲良くなった近所のおばあちゃん・和田はなえさんから、タダで一戸建ての平屋を譲り受けることに。\r\n阿佐ヶ谷・高円寺など東京都杉並区を舞台に、変わりゆく季節と変わらない日々を、今日も優しく照らし出す、もらった平屋モラトリアム\r\nあなたも「ひらやすみ」してみませんか？"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/78/26/572435_yzWGP.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/78/26/572435_yzWGP.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-03-27",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-27"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/572435/ep"
+      }
+    },
+    "541410": {
+      "upstream": {
+        "name": "巨人大小姐",
+        "original_name": "ジャイアントお嬢様",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-11",
+        "quarter": "202701",
+        "summary": "世界中の自動販売機とドリンクたち、その全てを支配する富士動財閥のご令嬢・富士動機子（ふじどうおりこ）はこう言った。「あの街がほしいでしゅわ‼」――と。\r\n４歳の誕生日プレゼントにもらった自分の街と住民を心から愛する機子は、執事兼研究者のDr.セバスチャンとともに街の成長に励んでいた。そして１０年と少しの時が経ち、大きくなった機子と街……に巨大な侵略者がやってきた⁉\r\nセバスに渡されたドリンクを口にする機子。しかしそれは、新開発の巨大化ドリンクだった！「おーっほっほっほ‼この機子みずから侵略者に手を下し、街を守って差し上げますわ‼」お得意の調子こきで、街ごと巻き込んだ巨大化バトルが始まる！",
+        "image": "https://lain.bgm.tv/pic/cover/l/64/f6/541410_Lua9a.jpg"
+      },
+      "rating": {
+        "score": 5.7,
+        "total": 3,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:27.469316+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/541410-8bd20092b94016d0.webp",
+          "width": 320,
+          "height": 459
+        },
+        {
+          "image": "assets/covers/541410-dd4d089b0f23f1a5.webp",
+          "width": 640,
+          "height": 918
+        }
+      ],
+      "image": "assets/covers/541410-dd4d089b0f23f1a5.webp",
+      "image_sha256": "a04df8dfe449132cd603336f9b2fe7d8f6866f2f64067cfb4a04d51b21f7cd8d",
+      "metadata": {
+        "name": "巨人大小姐",
+        "original_name": "ジャイアントお嬢様",
+        "aliases": [
+          "巨人大小姐",
+          "ジャイアントお嬢様"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-11",
+        "quarter": "202701",
+        "summary": "世界中の自動販売機とドリンクたち、その全てを支配する富士動財閥のご令嬢・富士動機子（ふじどうおりこ）はこう言った。「あの街がほしいでしゅわ‼」――と。\r\n４歳の誕生日プレゼントにもらった自分の街と住民を心から愛する機子は、執事兼研究者のDr.セバスチャンとともに街の成長に励んでいた。そして１０年と少しの時が経ち、大きくなった機子と街……に巨大な侵略者がやってきた⁉\r\nセバスに渡されたドリンクを口にする機子。しかしそれは、新開発の巨大化ドリンクだった！「おーっほっほっほ‼この機子みずから侵略者に手を下し、街を守って差し上げますわ‼」お得意の調子こきで、街ごと巻き込んだ巨大化バトルが始まる！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/64/f6/541410_Lua9a.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/64/f6/541410_Lua9a.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-11",
+        "end": "2027-03-29",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08",
+          "2027-02-15",
+          "2027-02-22",
+          "2027-03-01",
+          "2027-03-08",
+          "2027-03-15",
+          "2027-03-22",
+          "2027-03-29"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-11"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-18"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-25"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-02-01"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-08"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-15"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-22"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-03-01"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-08"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-15"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-22"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-29"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/541410/ep"
+      }
+    },
+    "694505": {
+      "upstream": {
+        "name": "小红帽，在旅途中遇见尸体",
+        "original_name": "赤ずきん、旅の途中で死体と出会う。",
+        "aliases": [
+          "小红帽、在旅途中偶遇尸体。",
+          "小红帽在旅行中遇见了……"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-11",
+        "quarter": "202701",
+        "summary": "在城镇的尽头，住着一位名叫「小红帽」的女孩，而她为了某个目的踏上旅程，但不可思议的是，她在旅途中接连被卷入各种事件。小红帽运用她与生俱来的好奇心与聪明才智，逐一解开这些谜团。\r\n「你的犯罪计划，为什么这么草率？」\r\n这是人人皆知的童话世界。\r\n\r\n\r\n\r\n[简介原文]\r\n街のはずれに“赤ずきん”という女の子が住んでいました。\r\nそんな彼女はある目的のために旅をすることになってしまいました。\r\nしかし、不思議なことに旅の途中で何度も事件に巻き込まれてしまうのです。\r\n赤ずきんは持ち前の好奇心と賢い頭脳を使って、事件を解決するのでした。\r\n\r\n「あなたの犯罪計画は、どうしてそんなに杜撰なの？」\r\n\r\nこれは誰もが知っている童話の世界――。",
+        "image": "https://lain.bgm.tv/pic/cover/l/0a/f5/694505_vEeF7.jpg"
+      },
+      "rating": {
+        "score": 6,
+        "total": 4,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:27.487514+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/694505-b9039349151b10cb.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/694505-d7f7ede45bca4772.webp",
+          "width": 640,
+          "height": 906
+        }
+      ],
+      "image": "assets/covers/694505-d7f7ede45bca4772.webp",
+      "image_sha256": "8c66ab31f037f772cab00eb6f83d31d4831ba753a8632939d14283fc44d79818",
+      "metadata": {
+        "name": "小红帽，在旅途中遇见尸体",
+        "original_name": "赤ずきん、旅の途中で死体と出会う。",
+        "aliases": [
+          "小红帽、在旅途中偶遇尸体。",
+          "小红帽在旅行中遇见了……",
+          "小红帽，在旅途中遇见尸体",
+          "赤ずきん、旅の途中で死体と出会う。"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-11",
+        "quarter": "202701",
+        "summary": "在城镇的尽头，住着一位名叫「小红帽」的女孩，而她为了某个目的踏上旅程，但不可思议的是，她在旅途中接连被卷入各种事件。小红帽运用她与生俱来的好奇心与聪明才智，逐一解开这些谜团。\r\n「你的犯罪计划，为什么这么草率？」\r\n这是人人皆知的童话世界。\r\n\r\n\r\n\r\n[简介原文]\r\n街のはずれに“赤ずきん”という女の子が住んでいました。\r\nそんな彼女はある目的のために旅をすることになってしまいました。\r\nしかし、不思議なことに旅の途中で何度も事件に巻き込まれてしまうのです。\r\n赤ずきんは持ち前の好奇心と賢い頭脳を使って、事件を解決するのでした。\r\n\r\n「あなたの犯罪計画は、どうしてそんなに杜撰なの？」\r\n\r\nこれは誰もが知っている童話の世界――。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/0a/f5/694505_vEeF7.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/0a/f5/694505_vEeF7.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-11",
+        "end": "2027-03-29",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08",
+          "2027-02-15",
+          "2027-02-22",
+          "2027-03-01",
+          "2027-03-08",
+          "2027-03-15",
+          "2027-03-22",
+          "2027-03-29"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-11"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-18"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-25"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-02-01"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-08"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-15"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-22"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-03-01"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-08"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-15"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-22"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-29"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/694505/ep"
+      }
+    },
+    "619074": {
+      "upstream": {
+        "name": "历史之眼",
+        "original_name": "ヒストリエ",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "公元前四世纪，兼具学识与涵养的青年尤米尼斯，遇见了大哲学家亚里士多德，两人一同前往他的故乡——城邦卡地亚。身为名门次子的尤米尼斯自幼才华洋溢，通晓希腊典籍且观察力敏锐，令人刮目相看。然而，卡地亚发生的一起事件，迫使他直面自己的命运。航海、漂泊与新的邂逅……日后将成为亚历山大大帝书记官的尤米尼斯，他漫长的「旅程」就此展开。\r\n\r\n\r\n\r\n[简介原文]\r\n紀元前4世紀。\r\n豊かな知識と教養を備えた青年・エウメネスは、\r\n偉大な哲学者・アリストテレスと出会い、ともに都市国家カルディアを目指していた。\r\nそこはエウメネスの故郷であり、“始まり”の場所――。\r\n\r\n名家の次男として育てられたエウメネスは、幼少期より類い希なる才能を開花させる。\r\nギリシアの書物に通じるだけでなく、鋭い観察眼と判断力を備え、\r\n幼いながらに周囲の大人たちから一目置かれるほどであった。\r\n\r\nしかし、カルディアで起こったある事件をきっかけに、\r\nエウメネスは自らの運命と向き合うことになる。\r\n\r\n航海、放浪、そして新たな出会い……。\r\nのちに、アレキサンダー大王の書記官となる\r\nエウメネスの長き“旅(オデッセイ)”がここから始まる。",
+        "image": "https://lain.bgm.tv/pic/cover/l/e8/ac/619074_Hdp3l.jpg"
+      },
+      "rating": {
+        "score": 6.5,
+        "total": 4,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:27.764320+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/619074-1c310cefee8b7c17.webp",
+          "width": 320,
+          "height": 460
+        },
+        {
+          "image": "assets/covers/619074-6fb24074a765dafd.webp",
+          "width": 640,
+          "height": 921
+        }
+      ],
+      "image": "assets/covers/619074-6fb24074a765dafd.webp",
+      "image_sha256": "0aae81f1f0be0dc26f4ff6a279bbf633580d1ab2573cb46cbb5f737cff15dba7",
+      "metadata": {
+        "name": "历史之眼",
+        "original_name": "ヒストリエ",
+        "aliases": [
+          "历史之眼",
+          "ヒストリエ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-08",
+        "quarter": "202701",
+        "summary": "公元前四世纪，兼具学识与涵养的青年尤米尼斯，遇见了大哲学家亚里士多德，两人一同前往他的故乡——城邦卡地亚。身为名门次子的尤米尼斯自幼才华洋溢，通晓希腊典籍且观察力敏锐，令人刮目相看。然而，卡地亚发生的一起事件，迫使他直面自己的命运。航海、漂泊与新的邂逅……日后将成为亚历山大大帝书记官的尤米尼斯，他漫长的「旅程」就此展开。\r\n\r\n\r\n\r\n[简介原文]\r\n紀元前4世紀。\r\n豊かな知識と教養を備えた青年・エウメネスは、\r\n偉大な哲学者・アリストテレスと出会い、ともに都市国家カルディアを目指していた。\r\nそこはエウメネスの故郷であり、“始まり”の場所――。\r\n\r\n名家の次男として育てられたエウメネスは、幼少期より類い希なる才能を開花させる。\r\nギリシアの書物に通じるだけでなく、鋭い観察眼と判断力を備え、\r\n幼いながらに周囲の大人たちから一目置かれるほどであった。\r\n\r\nしかし、カルディアで起こったある事件をきっかけに、\r\nエウメネスは自らの運命と向き合うことになる。\r\n\r\n航海、放浪、そして新たな出会い……。\r\nのちに、アレキサンダー大王の書記官となる\r\nエウメネスの長き“旅(オデッセイ)”がここから始まる。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/e8/ac/619074_Hdp3l.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/e8/ac/619074_Hdp3l.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-08",
+        "end": "2027-03-19",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12",
+          "2027-02-19",
+          "2027-02-26",
+          "2027-03-05",
+          "2027-03-12",
+          "2027-03-19"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-08"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-15"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-22"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-01-29"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-05"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-12"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-19"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-02-26"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-05"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-12"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-19"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/619074/ep"
+      }
+    },
+    "668211": {
+      "upstream": {
+        "name": "伤口与绷带",
+        "original_name": "傷口と包帯",
+        "aliases": [
+          "伤口和绷带",
+          "Kizuguchi to Houtai",
+          "Wound & Bandage"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "盘踞关东的黑道「鹫巢组」直属「黑鸟会」少主切谷，奉命照顾组长女儿理世。原本以为她只是个乖巧小鬼，没想到理世竟有看到强者变虚弱就会兴奋的特殊性癖——「恋弱癖」！向读者抛出「你的性癖是什么？」的灵魂提问，大小姐与少主的禁忌恋爱喜剧正式揭幕！\r\n\r\n\r\n\r\n[简介原文]\r\n関東一円を占めるヤクザ「鷲巣組」、その直系の「黒鳥会」若頭の切谷は組長の娘・理世の世話係を言い渡される。\r\n\r\n「大人しそうなガキだ。なんてことはねぇ」そう思っていた切谷。\r\nしかし、理世にはある特殊な性癖があって…\r\n\r\nそれは、「強い人が弱る姿に興奮する」という性癖「ヨワラー」（理世が命名）だった…！\r\n\r\n見る人全員の心へ己の“癖ヘキ”を問う、\r\nお嬢×若頭の禁断・特殊性癖ラブコメ開幕!!",
+        "image": "https://lain.bgm.tv/pic/cover/l/5e/4c/668211_D5oww.jpg"
+      },
+      "rating": {
+        "score": 6.3,
+        "total": 3,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:28.262990+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/668211-d39164a1be0a39b2.webp",
+          "width": 320,
+          "height": 433
+        },
+        {
+          "image": "assets/covers/668211-aa92fbab88887989.webp",
+          "width": 640,
+          "height": 865
+        }
+      ],
+      "image": "assets/covers/668211-aa92fbab88887989.webp",
+      "image_sha256": "e488e2e2bf7c57586abbff67e2cab456f39dba5abb931cf0ad19904cb3abb9d0",
+      "metadata": {
+        "name": "伤口与绷带",
+        "original_name": "傷口と包帯",
+        "aliases": [
+          "伤口和绷带",
+          "Kizuguchi to Houtai",
+          "Wound & Bandage",
+          "伤口与绷带",
+          "傷口と包帯"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "盘踞关东的黑道「鹫巢组」直属「黑鸟会」少主切谷，奉命照顾组长女儿理世。原本以为她只是个乖巧小鬼，没想到理世竟有看到强者变虚弱就会兴奋的特殊性癖——「恋弱癖」！向读者抛出「你的性癖是什么？」的灵魂提问，大小姐与少主的禁忌恋爱喜剧正式揭幕！\r\n\r\n\r\n\r\n[简介原文]\r\n関東一円を占めるヤクザ「鷲巣組」、その直系の「黒鳥会」若頭の切谷は組長の娘・理世の世話係を言い渡される。\r\n\r\n「大人しそうなガキだ。なんてことはねぇ」そう思っていた切谷。\r\nしかし、理世にはある特殊な性癖があって…\r\n\r\nそれは、「強い人が弱る姿に興奮する」という性癖「ヨワラー」（理世が命名）だった…！\r\n\r\n見る人全員の心へ己の“癖ヘキ”を問う、\r\nお嬢×若頭の禁断・特殊性癖ラブコメ開幕!!"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/5e/4c/668211_D5oww.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/5e/4c/668211_D5oww.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-03-27",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-27"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/668211/ep"
+      }
+    },
+    "617493": {
+      "upstream": {
+        "name": "你是地雷吗？地原同学",
+        "original_name": "地雷なんですか？地原さん",
+        "aliases": [
+          "Jirai Nan Desu ka? Chihara-san",
+          "Jirai Nandesuka? Chihara-san",
+          "That Girl Is Cute... But Dangerous?"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "春――新学期の日。\r\nクラス替えを経て、新学期の初日。\r\n隣の席は、噂の地雷系の人でした。\r\n\r\n人形のような肌に、赤らんだ目元。\r\n妙に赤い唇。\r\n常に憂いを含んだような表情。\r\n容姿の面で、いわゆる『地雷』っぽいを\r\n醸しまくっている女子生徒――地原舞。\r\n高校2年に進級した地味系男子・黒木は、\r\n危険人物と噂される地原と隣の席になる。\r\nしかし、側で見る地原は、\r\n噂とはちょっと違う女の子のようで……。\r\n\r\n予測不能な地原の言動に、\r\n翻弄されっぱなしの黒木。\r\nそして、地原の意外な一面を\r\n目の当たりにすることで、\r\n彼女のイメージが徐々に変化していく。\r\n\r\n地雷系に見えて、\r\n意外と天然でポンコツ……？\r\n猫好き……？\r\n餃子ファンのカリスマ……！？\r\n\r\n“可愛い地雷系？”と隣り合わせの\r\nドキドキスクールコメディ、\r\nスタート！",
+        "image": "https://lain.bgm.tv/pic/cover/l/c4/f4/617493_SA29V.jpg"
+      },
+      "rating": {
+        "score": 6.2,
+        "total": 5,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:27.877410+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/617493-c29548a3788e3e4f.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/617493-2e6ade251141cdd8.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/617493-2e6ade251141cdd8.webp",
+      "image_sha256": "a7928c503ef46449dff6a286d2f78ee7079c9dc79e169a59be04e2e0dad1fa06",
+      "metadata": {
+        "name": "你是地雷吗？地原同学",
+        "original_name": "地雷なんですか？地原さん",
+        "aliases": [
+          "Jirai Nan Desu ka? Chihara-san",
+          "Jirai Nandesuka? Chihara-san",
+          "That Girl Is Cute... But Dangerous?",
+          "你是地雷吗？地原同学",
+          "地雷なんですか？地原さん"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "春――新学期の日。\r\nクラス替えを経て、新学期の初日。\r\n隣の席は、噂の地雷系の人でした。\r\n\r\n人形のような肌に、赤らんだ目元。\r\n妙に赤い唇。\r\n常に憂いを含んだような表情。\r\n容姿の面で、いわゆる『地雷』っぽいを\r\n醸しまくっている女子生徒――地原舞。\r\n高校2年に進級した地味系男子・黒木は、\r\n危険人物と噂される地原と隣の席になる。\r\nしかし、側で見る地原は、\r\n噂とはちょっと違う女の子のようで……。\r\n\r\n予測不能な地原の言動に、\r\n翻弄されっぱなしの黒木。\r\nそして、地原の意外な一面を\r\n目の当たりにすることで、\r\n彼女のイメージが徐々に変化していく。\r\n\r\n地雷系に見えて、\r\n意外と天然でポンコツ……？\r\n猫好き……？\r\n餃子ファンのカリスマ……！？\r\n\r\n“可愛い地雷系？”と隣り合わせの\r\nドキドキスクールコメディ、\r\nスタート！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/c4/f4/617493_SA29V.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/c4/f4/617493_SA29V.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-07",
+        "end": "2027-03-25",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11",
+          "2027-02-18",
+          "2027-02-25",
+          "2027-03-04",
+          "2027-03-11",
+          "2027-03-18",
+          "2027-03-25"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-07"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-14"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-21"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-28"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-11"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-18"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-25"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-04"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-11"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-18"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-25"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/617493/ep"
+      }
+    },
+    "618527": {
+      "upstream": {
+        "name": "一拳超人 第三季 第2部分",
+        "original_name": "ワンパンマン 第3期 第2クール",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": "",
+        "image": "https://lain.bgm.tv/pic/cover/l/a3/8b/618527_zZ6hN.jpg"
+      },
+      "rating": {
+        "score": 5.8,
+        "total": 11,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:28.313176+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/618527-9ed79b792ccd69f0.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/618527-65399f97aa6009d3.webp",
+          "width": 640,
+          "height": 904
+        }
+      ],
+      "image": "assets/covers/618527-65399f97aa6009d3.webp",
+      "image_sha256": "9736b29de8ec5d676b793eb81937d65ad3e804f1d6f5fd0511ec6ddc358f600b",
+      "metadata": {
+        "name": "一拳超人 第三季 第2部分",
+        "original_name": "ワンパンマン 第3期 第2クール",
+        "aliases": [
+          "一拳超人 第三季 第2部分",
+          "ワンパンマン 第3期 第2クール"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-09",
+        "quarter": "202701",
+        "summary": ""
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/a3/8b/618527_zZ6hN.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/a3/8b/618527_zZ6hN.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-09",
+        "end": "2027-04-03",
+        "confirmed_end": null,
+        "quarters": [
+          "202701",
+          "202704"
+        ],
+        "episode_dates": [
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06",
+          "2027-02-13",
+          "2027-02-20",
+          "2027-02-27",
+          "2027-03-06",
+          "2027-03-13",
+          "2027-03-20",
+          "2027-03-27",
+          "2027-04-03"
+        ],
+        "episodes": [
+          {
+            "number": 37,
+            "broadcast_date": "2027-01-09"
+          },
+          {
+            "number": 38,
+            "broadcast_date": "2027-01-16"
+          },
+          {
+            "number": 39,
+            "broadcast_date": "2027-01-23"
+          },
+          {
+            "number": 40,
+            "broadcast_date": "2027-01-30"
+          },
+          {
+            "number": 41,
+            "broadcast_date": "2027-02-06"
+          },
+          {
+            "number": 42,
+            "broadcast_date": "2027-02-13"
+          },
+          {
+            "number": 43,
+            "broadcast_date": "2027-02-20"
+          },
+          {
+            "number": 44,
+            "broadcast_date": "2027-02-27"
+          },
+          {
+            "number": 45,
+            "broadcast_date": "2027-03-06"
+          },
+          {
+            "number": 46,
+            "broadcast_date": "2027-03-13"
+          },
+          {
+            "number": 47,
+            "broadcast_date": "2027-03-20"
+          },
+          {
+            "number": 48,
+            "broadcast_date": "2027-03-27"
+          },
+          {
+            "number": 49,
+            "broadcast_date": "2027-04-03"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 13,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/618527/ep"
+      }
+    },
+    "708167": {
+      "upstream": {
+        "name": "メラ×デス 死神と僕の異常な恋",
+        "original_name": "メラ×デス 死神と僕の異常な恋",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-05",
+        "quarter": "202701",
+        "summary": "6年前、大規模な爆発が起きるも死者ゼロという「奇跡」が起きた街、逢摩(おうま)。\r\n\r\n空に謎の球体「グラス・サン」が浮かぶこの街で、\r\nどこか周囲に馴染めず退屈な日々を送る少年、\r\n燎メラ(かがりめら)は、16歳の誕生日に、謎の少女サーティーンと出会う。\r\n\r\n彼女との出会いにより、モノクロだったメラの日常は鮮やかに色づき始めるが、それと同時に、街では異変が起き始めていた───。",
+        "image": "https://lain.bgm.tv/pic/cover/l/2d/d7/708167_bjrtL.jpg"
+      },
+      "rating": {
+        "score": 7,
+        "total": 2,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:28.811554+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/708167-aa7073cca3efc60e.webp",
+          "width": 320,
+          "height": 453
+        },
+        {
+          "image": "assets/covers/708167-98346215219437c6.webp",
+          "width": 640,
+          "height": 907
+        }
+      ],
+      "image": "assets/covers/708167-98346215219437c6.webp",
+      "image_sha256": "a2ba4294d0dbf5907614f4a6e9fa83efb18e970b3f4f13df4db2f0cd226f9a39",
+      "metadata": {
+        "name": "メラ×デス 死神と僕の異常な恋",
+        "original_name": "メラ×デス 死神と僕の異常な恋",
+        "aliases": [
+          "メラ×デス 死神と僕の異常な恋"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-05",
+        "quarter": "202701",
+        "summary": "6年前、大規模な爆発が起きるも死者ゼロという「奇跡」が起きた街、逢摩(おうま)。\r\n\r\n空に謎の球体「グラス・サン」が浮かぶこの街で、\r\nどこか周囲に馴染めず退屈な日々を送る少年、\r\n燎メラ(かがりめら)は、16歳の誕生日に、謎の少女サーティーンと出会う。\r\n\r\n彼女との出会いにより、モノクロだったメラの日常は鮮やかに色づき始めるが、それと同時に、街では異変が起き始めていた───。"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/2d/d7/708167_bjrtL.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/2d/d7/708167_bjrtL.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-05",
+        "end": "2027-03-09",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09",
+          "2027-02-16",
+          "2027-02-23",
+          "2027-03-02",
+          "2027-03-09"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-05"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-12"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-19"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-26"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-02"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-09"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-16"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-23"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-02"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-09"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 10,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/708167/ep"
+      }
+    },
+    "598013": {
+      "upstream": {
+        "name": "一式小姐想要知晓恋爱。",
+        "original_name": "一式さんは恋を知りたい。",
+        "aliases": [],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "飛び級で大学を首席卒業し、齢17にして 「現代犯罪対応特化捜査本部」の警部となった一式リンナ。\r\n\r\n頭脳明晰、冷静沈着。“鋼鉄”と呼ばれる彼女は、 ロマンチックな世界とは無縁……のはずだった。\r\n\r\nところが、捜査協力者の“へっぽこ探偵”六反田メイシと一緒にいると、 ドキドキ、あたふた……原因不明の動悸が加速していく！ それでも“鋼鉄”でありたいリンナにメイシが提案してきたのは――\r\n\r\n「僕と、お付き合いしてみませんかっ」\r\n\r\n動悸の原因を解明するべく、秘密の擬似カップルとしてお付き合いをすることに……！？ 恋の初心者同士の二人が、“初恋”という名の難事件に挑む！ 恋を知っていく激甘ラブコメディー、開幕！",
+        "image": "https://lain.bgm.tv/pic/cover/l/a3/f9/598013_5Yq45.jpg"
+      },
+      "rating": {
+        "score": 6,
+        "total": 4,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:28.533456+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/598013-3927bf691842d131.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/598013-b055fe7e2fae5a6e.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/598013-b055fe7e2fae5a6e.webp",
+      "image_sha256": "4d44392c26f259ea5fd2ea2a8f5015bc8d7fcf1ba16af05561bb508c70d13ed5",
+      "metadata": {
+        "name": "一式小姐想要知晓恋爱。",
+        "original_name": "一式さんは恋を知りたい。",
+        "aliases": [
+          "一式小姐想要知晓恋爱。",
+          "一式さんは恋を知りたい。"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-07",
+        "quarter": "202701",
+        "summary": "飛び級で大学を首席卒業し、齢17にして 「現代犯罪対応特化捜査本部」の警部となった一式リンナ。\r\n\r\n頭脳明晰、冷静沈着。“鋼鉄”と呼ばれる彼女は、 ロマンチックな世界とは無縁……のはずだった。\r\n\r\nところが、捜査協力者の“へっぽこ探偵”六反田メイシと一緒にいると、 ドキドキ、あたふた……原因不明の動悸が加速していく！ それでも“鋼鉄”でありたいリンナにメイシが提案してきたのは――\r\n\r\n「僕と、お付き合いしてみませんかっ」\r\n\r\n動悸の原因を解明するべく、秘密の擬似カップルとしてお付き合いをすることに……！？ 恋の初心者同士の二人が、“初恋”という名の難事件に挑む！ 恋を知っていく激甘ラブコメディー、開幕！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/a3/f9/598013_5Yq45.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/a3/f9/598013_5Yq45.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-07",
+        "end": "2027-03-25",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11",
+          "2027-02-18",
+          "2027-02-25",
+          "2027-03-04",
+          "2027-03-11",
+          "2027-03-18",
+          "2027-03-25"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-07"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-14"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-21"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-28"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-04"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-11"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-18"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-25"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-04"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-11"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-18"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-25"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/598013/ep"
+      }
+    },
+    "700399": {
+      "upstream": {
+        "name": "SSS级重生猎人",
+        "original_name": "死して生きるSSS級ハンター",
+        "aliases": [
+          "SSS급 죽어야 사는 헌터",
+          "SSS-Class Revival Hunter",
+          "SSS級死而復生的獵人"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-06",
+        "quarter": "202701",
+        "summary": "突如其来出现了一座神秘之「塔」，凶暴魔物横行，赌上性命的猎人游戏就此展开。F级吊车尾猎人金孔子，每天嫉妒着排行第一的「炎帝」，过着毫不起眼的日子。某天，他获得了以「自身死亡」发动的S+级复制技能，昔日最强猎人「剑帝」更成了他的背后灵搭档！立志从最底层登顶的孔子，与攀登至最高层前夕沦为背后灵的「剑帝」，这对异色搭档挑战「塔」的冒险正式展开！\r\n\r\n\r\n\r\n[简介原文]\r\nこの世に突如として現れた謎の\"塔\"。\r\nそこでは凶暴なモンスターがあふれ、命懸けのハンターゲームが繰り広げられていた。\r\n\r\nFランクのおちこぼれハンター・金 孔子（キム コンジャ）は、ハンターランキング1位に君臨する-炎帝-を妬みながら、冴えない日々を送っていた。\r\n\r\nある日、「自身の死」をトリガーに発動するランク：S＋のコピースキルを手に入れ、かつて最強ハンターとして名を馳せた-剣帝-が背後霊の相棒に！\r\n\r\n最底辺から最強のハンターを目指す孔子と\"塔\"の最上階直前まで上り詰めるも背後霊になってしまった-剣帝-による異色タッグの\"塔\"への挑戦が、いま始まる！",
+        "image": "https://lain.bgm.tv/pic/cover/l/84/bf/700399_018hu.jpg"
+      },
+      "rating": {
+        "score": 0,
+        "total": 0,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:28.831978+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/700399-4d9e4d61378f9e43.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/700399-75bdadea8c66e70a.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/700399-75bdadea8c66e70a.webp",
+      "image_sha256": "9e56ebd75e7e1e08f673b298736b719b619d5d1064666a914d0c718815f9c2e9",
+      "metadata": {
+        "name": "SSS级重生猎人",
+        "original_name": "死して生きるSSS級ハンター",
+        "aliases": [
+          "SSS급 죽어야 사는 헌터",
+          "SSS-Class Revival Hunter",
+          "SSS級死而復生的獵人",
+          "SSS级重生猎人",
+          "死して生きるSSS級ハンター"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-06",
+        "quarter": "202701",
+        "summary": "突如其来出现了一座神秘之「塔」，凶暴魔物横行，赌上性命的猎人游戏就此展开。F级吊车尾猎人金孔子，每天嫉妒着排行第一的「炎帝」，过着毫不起眼的日子。某天，他获得了以「自身死亡」发动的S+级复制技能，昔日最强猎人「剑帝」更成了他的背后灵搭档！立志从最底层登顶的孔子，与攀登至最高层前夕沦为背后灵的「剑帝」，这对异色搭档挑战「塔」的冒险正式展开！\r\n\r\n\r\n\r\n[简介原文]\r\nこの世に突如として現れた謎の\"塔\"。\r\nそこでは凶暴なモンスターがあふれ、命懸けのハンターゲームが繰り広げられていた。\r\n\r\nFランクのおちこぼれハンター・金 孔子（キム コンジャ）は、ハンターランキング1位に君臨する-炎帝-を妬みながら、冴えない日々を送っていた。\r\n\r\nある日、「自身の死」をトリガーに発動するランク：S＋のコピースキルを手に入れ、かつて最強ハンターとして名を馳せた-剣帝-が背後霊の相棒に！\r\n\r\n最底辺から最強のハンターを目指す孔子と\"塔\"の最上階直前まで上り詰めるも背後霊になってしまった-剣帝-による異色タッグの\"塔\"への挑戦が、いま始まる！"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/84/bf/700399_018hu.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/84/bf/700399_018hu.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-06",
+        "end": "2027-03-24",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10",
+          "2027-02-17",
+          "2027-02-24",
+          "2027-03-03",
+          "2027-03-10",
+          "2027-03-17",
+          "2027-03-24"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-06"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-13"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-20"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-27"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-03"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-10"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-17"
+          },
+          {
+            "number": 8,
+            "broadcast_date": "2027-02-24"
+          },
+          {
+            "number": 9,
+            "broadcast_date": "2027-03-03"
+          },
+          {
+            "number": 10,
+            "broadcast_date": "2027-03-10"
+          },
+          {
+            "number": 11,
+            "broadcast_date": "2027-03-17"
+          },
+          {
+            "number": 12,
+            "broadcast_date": "2027-03-24"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 12,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/700399/ep"
+      }
+    },
+    "638773": {
+      "upstream": {
+        "name": "LoveLive！莲之空女学院学园偶像俱乐部",
+        "original_name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ",
+        "aliases": [
+          "蓮ノ空女学院スクールアイドルクラブ  第２章106期 TVアニメーションシリーズ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-10",
+        "quarter": "202701",
+        "summary": "私立蓮ノ空女学院。\r\n石川県金沢市にある、歴史と伝統がいまも息づく学校。\r\n\r\n皆を花咲かせようと、夢を叶えようと、\r\n懸命に走る少女たちが集うその場所に。\r\n\r\nかつて「笑顔の天使」と呼ばれたひとりの少女が、\r\n桜とともにやって来た。\r\n\r\n降り積もる別れと出会いの中で、\r\n封じた過去は動き出す時間へと変わり、\r\n彼女たちの歩みを、あざやかに彩りはじめる。\r\n\r\nこれは、自分を変えたいと夢見る少女たちの\r\n「みんなで叶える物語」――",
+        "image": "https://lain.bgm.tv/pic/cover/l/2f/34/638773_4I364.jpg"
+      },
+      "rating": {
+        "score": 7,
+        "total": 5,
+        "rank": 0
+      },
+      "rating_fetched_at": "2026-12-29T14:23:29.075903+00:00",
+      "image_variants": [
+        {
+          "image": "assets/covers/638773-f4bdc515d90cd722.webp",
+          "width": 320,
+          "height": 452
+        },
+        {
+          "image": "assets/covers/638773-f1c38e9150d8342d.webp",
+          "width": 640,
+          "height": 905
+        }
+      ],
+      "image": "assets/covers/638773-f1c38e9150d8342d.webp",
+      "image_sha256": "5b2c106f7582e7fa2b6df5c5c3908f0e93fd4403a4233770ced746b9c441298e",
+      "metadata": {
+        "name": "LoveLive！莲之空女学院学园偶像俱乐部",
+        "original_name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ",
+        "aliases": [
+          "蓮ノ空女学院スクールアイドルクラブ  第２章106期 TVアニメーションシリーズ",
+          "LoveLive！莲之空女学院学园偶像俱乐部",
+          "ラブライブ！蓮ノ空女学院スクールアイドルクラブ"
+        ],
+        "type": 2,
+        "platform": "TV",
+        "air_date": "2027-01-10",
+        "quarter": "202701",
+        "summary": "私立蓮ノ空女学院。\r\n石川県金沢市にある、歴史と伝統がいまも息づく学校。\r\n\r\n皆を花咲かせようと、夢を叶えようと、\r\n懸命に走る少女たちが集うその場所に。\r\n\r\nかつて「笑顔の天使」と呼ばれたひとりの少女が、\r\n桜とともにやって来た。\r\n\r\n降り積もる別れと出会いの中で、\r\n封じた過去は動き出す時間へと変わり、\r\n彼女たちの歩みを、あざやかに彩りはじめる。\r\n\r\nこれは、自分を変えたいと夢見る少女たちの\r\n「みんなで叶える物語」――"
+      },
+      "image_source": "https://lain.bgm.tv/pic/cover/l/2f/34/638773_4I364.jpg",
+      "catalog_image_source": "https://lain.bgm.tv/pic/cover/l/2f/34/638773_4I364.jpg",
+      "pipeline_version": 2,
+      "airing": {
+        "start": "2027-01-10",
+        "end": "2027-02-21",
+        "confirmed_end": null,
+        "quarters": [
+          "202701"
+        ],
+        "episode_dates": [
+          "2027-01-10",
+          "2027-01-17",
+          "2027-01-24",
+          "2027-01-31",
+          "2027-02-07",
+          "2027-02-14",
+          "2027-02-21"
+        ],
+        "episodes": [
+          {
+            "number": 1,
+            "broadcast_date": "2027-01-10"
+          },
+          {
+            "number": 2,
+            "broadcast_date": "2027-01-17"
+          },
+          {
+            "number": 3,
+            "broadcast_date": "2027-01-24"
+          },
+          {
+            "number": 4,
+            "broadcast_date": "2027-01-31"
+          },
+          {
+            "number": 5,
+            "broadcast_date": "2027-02-07"
+          },
+          {
+            "number": 6,
+            "broadcast_date": "2027-02-14"
+          },
+          {
+            "number": 7,
+            "broadcast_date": "2027-02-21"
+          }
+        ],
+        "long_running": false,
+        "episode_count": 7,
+        "basis": "episode_airdates",
+        "source_url": "https://bgm.tv/subject/638773/ep"
       }
     }
   }
