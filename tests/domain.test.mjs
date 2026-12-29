@@ -222,6 +222,22 @@ test('satellite uses release dates across media and verified announcements witho
   }).map(s => s.id), [5]);
 });
 
+test('recent requires ten deduplicated minutes only for works in a single recording within 90 days', () => {
+  const catalog = homeData([[1,'202610',1],[2,'202610',1],[3,'202610',2],[4,'202610',2]]);
+  catalog.videos.find(v => v.bvid === 'video4-1').published_date = '2026-09-12';
+  const [short, exact, first, second, recent, old] = catalog.segments;
+  short.targets = [{p: 1, seconds: 0, end_seconds: 400}];
+  catalog.segments.push({...short, targets: [{p: 1, seconds: 300, end_seconds: 599.999}]});
+  exact.targets = [{p: 1, seconds: 0, end_seconds: 300}, {p: 2, seconds: 0, end_seconds: 300}];
+  for (const clip of [first, second, recent]) clip.targets = [{p: 1, seconds: 0, end_seconds: 5}];
+  old.targets = [{p: 1, seconds: 0, end_seconds: 900}];
+  const now = new Date('2026-12-11T12:00:00+08:00');
+  const results = findHomeSubjects(catalog, {now});
+  assert.deepEqual(results.map(s => [s.id, s.recent.mentionCount, s.recent.discussionSeconds]),
+    [[3, 2, 10], [2, 1, 600]]);
+  assert.deepEqual(findHomeSubjects(catalog, {now, quickFilter: 'all'}).map(s => s.id).sort(), [1, 2, 3, 4]);
+});
+
 test('recent ranks the last 90 days by recording count, latest discussion, then deduplicated duration', () => {
   const catalog = homeData([[1,'201001',1,4],[2,'202701',1,1],[3,'202610',1],[4,'202610',1],[5,'202610',1]]);
   catalog.subjects[1].air_date = '2027-01-01';
@@ -238,15 +254,15 @@ test('recent ranks the last 90 days by recording count, latest discussion, then 
     kind: 'indexed', targets: [{p: 1, seconds: start, end_seconds: end}]});
   catalog.segments = [
     clip(1,'first',0,10), clip(1,'middle',0,20),
-    clip(2,'today',0,100), clip(2,'today',50,150),
-    clip(3,'middle',0,200), clip(3,'today',0,500,{type:'screening-guide'}),
-    clip(4,'today',0,100), clip(4,'too-old',0,500), clip(4,'tomorrow',0,500),
+    clip(2,'today',0,500), clip(2,'today',250,750),
+    clip(3,'middle',0,800), clip(3,'today',0,500,{type:'screening-guide'}),
+    clip(4,'today',0,600), clip(4,'too-old',0,500), clip(4,'tomorrow',0,500),
     clip(5,'screening',0,1000),
   ];
   const now = new Date('2026-12-10T16:30:00Z');
   const results = findHomeSubjects(catalog, {now});
   assert.deepEqual(results.map(s => s.id), [1, 2, 4, 3]);
-  assert.deepEqual(results[1].recent, {mentionCount: 1, latest: '2026-12-11', discussionSeconds: 150});
+  assert.deepEqual(results[1].recent, {mentionCount: 1, latest: '2026-12-11', discussionSeconds: 750});
   assert.deepEqual(findHomeSubjects(catalog, {now, quickFilter: 'current', category: 'game'}).map(s => s.id), [1]);
   assert.equal(findHomeSubjects(catalog, {now, quickFilter: 'all'}).find(s => s.id === 4).mentionCount, 3);
 });
@@ -261,7 +277,7 @@ test('recent puts the last 30 days first and skips pure OP/ED recordings', () =>
     {bvid:'mixed',kind:'op_ed',also:['talk'],live_date:'2026-12-05'},
   ];
   const clip = (id, bvid) => ({subject_ids: [id], bvid, kind: 'indexed',
-    targets: [{p: 1, seconds: 0, end_seconds: 100}]});
+    targets: [{p: 1, seconds: 0, end_seconds: 600}]});
   catalog.segments = [
     clip(1,'october'), clip(1,'previous'), clip(2,'cutoff'), clip(3,'songs'),
     clip(4,'mixed'), clip(5,'previous'), clip(5,'songs'),
@@ -269,7 +285,7 @@ test('recent puts the last 30 days first and skips pure OP/ED recordings', () =>
   const now = new Date('2026-12-11T12:00:00+08:00');
   const results = findHomeSubjects(catalog, {now});
   assert.deepEqual(results.map(s => s.id), [4, 2, 1, 5]);
-  assert.deepEqual(results[3].recent, {mentionCount: 1, latest: '2026-11-11', discussionSeconds: 100});
+  assert.deepEqual(results[3].recent, {mentionCount: 1, latest: '2026-11-11', discussionSeconds: 600});
 });
 
 test('book filter combines manga and novels', () => {
@@ -345,6 +361,7 @@ test('game search recognizes exact Bangumi genre tags and the Chinese category',
 
 test('recent date filters use each work’s release quarter, including legacy links', () => {
   const catalog = homeData([[1, '202607', 1], [2, '202610', 1]]);
+  for (const segment of catalog.segments) segment.targets = [{p: 1, seconds: 0, end_seconds: 600}];
   const [continuing, autumn] = catalog.subjects;
   continuing.air_date = '2026-08-03';
   continuing.airing = {quarters: ['202607', '202610', '202704']};

@@ -369,6 +369,7 @@ function recentDiscussions(subjects, videos, day) {
     const recordings = new Set(entries.map(e => e.bvid));
     const latest = [...recordings].map(bvid => recentDates.get(bvid)).sort().at(-1);
     const discussionSeconds = Math.round(totalDuration(entries).seconds * 1000) / 1000;
+    if (recordings.size === 1 && discussionSeconds < 10 * 60) return [];
     const recent = { mentionCount: recordings.size, latest, discussionSeconds };
     return [{ ...s, recent }];
   }).sort((a, b) => Number(b.recent.latest >= priorityCutoff) - Number(a.recent.latest >= priorityCutoff) ||
